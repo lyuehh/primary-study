@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
 const read=name=>readFileSync(new URL('./src/'+name,import.meta.url),'utf8');
-const content=['course.js','middle.js','upper.js','foundation.js','coverage.js','exam.js','art.js','locale.js','en-lower.js','en-middle.js','en-upper.js','en-foundation.js','en-exam.js','en-ui.js','challenges.js','challenge-view.js','subjects.js','hcl-course.js','hcl-upper.js','hcl-mock.js','studio-bank.js','english-course.js','english-papers.js','english-foundation-paper.js','english-listening.js','science-course.js','science-upper.js','science-papers.js'].map(read).join('\n');
+const content=['course.js','middle.js','upper.js','foundation.js','coverage.js','exam.js','art.js','locale.js','en-lower.js','en-middle.js','en-upper.js','en-foundation.js','en-exam.js','en-ui.js','maths-expansion.js','maths-topups.js','maths-diagnostics.js','challenges.js','challenge-view.js','subjects.js','hcl-course.js','hcl-upper.js','hcl-mock.js','hcl-more.js','studio-bank.js','english-course.js','english-papers.js','english-foundation-paper.js','english-listening.js','science-course.js','science-upper.js','science-papers.js','studio-topups.js','science-topups.js','english-forms.js','english-form-c.js','science-more.js','science-form-c.js','mock-catalog.js'].map(read).join('\n');
 const stats=vm.runInNewContext(content+`
 const seenIds=new Set();
 const studioIds=new Set();
@@ -18,10 +18,14 @@ for(const unit of studioUnits){
  }
  if(strings.some(value=>!value||unit.subject==='science'&&(value.split('¦').length!==2||value.split('¦').some(part=>!part.trim()))||unit.subject==='english'&&/[\\u3400-\\u9fff¦]/.test(value)))throw Error('Missing or unexpected language: '+unit.id);
 }
-for(const [subject,level,paper,count,marks] of [['english','exam',1,2,50],['english','exam',2,75,90],['english','exam',3,20,20],['english','exam',4,2,40],['english','foundation-exam',1,2,25],['english','foundation-exam',2,37,40],['english','foundation-exam',3,15,15],['english','foundation-exam',4,2,20],['science','exam',null,40,100],['science','foundation-exam',null,30,70]]){
- const set=studioUnits.filter(u=>u.subject===subject&&u.level===level&&(!paper||u.paper===paper));
+for(const form of mockForms)for(const [subject,level,paper,count,marks] of [['english','exam',1,2,50],['english','exam',2,75,90],['english','exam',3,20,20],['english','exam',4,2,40],['english','foundation-exam',1,2,25],['english','foundation-exam',2,37,40],['english','foundation-exam',3,15,15],['english','foundation-exam',4,2,20],['science','exam',null,40,100],['science','foundation-exam',null,30,70]]){
+ const set=studioUnits.filter(u=>u.subject===subject&&u.level===level&&(u.form||'a')===form&&(!paper||u.paper===paper));
  const total=set.reduce((n,u)=>n+u.tasks.reduce((s,t,i)=>s+(u.itemMarks?.[i]??u.marks),0),0);
- if(set.flatMap(u=>u.tasks).length!==count||total!==marks)throw Error('Wrong exam size or marks: '+subject+' '+level+' '+total);
+ if(set.flatMap(u=>u.tasks).length!==count||total!==marks)throw Error('Wrong exam size or marks: '+subject+' '+level+' '+form+' '+total);
+ if(subject==='science'){
+  const wanted=level==='exam'?[30,4,60,40]:[20,3,40,30],mc=set[0],rest=set[1];
+  if(set.length!==2||mc.tasks.length!==wanted[0]||mc.tasks.some(t=>t.kind!=='choice'||t.options.length!==wanted[1])||mc.tasks.length*mc.marks!==wanted[2]||rest.tasks.reduce((n,t,i)=>n+(rest.itemMarks?.[i]??rest.marks),0)!==wanted[3])throw Error('Science booklet mismatch: '+form+' '+level);
+ }
 }
 const hclIds=new Set();
 for(const group of hclUnits){
@@ -34,10 +38,17 @@ for(const group of hclUnits){
   if(task.type==='选'&&(!choices?.includes(task.key)||new Set(choices).size!==choices.length))throw Error('Chinese options: '+task.id);
  }
 }
-for(let year=1;year<=6;year++)if(hclUnits.filter(group=>group.year===year).length!==4)throw Error('Missing Chinese year: '+year);
-for(const [id,count,marks] of [['exam-write',2,80],['exam-cloze',5,10],['exam-edit',5,10],['exam-read-one',6,16],['exam-read-two',7,24]]){
- const tasks=hclUnits.find(group=>group.id===id)?.tasks;
- if(tasks?.length!==count||tasks.reduce((sum,task)=>sum+task.marks,0)!==marks)throw Error('Chinese mock blueprint: '+id);
+for(let year=1;year<=6;year++)if(hclUnits.filter(group=>group.year===year).length<5)throw Error('Missing Chinese year: '+year);
+for(const form of mockForms){
+ const hcl=hclUnits.filter(group=>!group.year&&(group.form||'a')===form);
+ const counts=[2,5,5,6,7],marks=[80,10,10,16,24];
+ if(hcl.length!==5||!hcl[0].writingChoice||hcl.some((g,i)=>g.tasks.length!==counts[i]||g.tasks.reduce((s,t)=>s+t.marks,0)!==marks[i]))throw Error('Chinese mock blueprint: '+form);
+ for(const foundation of [false,true]){
+  const parts=units.filter(u=>u.form===form&&u.track===(foundation?'foundation':'standard')).sort((a,b)=>a.section-b.section);
+  const expect=foundation?[[20,30],[8,16],[10,20],[4,14]]:[[18,26],[12,24],[5,10],[10,40]];
+  if(parts.length!==4||parts.some((u,i)=>u.questions.length!==expect[i][0]||u.questions.reduce((s,q)=>s+q.marks,0)!==expect[i][1]))throw Error('Math mock blueprint: '+form);
+  for(const q of parts[0].questions){const choices=q.extra.split('~');if(choices.length!==4||new Set(choices.map(Number)).size!==4||choices.some(v=>!Number.isFinite(Number(v))))throw Error('Bad math choices: '+q.id);}
+ }
 }
 for(const problem of challenges){
  if(!/^[a-z0-9-]+$/.test(problem.slug)||seenIds.has(problem.id)||!problem.parts.length||!problem.steps.length)throw Error('Invalid challenge: '+problem.id);

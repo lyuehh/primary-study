@@ -33,6 +33,9 @@ html[lang="en"] .pane p strong:first-child,html[lang="en"] .feedback strong{marg
 .subject-volume.english-volume{background:#f0ecf5;border-color:#d8cede;box-shadow:inset 6px 0 #c7b5ce;color:#4e3d57}.subject-volume.science-volume{background:#e5f1ef;border-color:#c2d9d5;box-shadow:inset 6px 0 #a3c7be;color:#244e4d}.letter-plate{font:italic 600 clamp(24px,5vw,62px) Georgia,serif;color:#755a80;border-block:1px solid #ac96b1;border-radius:0}.leaf-plate svg{width:95%;height:auto}
 html[lang=en] .studio-pair>[lang=zh-Hans],html[lang=zh-Hans] .studio-pair>[lang=en]{display:none}
 .field-diagram{margin:15px 0}.field-diagram svg{display:block;width:min(100%,360px);height:auto}.field-diagram figcaption{font-size:13px;color:var(--muted);margin-top:7px}
+.mock-picker{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:15px 19px;border:1px solid var(--line);border-radius:10px;background:var(--white);margin:18px 0}.mock-picker h2{font-size:19px;margin:0}.mock-picker .tabs{margin:0;gap:6px}
+.mock-book{background:var(--white);border:1px solid var(--line);border-radius:9px;margin:12px 0;padding:4px 10px}.book-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px}.book-group{border-top:1px solid var(--line);padding:18px 0}.book-group h3{margin-top:0}.book-material,.book-solution{background:#f3f5ec;padding:10px 14px}.book-group li{margin:12px 0}.book-group ol{padding-inline-start:26px}.book-options{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.94em}.book-solution{border-left:3px solid #839b82;margin-top:6px}.book-solution p,.book-material p{margin:5px 0}
+@media print{body:has(#mock-book[open]) :is(header,footer,.skip),body:has(#mock-book[open]) main>:not(#mock-book),#mock-book[open]>summary,#mock-book .book-tools{display:none!important}#mock-book[open]{border:0;margin:0;padding:0}#mock-book .book-group{break-before:page;break-inside:auto}#mock-book .book-group:first-of-type{break-before:auto}#mock-book li{break-inside:avoid}#mock-book .book-solution,#mock-book .book-material{background:white}#mock-book .studio-fig{max-width:310px}}
 .studio-model{margin:10px 0;padding:0 0 8px;border-bottom:1px solid var(--line)}.studio-model p,.studio-evidence p{margin:9px 0;line-height:1.8}.studio-fig{margin:16px 0 22px}.studio-fig>div{display:flex;align-items:center;gap:12px}.studio-fig svg{width:min(28%,128px);background:#f8f4e8;border:1px solid var(--line);border-radius:8px}.studio-fig figcaption{font-size:13px;color:var(--muted);margin-top:5px}.studio-evidence.poster{background:#f6f0df;border-left:5px solid #ad8f53}
 body[data-subject=english] .page-hero{background:#f3eef5;border-color:#dacdde}body[data-subject=english] .page-hero h1{color:#563d5d}body[data-subject=science] .page-hero{background:#e8f3ef;border-color:#bdd9ce}body[data-subject=english] .unit-row,body[data-subject=science] .unit-row{overflow-wrap:anywhere}body[data-subject=english] .grade-card h3,body[data-subject=science] .grade-card h3{font-size:19px;margin:7px 0;line-height:1.4}
 .subject-shelf{display:grid;grid-template-columns:1fr 1fr;gap:20px}.subject-volume{position:relative;display:grid;grid-template-columns:minmax(70px,.36fr) 1fr;align-items:stretch;gap:22px;padding:30px;border:1px solid #dfd1bf;border-radius:14px;overflow:hidden;color:#523b2c;background:#f4ede1;text-decoration:none;box-shadow:inset 6px 0 #dfcbb1}.subject-volume:hover{color:#473123;border-color:#a18669}.maths-volume{border-color:#c3d5c6;background:#e7efe4;color:#234d38;box-shadow:inset 6px 0 #acc7af}.maths-volume:hover{border-color:#648e74;color:#153b29}.spine-no{position:absolute;top:12px;right:14px;color:#667161;font:600 12px ui-monospace,monospace}
@@ -1299,6 +1302,256 @@ A 左下，B 右下，C 右上，D 左上；等边三角形顶点 E 在正方形
 1.1–1.2 平均|1.1–1.2 Average
 `);
 
+function mathPhrase(zh,en){englishText.set(zh,en);return zh;}
+function fractionOf(numerator,denominator){
+ let first=numerator,second=denominator;
+ while(second){const last=second;second=first%second;first=last;}
+ return denominator===first?String(numerator/first):`${numerator/first}/${denominator/first}`;
+}
+const mathsRound=value=>Number(value.toFixed(5));
+function mq(zh,en,key,why,reason,offsets){
+ return {text:mathPhrase(zh,en),key:String(key),why:mathPhrase(why,reason),offsets};
+}
+function mathPaperBank(seed,foundation,form){
+ const base=seed+3,side=base+4,small=base+2,price=20+base*5,total=base*24;
+ const item=(zh,en,key,why,reason,offsets)=>mq(zh,en,typeof key==='number'?mathsRound(key):key,why,reason,offsets);
+ const calc=(zh,en,key,expression,offsets)=>item(zh,en,key,`${expression} = ${mathsRound(key)}。`,`${expression} = ${mathsRound(key)}.`,offsets);
+ const time=(minutes)=>`${Math.floor(minutes/60)}:${String(minutes%60).padStart(2,'0')}`;
+ const multi=[
+  calc(`数 ${base*10000+4207} 中，百位上的 2 表示多少？`,`In ${base*10000+4207}, what is the value of the digit 2 in the hundreds place?`,200,'2 × 100',[2,20,2000]),
+  calc(`把 ${base*1000+649} 取至最接近的百。`,`Round ${base*1000+649} to the nearest hundred.`,base*1000+600,`${base*1000+649} − 49`,[base*1000+650,base*1000+700,base*1000+640]),
+  calc(`每包 ${base} 张卡片，买 8 包再送出 6 张。剩几张？`,`Buy 8 packs of ${base} cards and give away 6 cards. How many remain?`,base*8-6,`8 × ${base} − 6`),
+  calc(`${base} ℓ 35 ml 等于多少毫升？`,`How many millilitres are in ${base} ℓ 35 ml?`,base*1000+35,`${base} × 1000 + 35`,[base*100+35,base*1000+350,base*1000+3.5]),
+  calc(`一条 ${base*12} cm 长的带子，四分之三有花纹。有花纹的部分有多长（cm）？`,`Three quarters of a ${base*12} cm ribbon is patterned. Find the patterned length in cm.`,base*9,`${base*12} ÷ 4 × 3`),
+  calc(`三角形的底是 ${side} cm，对应高是 6 cm。面积是多少 cm²？`,`A triangle has base ${side} cm and perpendicular height 6 cm. Find its area in cm².`,side*3,`${side} × 6 ÷ 2`,[side*6,side+6,side*6+2]),
+  calc(`活动由 14:${String(base+10)} 至 15:${String(base+5).padStart(2,'0')}，持续几分钟？`,`An event lasts from ${time(850+base)} to ${time(905+base)}. How many minutes is that?`,55,`60 − ${base+10} + ${base+5}`,[45,50,65]),
+  calc(`把 ${base}.075 kg 换成克。`,`Convert ${base}.075 kg to grams.`,base*1000+75,`${base}.075 × 1000`),
+  calc(`桌上有 ${total} 粒珠。25% 是绿色。绿珠有几粒？`,`Of ${total} beads, 25% are green. How many are green?`,base*6,`${total} ÷ 4`),
+  calc(`平角由两个角组成，其中一个是 ${60+base}°。另一个多少度？`,`Two adjacent angles make a straight angle. One is ${60+base}°. Find the other in degrees.`,120-base,`180 − ${60+base}`),
+  calc(`长方形长 ${side} m，宽 ${base} m。围两圈需要多少米绳？`,`A rectangle is ${side} m by ${base} m. How many metres of rope go around it twice?`,4*(side+base),`4 × (${side} + ${base})`),
+  calc(`买 ${base} 本同价笔记本花 $${base*4}。$${base*8+2} 最多买几本？`,`At ${base} notebooks for $${base*4}, how many whole notebooks can $${base*8+2} buy at the same unit price?`,base*2,`(${base*8+2} − 2) ÷ 4`),
+  calc(`盒内共有 ${total} 个球，先拿走 1/3，再拿走余下的一半。还剩几个？`,`From ${total} balls, remove one third and then half of the remainder. How many remain?`,base*8,`${total} × 2/3 ÷ 2`),
+  calc(`饼图的半圆代表乘车者，另 1/4 圆代表步行者，其余骑车。共 ${base*8} 人，几人骑车？`,`In a pie chart, half ride the bus, a quarter walk and the rest cycle. If there are ${base*8} pupils, how many cycle?`,base*2,`${base*8} × (1 − 1/2 − 1/4)`),
+  calc(`一盒原价 $${price} 的颜料减价 20%。实付几元？`,`Paint marked $${price} is discounted by 20%. What is the price paid in dollars?`,price*.8,`${price} × 80%`,[price*.2,price*1.2,price-2]),
+  calc(`一个数加上 ${base} 后再乘 3，结果是 ${12*base}。原数是多少？`,`A number is increased by ${base} and then multiplied by 3 to give ${12*base}. Find the starting number.`,base*3,`${12*base} ÷ 3 − ${base}`),
+  calc(`三天平均卖 ${side} 本书。第一、二天合计 ${side+4} 本。第三天卖几本？`,`Book sales average ${side} over three days. The first two days total ${side+4}. How many sold on day three?`,2*side-4,`3 × ${side} − ${side+4}`),
+  calc(`两个边长 ${small} cm 的正方形沿整边相接，外周长多少 cm？`,`Two squares of side ${small} cm share one full edge. Find the outer perimeter in cm.`,small*6,`8 × ${small} − 2 × ${small}`),
+  calc(`一个长方体内部长 ${base} cm、宽 5 cm、水深 4 cm。里面有几 ml 水？`,`A tank has an internal base ${base} cm by 5 cm and water depth 4 cm. How many ml of water are in it?`,20*base,`${base} × 5 × 4`),
+  calc(`等腰三角形的顶角是 ${40+2*base}°。一个底角多少度？`,`An isosceles triangle has vertex angle ${40+2*base}°. Find a base angle in degrees.`,70-base,`(180 − ${40+2*base}) ÷ 2`),
+ ];
+ const rate=base+5;
+ const short=[
+  calc(`六箱各有 ${base*10+3} 瓶，另有 ${side} 瓶。共几瓶？`,`Six cartons hold ${base*10+3} bottles each, with ${side} loose bottles. How many in total?`,6*(base*10+3)+side,`6 × ${base*10+3} + ${side}`),
+  item(`第一个钟每 4 分钟响，第二个每 6 分钟响。两钟在 ${time(480+base)} 同时响。下一次同时响是几点？`,`Bells ring every 4 and 6 minutes. Both ring at ${time(480+base)}. Give the next common time as h:mm.`,time(492+base),`4 和 6 的最小正公倍数为 12，加 12 分钟。`,`The first positive common multiple of 4 and 6 is 12. Add 12 minutes.`),
+  calc(`有 ${small*7+2} 人，每辆车载客 7 人。至少要几辆？`,`There are ${small*7+2} passengers and 7 seats per van. What is the minimum number of vans?`,small+1,`(${small*7+2} − 2) ÷ 7 + 1`),
+  calc(`糖果先称得 ${base} kg 40 g，倒出 250 g。剩多少克？`,`A bag contains ${base} kg 40 g of sweets. Remove 250 g. How many grams remain?`,base*1000-210,`${base*1000+40} − 250`),
+  calc(`长方形周长 ${4*side+6} cm，长 ${side+3} cm。宽多少 cm？`,`A rectangle has perimeter ${4*side+6} cm and length ${side+3} cm. Find its width in cm.`,side,`${4*side+6} ÷ 2 − ${side+3}`),
+  calc(`果汁每 100 ml 卖 $0.50。${base*200} ml 售几元？`,`Juice costs $0.50 per 100 ml. What is the cost of ${base*200} ml in dollars?`,base,`${base*200} ÷ 100 × 0.50`),
+  calc(`每分钟可装 ${rate} 盒。机器开了 15 分钟，中途停了 3 分钟（包括在15分钟内）。装了几盒？`,`A machine packs ${rate} boxes a minute. In a 15-minute period it stops for 3 minutes. How many boxes does it pack?`,12*rate,`(15 − 3) × ${rate}`),
+  calc(`一块 ${side} m × 8 m 的地，剪去底 6 m、高 ${base} m 的三角形。剩几 m²？`,`A triangular piece of base 6 m and height ${base} m is removed from a ${side} m by 8 m plot. Find the remaining area in m².`,side*8-3*base,`${side} × 8 − 6 × ${base} ÷ 2`),
+  calc(`一个数乘 100 再除以 4 得 ${base*25}。这个数是多少？`,`A number times 100 divided by 4 gives ${base*25}. Find the number.`,base,`${base*25} × 4 ÷ 100`),
+  calc(`买一件 $${base*10} 的物品，题设消费税为税前价的 9%。含税几元？`,`An item costs $${base*10} before GST. At 9% of the pre-tax price, what is the total price in dollars?`,base*10.9,`${base*10} × 1.09`),
+  calc(`在数轴上，${base}.2 与 ${base+1}.4 的中点是多少？`,`Find the midpoint between ${base}.2 and ${base+1}.4 on a number line.`,base+.8,`(${base}.2 + ${base+1}.4) ÷ 2`),
+  calc(`(${base*6} + 24) ÷ 6 − 2 的值是多少？`,`Evaluate (${base*6} + 24) ÷ 6 − 2.`,base+2,`(${base*6} + 24) ÷ 6 − 2`),
+  calc(`打印 ${rate*6} 页要 6 分钟。按相同速度，9 分钟能打印几页？`,`A printer produces ${rate*6} pages in 6 minutes. At the same rate, how many pages in 9 minutes?`,rate*9,`${rate*6} ÷ 6 × 9`),
+  calc(`一张纸先涂了 1/6，又涂了另 1/3。全张面积 ${base*20} cm²。未涂部分有几 cm²？`,`One sixth of a sheet is painted, then a further third. Its area is ${base*20} cm². Find the unpainted area.`,base*10,`${base*20} × (1 − 1/6 − 1/3)`),
+  calc(`水箱内底为 ${side} cm × 20 cm。加入 ${side*100} ml 水，没溢出。水深上升几 cm？`,`A tank has internal base ${side} cm by 20 cm. ${side*100} ml of water is added without overflow. By how many cm does the depth rise?`,5,`${side*100} ÷ (${side} × 20)`),
+  calc(`四天平均走 ${base*100} m，第一天走了 ${base*160} m。其余三天平均各走几米？`,`A walker averages ${base*100} m over 4 days. The first day was ${base*160} m. Find the mean distance in metres for the other 3 days.`,80*base,`(4 × ${base*100} − ${base*160}) ÷ 3`),
+  calc(`电影 ${time(900+base)} 开始，时长 ${90+base} 分钟。离 18:00 还有几分钟时散场？`,`A film starts at ${time(900+base)} and lasts ${90+base} minutes. How many minutes before 18:00 does it end?`,90-2*base,`180 − ${base} − ${90+base}`),
+  calc(`买 ${small} 本笔记本和一支 $2.80 的笔，共花 $${mathsRound(small*1.6+2.8)}。每本几元？`,`A pen at $2.80 and ${small} identical notebooks cost $${mathsRound(small*1.6+2.8)}. Find the price per notebook in dollars.`,1.6,`(${mathsRound(small*1.6+2.8)} − 2.80) ÷ ${small}`)
+ ];
+ const sets=base+3;
+ const long=[
+  item(`义卖前订了 ${sets*9} 个面包。先卖出 1/3，余下的每 4 个装一袋。能装满几袋？还剩几个？`,`A stall starts with ${sets*9} buns. One third sell individually. Pack the rest in bags of 4. Give the number of full bags and the leftover buns.`,`${Math.floor(sets*6/4)};${sets*6%4}`,`先扣去 ${sets*3} 个，余 ${sets*6} 个。商是满袋数，余数是剩下的个数。`,`Subtract ${sets*3} buns first. Divide the remaining ${sets*6} by 4; use the quotient for bags and the remainder for loose buns.`),
+  item(`长 ${side+6} m、宽 ${side} m 的长方形场地，一端划出宽 2 m、横跨整个场宽的通道。剩下几 m²？若每 m² 铺地费 $3，需几元？`,`A rectangular plot is ${side+6} m long and ${side} m wide. A strip 2 m long crosses its full width at one end. Find the area left in m² and its paving cost at $3 per m².`,`${(side+4)*side};${(side+4)*side*3}`,`可用长 ${side+6}−2=${side+4}，面积乘以宽，费用再乘3。`,`Usable length is ${side+6}−2=${side+4}. Multiply by the width for area, then by 3 for cost.`),
+  item(`书店上午收入 $${base*12}，下午比上午多 25%。两段收入共几元？扣去 $${base*9} 费用，余几元？`,`A shop takes $${base*12} in the morning and 25% more in the afternoon. Find the total takings, then the amount left after $${base*9} expenses.`,`${base*27};${base*18}`,`下午为 ${base*12}×1.25=${base*15}。先加上午收入，再从总数中减费用。`,`Afternoon takings are ${base*12}×1.25=${base*15}. Add the morning takings, then subtract the expenses.`),
+  item(`水箱内底为 20 cm × ${side} cm，高 15 cm，水深 12 cm。还可装多少 ml？再倒 ${side*90} ml，溢出多少 ml？`,`A tank with internal base 20 cm by ${side} cm is 15 cm tall. Water depth is 12 cm. Find the free capacity in ml, then the overflow if ${side*90} ml is added.`,`${side*60};${side*30}`,`空层高3 cm；空位20×${side}×3=${side*60} ml。溢出量是倒入量减空位。`,`The free depth is 3 cm; free capacity is 20×${side}×3=${side*60} ml. Subtract free capacity from the amount poured in.`),
+  item(`甲乙人数比为 5:3。甲调 ${2*base} 人到乙，人数变成 1:1。原有多少人？若随后乙有一半离开，最后甲比乙多几人？`,`Groups A and B start in the ratio 5:3. Moving ${2*base} people from A to B makes the groups equal. Find the original total. If half of B then leaves, how many more people does A have than B?`,`${16*base};${4*base}`,`原差是转移数的两倍，即 ${4*base} 人，对应2份。每份 ${2*base}，共8份。平分后各 ${8*base}，乙走一半，差 ${4*base}。`,`The initial gap was twice the transfer, ${4*base}, or two shares. All eight shares total ${16*base}. After the transfer each group has ${8*base}; half of B is ${4*base}.`),
+  item(`商品先涨 20%，再按新价降 25%，现价 $${base*9}。降价前及最初的价格各是多少元？`,`A price rises by 20% and then falls by 25% of the new price to $${base*9}. Find the price just before the discount and the original price, in dollars.`,`${base*12};${base*10}`,`降价前现价÷0.75=${base*12}；原价再÷1.2=${base*10}。两次百分数的基数不同。`,`Undo the discount by dividing by 0.75, giving ${base*12}. Undo the increase by dividing by 1.2, giving ${base*10}. The percentage bases differ.`),
+  item(`甲组原有 ${base*3} 人，平均得 18 分；乙组 ${base*2} 人，平均得 23 分。两组合并的平均分是多少？若增加一人后平均变为21分，这人得几分？`,`Group A has ${base*3} pupils averaging 18 points; B has ${base*2} averaging 23. Find their combined average. One more pupil joins, making the average 21. Find that pupil’s points.`,`20;${base*5+21}`,`合计 ${base*3}×18+${base*2}×23=${base*100}，除以${base*5}人得20。新总分(${base*5}+1)×21减旧总分。`,`Add group totals: ${base*3}×18+${base*2}×23=${base*100}. Divide by ${base*5} for 20. Subtract the old total from (${base*5}+1)×21.`),
+  item(`一张边长 ${base*14} cm 的正方形纸，一边作为直径，向内剪掉半圆。π=22/7。余下面积（cm²）和外周长（cm）是多少？`,`Cut a semicircle inwards from a square of side ${base*14} cm, using one side as the diameter. Use π=22/7. Give remaining area in cm² and perimeter in cm.`,`${119*base*base};${64*base}`,`半径 ${7*base}。正方形减半圆：(${14*base})²−(22/7)×(${7*base})²÷2；外边是三条直边加半周长。`,`Radius = ${7*base}. Subtract half the circle area from the square. Trace three square sides and the arc, not the diameter.`),
+  item(`甲先拿走一堆卡的 1/4，乙再拿余下的 2/3，剩 ${base*3} 张。原有几张？若甲还回一半所得，最后桌上几张？`,`A takes a quarter of a pile of cards. B takes two thirds of the remainder, leaving ${base*3} cards. Find the original pile and the number on the table after A returns half of A’s share.`,`${base*12};${base*4.5}`,`余下比例3/4×1/3=1/4。原有 ${base*12}；甲取 ${base*3}，还一半后桌上有 ${base*3}+${base*1.5}。`,`The remainder is 3/4 × 1/3 = 1/4 of the pile. Start with ${base*12}. A took ${base*3}; add half that share to the remainder.`),
+  item(`两款袋子单价分别为 $3 和 $5，买 ${sets*5} 个共 $${sets*19}。两种袋子各几个？先填 $3 的。`,`Bags cost either $3 or $5. A purchase of ${sets*5} bags costs $${sets*19}. Find the number of each, cheaper bags first.`,`${sets*3};${sets*2}`,`假设全买 $3 的，共 $${sets*15}。多付 $${sets*4}，每换一个多 $2，所以贵袋 ${sets*2} 个，其余是便宜袋。`,`All cheap would cost $${sets*15}. The extra $${sets*4} buys upgrades at $2 each, so ${sets*2} bags are dearer. Subtract from the total for cheaper bags.`)
+ ];
+ if(!foundation){
+  multi[1]=calc(`红:蓝=3:5，总数 ${base*16}。蓝比红多几粒？`,`Red : blue = 3:5 out of ${base*16} beads. How many more blue than red?`,base*4,`${base*16} ÷ 8 × (5 − 3)`);
+  multi[7]=calc(`n=${base} 时，7n−3n+2 的值是多少？`,`When n=${base}, find 7n−3n+2.`,4*base+2,`4 × ${base} + 2`);
+  short[8]=calc(`若 4x + ${base} = ${base*9}，x 是多少？`,`If 4x + ${base} = ${base*9}, find x.`,base*2,`(${base*9} − ${base}) ÷ 4`);
+  short[10]=item(`用比的最简形式表示 ${base*6} 分钟 : 1 小时。`,`Give ${base*6} minutes : 1 hour in simplest ratio form.`,fractionOf(base,10).replace('/',':').replace(/^1$/,'1:1'),`先把一小时化为60分钟，再同时约分。`,`Convert one hour to 60 minutes, then divide both terms by their greatest common factor.`);
+ }
+ if(form===1){
+  multi[0]=calc(`用 ${base+1} 个百和 4 个一组成的数，比 ${base*100} 大多少？`,`How much greater than ${base*100} is the number made from ${base+1} hundreds and four ones?`,104,`${(base+1)*100+4} − ${base*100}`,[14,140,1004]);
+  multi[3]=calc(`用一个 250 ml 的杯子装满 ${base} ℓ 水，要装几杯？`,`How many full 250 ml cups make ${base} litres?`,base*4,`${base} × 1000 ÷ 250`);
+  multi[6]=calc(`四个等长时段合计 ${base*12} 分钟。两个半时段共几分钟？`,`Four equal sessions take ${base*12} minutes altogether. How many minutes do two and a half sessions take?`,base*7.5,`${base*12} ÷ 4 × 2.5`);
+  short[2]=calc(`每张桌子最多坐 6 人；${small} 张坐满，另有一张只坐了 2 人。若改为每桌 4 人，至少要几桌？`,`There are ${small} full tables of six and one table with two people. Regroup everyone at tables of four. What is the minimum number of tables?`,Math.ceil((small*6+2)/4),`(${small*6+2} + ${(4-(small*6+2)%4)%4}) ÷ 4`);
+  short[4]=calc(`长方形宽 ${base} cm。把长加 3 cm 后，面积增加几 cm²？`,`A rectangle of width ${base} cm is lengthened by 3 cm. Find the increase in area in cm².`,3*base,`3 × ${base}`);
+  long[0]=item(`礼袋每个必须装 3 支笔和 2 张卡。共有 ${sets*3+4} 支笔及 ${sets*2} 张卡。最多装成几个完整礼袋？剩几支笔？`,`Each gift bag needs 3 pens and 2 cards. There are ${sets*3+4} pens and ${sets*2} cards. Give the greatest number of complete bags and the pens left.`,`${sets};4`,`卡只够 ${sets} 袋，笔够更多。因此只装 ${sets} 袋，耗笔 ${sets*3}。`,`The cards limit the total to ${sets} bags. These use ${sets*3} pens, leaving four.`);
+  long[3]=item(`内底面积 ${side*10} cm² 的水箱中有 ${side*80} ml 水。先倒走1/4，再倒走 ${side*20} ml。最后水深多少 cm？要回到原水位须添多少 ml？`,`A tank of base area ${side*10} cm² holds ${side*80} ml. Remove a quarter of its water, then another ${side*20} ml. Find the final depth in cm and the volume in ml needed to restore the original level.`,`4;${side*40}`,`两次共倒走 ${side*40} ml，余 ${side*40} cm³。体积除以底面积得4 cm。`,`The two removals total ${side*40} ml. The remaining ${side*40} cm³ divided by the base area gives 4 cm.`);
+  long[9]=item(`礼堂有成人和儿童共 ${base*9} 人，成人票 $7、儿童票 $4。收入 $${base*45}。成人有几人？若每名儿童优惠 $1，新总收入几元？`,`There are ${base*9} adults and children in all. Adult tickets cost $7 and child tickets $4. Takings are $${base*45}. Find the number of adults and the new takings if every child receives $1 off.`,`${base*3};${base*39}`,`假设全是儿童，少收 $${base*9}；每名成人多$3，所以成人 ${base*3} 人，儿童 ${base*6} 人。新收入减去儿童人数对应的优惠。`,`All-child pricing would be short by $${base*9}. Each adult accounts for $3, giving ${base*3} adults and ${base*6} children. Subtract $1 per child from the original takings.`);
+ }else if(form===2){
+  multi[0]=calc(`数字 ${side} 后面加两个0，再减 ${side}，结果是多少？`,`Append two zeros to ${side}, then subtract ${side}. What is the result?`,99*side,`${side} × 100 − ${side}`);
+  multi[5]=calc(`三角形面积 ${3*side} cm²，底为 ${side} cm。垂直高几 cm？`,`A triangle of area ${3*side} cm² has base ${side} cm. Find its perpendicular height in cm.`,6,`2 × ${3*side} ÷ ${side}`,[3,9,12]);
+  multi[11]=calc(`三件同价商品共 $${15*base}。每件减 $2 后，两件共几元？`,`Three identical items cost $${15*base}. Each item is reduced by $2. Give the new price of two items in dollars.`,10*base-4,`(${15*base} ÷ 3 − 2) × 2`);
+  short[0]=calc(`数列由 ${side} 开始，每次增加 ${base}。第六项是多少？`,`A sequence starts at ${side} and increases by ${base} each time. Find the sixth term.`,side+5*base,`${side} + 5 × ${base}`);
+  short[3]=calc(`一个袋连同米重 ${2*base}.35 kg，空袋重 350 g。米分成 8 份，每份几 kg？`,`A bag of rice has mass ${2*base}.35 kg including the 350 g bag. Share the rice into 8 equal portions. Find the mass per portion in kg.`,base/4,`(${2*base}.35 − 0.35) ÷ 8`);
+  long[1]=item(`一块长 ${side+5} m、宽 ${side} m 的长方形地，其中一边靠墙，只围其余三边，靠墙边长 ${side+5} m。要围几米？若每米 $4，预算 $${(3*side+5)*4+12} 还余几元？`,`A ${side+5} m by ${side} m plot has one ${side+5} m side along a wall. Fence the other three sides only. Find the fencing length in metres, then the money left from $${(3*side+5)*4+12} at $4 per metre.`,`${3*side+5};12`,`只算一条长边与两条宽边：${side+5}+2×${side}。预算减去围栏长度的4倍。`,`Count one long side and two widths: ${side+5}+2×${side}. Subtract four times the fencing length from the budget.`);
+  long[2]=item(`书店以 $${price} 售一本画册。会员先减20%，再使用 $3 抵用券。实付几元？若先用券后打折，哪种付得较少，两种相差几元？只填原方案实付和差额。`,`An album costs $${price}. In plan A, take 20% off, then use a $3 voucher. In plan B, apply the voucher before the 20% discount. Give the price paid under A and the difference between the prices, in dollars.`,`${mathsRound(price*.8-3)};0.60`,`甲为 ${price}×0.8−3。乙为 (${price}−3)×0.8，相当于抵用券只减$2.40；甲少付$0.60。`,`A costs ${price}×0.8−3. B costs (${price}−3)×0.8; the effective voucher saving is only $2.40. A costs $0.60 less.`);
+  long[4]=item(`红蓝珠之比为 4:3。加入 ${base*3} 粒蓝珠后，红蓝之比变成 2:3。起初共有几粒？最后蓝珠占总数几分之几？`,`Red : blue is 4:3. After ${base*3} blue beads are added, the ratio becomes 2:3. Find the initial total and the final fraction that is blue.`,`${7*base};3/5`,`红珠不变。将新比写作4:6，蓝珠多3份，即${base*3}粒。原总数7份；最后蓝珠占6/10。`,`Red is unchanged. Rewrite the new ratio as 4:6. The increase of three shares is ${base*3}. Originally there were seven shares; finally blue is 6/10.`);
+ }
+ return {multi,short,long};
+}
+function buildMathMock(set,foundation){
+ const seed=(set+1)*2+(foundation?3:1),letter='ABC'[set],track=foundation?'foundation':'standard',bank=mathPaperBank(seed,foundation,set);
+ const rotate=(list,amount)=>list.slice(amount%list.length).concat(list.slice(0,amount%list.length));
+ const selectedMC=rotate(bank.multi,set*3).slice(0,foundation?20:18);
+ const shortList=rotate(bank.short,set*4);
+ const counts=foundation?[8,10]:[12,5];
+ const groups=[selectedMC,shortList.slice(0,counts[0]),shortList.slice(counts[0],counts[0]+counts[1]),rotate(bank.long.slice(0,foundation?4:10),set+1)];
+ const trackName=foundation?'基础':'标准',enTrack=foundation?'Foundation':'Standard';
+ const types=['卷一 A · 选择','卷一 B · 简答','卷二 · 简答','卷二 · 结构题'],enTypes=['Paper 1A · MCQ','Paper 1B · Short answers','Paper 2 · Short answers','Paper 2 · Structured'];
+ groups.forEach((rows,section)=>{
+  const title=`${trackName}模拟 ${letter} · ${types[section]}`,english=`${enTrack} mock ${letter} · ${enTypes[section]}`;
+  const id=`paper-${track}-${letter.toLowerCase()}-${section+1}`;
+  const method=section<2?'卷一不使用计算器。先在纸上独立作答，再逐题核对。':'卷二可用考试准许的计算器。写出每个中间量的含义与单位，再核对最终答案。';
+  const example='本套为固定数据的原创平行卷；不同套保留部分同型题以便比较。网页不自动给过程分。';
+  mathPhrase(method,section<2?'Paper 1: no calculator. Work independently on paper before checking.':'Paper 2: an approved calculator is allowed. Show what each intermediate value means and include units.');
+  mathPhrase(example,'These original parallel forms have fixed data. Some question designs recur across forms for comparison. Working is not marked automatically.');
+  mathPhrase(title,english);
+  const questions=rows.map((row,index)=>{
+   const marks=section===0?(index<10?1:2):section!==3?2:foundation?[3,3,4,4][index]:[3,3,3,4,4,4,4,5,5,5][index];
+   const code=mathPhrase(`${section===3?'结构':'练习'} · ${marks}分`,`${section===3?'Structured':'Practice'} · ${marks} ${marks===1?'mark':'marks'}`);
+   const goal=mathPhrase(`第 ${index+1} 题`,`Question ${index+1}`);
+   const val=Number(row.key);
+   const candidates=[row.key,...(row.offsets||[]).map(String),...[1,-1,2,5,10].map(delta=>String(mathsRound(val+delta)))];
+   const options=rotate([...new Set(candidates)].filter(v=>Number(v)>=0).slice(0,4),(set+index+1)%4);
+   return {id:`${id}.${index+1}`,code,goal,text:row.text,key:row.key,why:row.why,extra:section===0?options.join('~'):'',marks};
+  });
+  translatedUnits.add(id);units.push({id,grade:'exam',strand:0,page:0,title,english,method,example,questions,form:letter.toLowerCase(),track,section});
+ });
+}
+for(let formIndex=0;formIndex<3;formIndex++)for(const foundation of [false,true])buildMathMock(formIndex,foundation);
+
+function moreMath(id,code,goal,enGoal,zh,en,key,why,reason){
+ const unit=units.find(entry=>entry.id===id);
+ unit.questions.push({id:`${id}.more-${unit.questions.length+1}`,code,goal:mathPhrase(goal,enGoal),text:mathPhrase(zh,en),key:String(key),why:mathPhrase(why,reason),extra:''});
+}
+for(const step of [1,2,3]){
+ const count=step+4,price=step*5+30,large=1000+step*100;
+ moreMath('p1-1','1.2','拆成十和一','Split into tens and ones',`用 ${count} 个十和 ${step+1} 个一拼成什么数？`,`Which number is made of ${count} tens and ${step+1} ones?`,count*10+step+1,`十位贡献 ${count*10}，再加 ${step+1}。`,`The tens contribute ${count*10}. Add ${step+1} ones.`);
+ moreMath('p1-2','2.3','由结果倒推','Undo an addition',`盒里原有一些笔，再放 ${count} 支后有 ${count+step+7} 支。原有几支？`,`After ${count} pencils are added, a box holds ${count+step+7}. How many were there at first?`,step+7,`从最后的 ${count+step+7} 减去放入的 ${count}。`,`Subtract the ${count} added pencils from the final ${count+step+7}.`);
+ moreMath('p1-3','3.4','比较分法','Compare shares',`${count*2} 颗豆平均分给两人，每人几颗？`,`Share ${count*2} beans equally between two children. How many per child?`,count,`分成两份，每份 ${count}，合起来是 ${count*2}。`,`Two groups of ${count} make ${count*2}.`);
+ moreMath('p1-4','1.1','拼凑金额','Build an amount',`有一枚20分、${step} 枚10分和一枚5分。共多少分？`,`Count one 20-cent coin, ${step} ten-cent coin(s) and one 5-cent coin. How many cents altogether?`,25+10*step,`20＋${step}×10＋5。`,`Add 20, ${step} lots of 10 and 5.`);
+ moreMath('p2-1','1.6','判断偶数的下一项','Next even number',`大于 ${step*100+35} 的最小偶数是多少？`,`What is the smallest even number greater than ${step*100+35}?`,step*100+36,'个位是5的数为奇数，再加1就是偶数。','A number ending in 5 is odd. The next number is even.');
+ moreMath('p2-3','3.3','用反向运算核对','Inverse multiplication fact',`5 个相同盘子放 ${count*5} 个饼，每盘几块？`,`Five equal plates hold ${count*5} biscuits in total. How many on each?`,count,`想 5×□=${count*5}，缺的是 ${count}。`,`Use 5 × □ = ${count*5}. The missing factor is ${count}.`);
+ moreMath('p2-4','2.1','同分母的涂色','Like fractions',`一条纸分成10等格，先涂 ${step} 格，再涂另外3格。涂了全条的几分之几？`,`A strip has 10 equal cells. Shade ${step}, then 3 more. What fraction of the strip is shaded?`,fractionOf(step+3,10),`共 ${step+3} 格，整体仍有10等格。`,`There are ${step+3} shaded cells out of 10 equal cells.`);
+ moreMath('p2-7','2.3','把时间合成分钟','Combine hours and minutes',`一场活动历时 ${step} h 15 min，一共几分钟？`,`An event lasts ${step} h 15 min. How many minutes is that?`,60*step+15,`每小时60分钟，${step}×60＋15。`,`Each hour is 60 minutes: ${step} × 60 + 15.`);
+ moreMath('p3-2','3.3','商与余数','Quotient and remainder',`${count*8+3} 人排成每排8人，能排满几排，还余几人？`,`Arrange ${count*8+3} pupils in rows of 8. Give the full rows and the pupils left over.`,`${count};3`,`8×${count}＋3=${count*8+3}，且3小于8。`,`8 × ${count} + 3 = ${count*8+3}, and 3 is less than 8.`);
+ moreMath('p3-4','1.1','两步找零','Two-step change',`买 $${step}.45 的本子和 $1.30 的笔，付 $10。找回几元？`,`Pay $10 for a notebook at $${step}.45 and a pen at $1.30. Find the change in dollars.`,mathsRound(10-step-1.75),`先求小计 $${step+1}.75，再用10减小计。`,`The subtotal is $${step+1}.75. Subtract it from $10.`);
+ moreMath('p3-5','1.3','复名数写成克','Convert a compound measure',`${step} kg 8 g 比 ${step} kg 少还是多？两者相差几克？只填差值。`,`What is the difference in grams between ${step} kg 8 g and ${step} kg? Enter the difference only.`,8,`整千克部分相同，多的是8克。`,`The kilogram amounts match. The extra 8 grams are the difference.`);
+ moreMath('p3-7','1.4','由方格求面积','Area by rows',`长方形有 ${count} 行，每行 ${step+2} 个面积1 cm²的格子。面积是多少 cm²？`,`A rectangle has ${count} rows of ${step+2} unit squares, each 1 cm². Find its area in cm².`,count*(step+2),`行数乘每行格数：${count}×${step+2}。`,`Multiply rows by squares in a row: ${count} × ${step+2}.`);
+ moreMath('p4-1','1.5','近似数边界','Rounding boundary',`取至最接近的百后是 ${large} 的最小整数是多少？`,`What is the smallest whole number that rounds to ${large} to the nearest hundred?`,large-50,`向下数50，正处于两百之间的中点，按四舍五入进位。`,`Go down by 50 to the halfway point between consecutive hundreds. That point rounds up.`);
+ moreMath('p4-3','3.1','部分积','Partial products',`每盒 ${71+step} 支笔，有 ${21+step} 盒。共多少支？`,`There are ${21+step} boxes with ${71+step} pens each. How many pens?`,(71+step)*(21+step),`拆为 ${71+step}×20 加 ${71+step}×${step+1}。`,`Split the multiplier: ${71+step} × 20 plus ${71+step} × ${step+1}.`);
+ moreMath('p4-5','1.3','小数化最简分数','Decimal to simplest fraction',`把 0.${(step+1)*15} 写成最简分数。`,`Write 0.${(step+1)*15} as a fraction in simplest form.`,fractionOf((step+1)*15,100),`先写 ${15*(step+1)}/100，再同时约分。`,`Start with ${15*(step+1)}/100 and cancel common factors.`);
+ units.find(u=>u.id==='p4-5').questions.at(-1).extra='exact';
+ moreMath('p4-7','1.1','从周长反求边','Recover a side',`长 ${count+5} m 的长方形，周长 ${4*count+10} m，宽几米？`,`A rectangle is ${count+5} m long with perimeter ${4*count+10} m. Find its width.`,count,`半周长为${2*count+5}，减去长即得宽。`,`Half the perimeter is ${2*count+5}. Subtract the length for the width.`);
+ moreMath('p5-3','2.4','两个假分数相乘','Multiply improper fractions',`求 ${count}/4 × 8/5。`,`Calculate ${count}/4 × 8/5.`,fractionOf(2*count,5),`8 和4先约分为2和1，再得 ${2*count}/5。`,`Cancel 8 against 4 to leave a factor of 2, giving ${2*count}/5.`);
+ moreMath('p5-5','1.4','分别求税额与总价','Tax and total',`一件 $${price} 的物品按题设收9%消费税。税额和总价各几元？`,`An item costs $${price} before 9% GST. Give the tax and total in dollars.`,`${mathsRound(price*.09)};${mathsRound(price*1.09)}`,`税为${price}×0.09，总价加回原价。`,`Tax is ${price} × 0.09. Add it to the original price.`);
+ moreMath('p5-6','1.2','由两量求第三量','Recover time from rate',`一台机器每分钟折 ${count*3} 张纸，要折 ${count*3*(step+7)} 张需几分钟？`,`A machine folds ${count*3} sheets per minute. How many minutes for ${count*3*(step+7)} sheets?`,step+7,'时间等于总张数除以每分钟张数。','Divide the total sheets by the number folded per minute.');
+ moreMath('p5-9','2.3','等腰三角形未知角','Unknown isosceles angle',`等腰三角形底角各为 ${52+step*3}°。顶角几度？`,`Each base angle of an isosceles triangle is ${52+step*3}°. Find the vertex angle.`,180-2*(52+step*3),`从180°减去两个 ${52+step*3}°。`,`Subtract two angles of ${52+step*3}° from 180°.`);
+ moreMath('p6-1','1.2','能装几份','How many portions?',`${count} ℓ 果汁，每份3/4 ℓ，可分成几份？答案可以是分数，表示份数，不是满杯数。`,`Divide ${count} litres into portions of 3/4 litre. Give the number of portions, including any fractional portion.`,fractionOf(4*count,3),`用 ${count}÷(3/4)=${count}×4/3。`,`Use ${count} ÷ (3/4) = ${count} × 4/3.`);
+ moreMath('p6-3','1.3','按三项比分配','Allocate three shares',`$${count*10} 按 2:3:5 分。最大一份比最小一份多几元？`,`Share $${count*10} in the ratio 2:3:5. How much more is the largest share than the smallest?`,3*count,`共10份，每份$${count}，差3份。`,`Ten units altogether at $${count} each; the difference is three units.`);
+ moreMath('p6-5','1.2','弧与边界','Arc versus perimeter',`半圆半径 ${step*7} cm，取π=22/7。弧长及周长分别为几厘米？`,`A semicircle has radius ${step*7} cm. Use π=22/7. Find its arc length and perimeter in cm.`,`${step*22};${step*36}`,`弧长πr=${22*step}，还要加直径${14*step}才是一圈。`,`Arc = πr = ${22*step}. Add diameter ${14*step} for the perimeter.`);
+ moreMath('p6-8','1.2','平均数还原总量','Recover totals from means',`三场平均 ${20+step} 分，打第四场后平均 ${22+step} 分。第四场几分？`,`A player averages ${20+step} points over three games and ${22+step} after four. Find game four’s points.`,4*(22+step)-3*(20+step),`四场总分减前三场总分。`,`Subtract the three-game total from the four-game total.`);
+ moreMath('f5-2','2.1','退位减法','Subtract with regrouping',`不使用计算器：${(step+4)*100+2} − ${step*100+68}。`,`Without a calculator, find ${((step+4)*100+2)} − ${step*100+68}.`,334,`先减${step*100+70}，再加回2。`,`Subtract ${step*100+70} first, then add back 2.`);
+ moreMath('f5-6','1.2','由率求数量','Find a total from a rate',`每分钟装 ${count} 盒，持续 ${step+8} 分钟，共几盒？`,`Pack ${count} boxes per minute for ${step+8} minutes. How many boxes?`,count*(step+8),`把每分钟盒数乘分钟数。`,`Multiply boxes per minute by minutes.`);
+ moreMath('f5-7','1.3','跨过整点','Cross an hour',`活动在 11:${40+step} 开始，到 12:${10+2*step} 结束。经过几分钟？`,`An activity runs from 11:${40+step} to 12:${10+2*step}. How many minutes pass?`,30+step,`到整点${20-step}分钟，再加${10+2*step}分钟。`,`There are ${20-step} minutes to noon, then ${10+2*step} more.`);
+ moreMath('f5-8','1.3','周长与面积不同','Boundary versus surface',`长 ${count+3} cm、宽 ${step+1} cm 的纸，周长几 cm，面积几 cm²？`,`Paper measures ${count+3} cm by ${step+1} cm. Give perimeter in cm, then area in cm².`,`${2*(count+step+4)};${(count+3)*(step+1)}`,`周长=2×(长＋宽)，面积=长×宽。`,`Perimeter = 2 × (length + width); area = length × width.`);
+ moreMath('f6-1','1.1','平分后的分数','Share a whole number',`把 ${count} 个同样大的橙子平分给8人，每人几个？用分数表示。`,`Share ${count} equal oranges among 8 people. Give each share as a fraction of an orange.`,fractionOf(count,8),`每人分到总数的1/8：${count}/8。`,`Each gets one eighth of the stock: ${count}/8.`);
+ moreMath('f6-2','1.1','小数单价','Decimal unit price',`丝带每米 $1.20，买 ${step}.5 m 要几元？`,`Ribbon costs $1.20 per metre. What is the cost of ${step}.5 m in dollars?`,mathsRound((step+.5)*1.2),`价钱是长度乘1.20。`,`Multiply the length by 1.20.`);
+ moreMath('f6-3','1.3','部分占整体','Percentage part',`有 ${count*20} 张票，其中15%为儿童票。儿童票几张？`,`Of ${count*20} tickets, 15% are child tickets. How many child tickets are there?`,count*3,`用10%加5%：${count*2}＋${count}。`,`Add 10% and 5%: ${count*2} + ${count}.`);
+ moreMath('f6-5','2.2','水量用水深','Use actual water depth',`容器内底为 ${count}×10 cm，容器总高12 cm，水深 ${step+4} cm。水量多少 ml？`,`A container has an internal base ${count} cm by 10 cm and total height 12 cm. Water depth is ${step+4} cm. Find water volume in ml.`,count*10*(step+4),`乘水深${step+4}，不乘容器总高。1 cm³=1 ml。`,`Use water depth ${step+4}, not full height. 1 cm³ = 1 ml.`);
+}
+
+const reasoningChecks=`
+p1-1|1.7|从左数小敏第4，她左边有几人？|Min is fourth from the left. How many people are to her left?|3|第一到第三这三个位置在她左边，不把她自己算入。|Positions one, two and three are to her left. Do not count Min.
+p1-2|2.5|两盒共有41支笔。白盒16支，黑盒比白盒多几支？|Two boxes hold 41 pens. The white box has 16. How many more are in the black box than in the white box?|9|黑盒有41−16=25支，再用25−16求相差。|The black box has 41−16=25. Subtract 16 again to find the difference.
+p1-3|3.4|有15颗珠子，每3颗穿一串；拿走一整串后还有几串？|Thread 15 beads into strings of 3. Remove one complete string. How many strings remain?|4|先按3颗一组得5串，再减去1串。|15 divided into groups of 3 gives 5 strings. Take away one string.
+p1-4|1.1|一枚50分硬币换成两枚20分和若干枚5分。要几枚5分？|Change a 50-cent coin into two 20-cent coins and some 5-cent coins. How many 5-cent coins?|2|先扣40分，剩10分，是两个5分。|After 40 cents, 10 cents remains. Two fives make ten.
+p1-5|1.4|一条线段从尺的3 cm到11 cm。要画一条短2 cm的线，从0画到哪个cm刻度？|A line runs from 3 cm to 11 cm on a ruler. Draw a line 2 cm shorter starting from 0. At which cm mark should it end?|6|原长11−3=8 cm，短2 cm便是6 cm。|The first length is 8 cm, not 11. Shorten it by 2 cm.
+p1-6|2.4|上午10:40开始玩，半小时后收拾。收拾时是几点？用h:mm。|Play starts at 10:40 am. Tidy up half an hour later. Give the time as h:mm.|11:10|先走20分钟到11:00，再走10分钟。|Move 20 minutes to 11:00, then 10 minutes more.
+p1-7|1.2|两块大小相同的半圆纸片，沿两条直边恰好拼成整圆。原来有几条直边，拼成的整圆外边有几条直边？|Two matching semicircles join along their straight edges to form a circle. How many straight edges were there separately, and how many on the new outside boundary?|2;0|每个半圆有一条直边。接缝在里面，不是外边。|Each semicircle had one straight edge. The join is inside, not on the boundary.
+p1-8|1.1|象形图每个星号代表一个人：甲 ★★★★，乙 ★★。从甲移一人去乙后，两组各有几人？|Each star represents one pupil: A ★★★★, B ★★. One pupil moves from A to B. How many are in each group now, A first?|3;3|甲由4减到3，乙由2加到3。|Reduce A by one and increase B by one.
+p2-1|1.2|小文写下一个三位数：4个百，十位是0，个位比百位大2。这个数是什么？|A number has 4 hundreds, no tens, and an ones digit 2 greater than its hundreds digit. What is it?|406|个位4+2=6；十位仍要写0。|The ones digit is 6; keep the zero in the tens place.
+p2-2|2.1|仓库原有430本，运出185本，又运入96本。现在共几本？|There are 430 books. Send out 185 and receive another 96. How many now?|341|430−185=245，再加96=341。|After the delivery out there are 245. Add 96 to get 341.
+p2-3|3.1|3盒彩笔，每盒4支；另有2盒每盒5支。共几支？|Three boxes have 4 pens each; two more have 5 each. How many pens altogether?|22|两种盒子分开乘：12+10=22。|The groups are not all the same size. Add 3×4 and 2×5.
+p2-4|2.1|同样大的两张纸，甲涂3/8，乙涂5/8。乙比甲多涂整张纸的几分之几？|Two equal sheets have 3/8 and 5/8 shaded. What fraction of a sheet is the difference?|1/4|同样大的八分之一相差2份，2/8=1/4。|The difference is two eighths of the same whole, or one quarter.
+p2-5|1.4|收银机显示$7.05。小可写成75分。他少写了多少分？|A till shows $7.05. Kai records 75 cents instead. By how many cents is his entry too small?|630|正确金额705分，705−75=630分。|The correct amount is 705 cents. Subtract 75.
+p2-6|1.3|三袋米分别重6 kg、9 kg和4 kg。最轻两袋合起来比最重的一袋多几kg？|Bags of rice weigh 6, 9 and 4 kg. How many kilograms heavier are the two lightest together than the heaviest?|1|先选4和6，合计10，比9多1。|Choose 4 and 6 first. Their 10 kg total exceeds 9 kg by 1 kg.
+p2-7|2.2|一次活动从上午8:55到上午10:05。经过几小时几分钟？分别填两数。|An event runs from 8:55 am to 10:05 am. Give whole hours and remaining minutes separately.|1;10|到9:55是一小时，再到10:05是10分钟。|Count one hour to 9:55, then ten minutes more.
+p2-8|1.1|小圆、大方、大方、小圆、大方、大方……第9个图形是一循环内的第几个？|Small circle, large square, large square, repeated. Which position within a block is occupied by shape 9?|3|每3项重复，第9项在第3组末尾。|There are three terms per block; term nine ends the third block.
+p2-9|1.1|回收图每个图标表示4罐，甲有5个图标，乙有3个。甲给乙4罐后，乙相当于几个图标？|In a recycling graph one icon means 4 cans. A has 5 icons and B has 3. If A gives B 4 cans, how many icons represent B now?|4|4罐是一整幅图标，乙从3个图标变为4个。|Four cans equal one icon. Add it to B’s three.
+p3-1|1.4|把5060、5600、5006由小到大排。|Order 5060, 5600 and 5006 from smallest to largest.|5006;5060;5600|千位相同，看百位，再看十位。|The thousands match. Compare hundreds, then tens.
+p3-2|3.4|一本相册每页放6张，132张照片正好放满几页？若拿走2页照片，还剩几张？|An album holds 6 photos per page. How many full pages fit 132 photos? If two full pages are removed, how many photos remain?|22;120|132÷6=22；拿走2×6=12张，余120张。|Divide by six, then subtract the twelve photos on the two pages.
+p3-3|1.4|3/4=9/□，又等于□/8。依次填空。|3/4 = 9/□ = □/8. Fill the denominator and then the numerator.|12;6|第一式同乘3，第二式同乘2。|Scale both terms by 3 for the first blank and by 2 for the second.
+p3-4|1.1|两件物品共$8.40，其中一本书$5.65。另一件几元？若用$10付两件，找回几元？|Two items total $8.40. One book costs $5.65. What is the other price, then the change from $10 for both, in dollars?|2.75;1.60|分别算8.40−5.65和10−8.40。|Subtract the known price from the total, then the total from the amount paid.
+p3-5|1.3|2 km 4 m 与 2 km 40 m 相差几米？|How many metres apart are 2 km 4 m and 2 km 40 m?|36|千米数相同，直接比较40与4。|The kilometres match; subtract 4 m from 40 m.
+p3-6|2.2|手工课12:08结束，已上了49分钟，几点开始？用24小时制。|A craft lesson ends at 12:08 after 49 minutes. At what time did it start? Use 24-hour time.|11:19|退8分钟到12:00，再退41分钟到11:19。|Go back 8 minutes to noon, then another 41 minutes.
+p3-7|1.3|长6 m宽4 m的长方形与边长5 m的正方形，哪个周长较大？若一样大填0，否则填周长差（m）。|Compare the perimeters of a 6 m by 4 m rectangle and a 5 m square. Enter the difference in metres, or 0 if equal.|0|两者周长都是20 m；面积不同不能推出周长不同。|Both perimeters are 20 m, despite different areas.
+p3-8|2.1|一个非正方形的长方形有几对平行边？每条边与几条其他边垂直？|How many pairs of parallel sides does a non-square rectangle have? To how many other sides is each side perpendicular?|2;2|两对对边平行，每条边与两条邻边成直角。|Opposite sides give two parallel pairs. Each side meets two neighbours at right angles.
+p3-9|1.2|一幅条形图每大格3票，甲柱高4格。把纵轴改成每大格2票，同样票数的柱高应是几格？|A bar is 4 intervals high on a scale of 3 votes per interval. On a scale of 2 votes per interval, how many intervals show the same votes?|6|票数不变：4×3=12票，12÷2=6格。|Keep the count of 12 votes fixed; divide by the new interval size.
+p4-1|1.5|49 951取至最接近的百和千，分别是多少？|Round 49 951 to the nearest hundred and then the nearest thousand.|50000;50000|看十位5及百位9，两次都向上进位。|The tens digit is 5 and the hundreds digit is 9. Both roundings carry upwards.
+p4-2|2.3|24与40的全部公因数是什么？由小到大写。|List all common factors of 24 and 40 in increasing order.|1;2;4;8|两数都能被8整除；8的因数1、2、4、8全都适合。列因数表可排除其他项。|Compare the full factor lists. The shared entries are precisely the factors of 8.
+p4-3|3.2|8104÷8。为什么商的中间有一个0？填商即可。|Find 8104 ÷ 8. Keep any zero needed inside the quotient.|1013|8000÷8=1000，104÷8=13，合计1013。|Split into 8000 and 104: 1000 plus 13 is 1013.
+p4-4|2.1|24颗珠子的3/4是红色，红珠中的1/3有斑点。有斑点的红珠几颗？|Three quarters of 24 beads are red. One third of the red beads have spots. How many spotted red beads are there?|6|先求18颗红珠，18÷3=6。第二个整体是红珠，不是全部珠子。|First find 18 red beads, then take one third of that group.
+p4-5|1.2|把2.005、2.05、2.5由小到大排。|Order 2.005, 2.05 and 2.5 from smallest to largest.|2.005;2.05;2.5|补到千分位分别为2.005、2.050、2.500。|Pad with trailing zeros to compare thousandths.
+p4-6|3.2|5条丝带平分22 m，每条多少米？用小数。|Share 22 m equally among five ribbons. Give the length of each in metres as a decimal.|4.4|20÷5=4，余下2÷5=0.4。|Share 20 first, then the remaining 2; each gets another 0.4 m.
+p4-7|1.3|8×5 cm长方形外沿一条长边接一个2×2 cm正方形，共边长2 cm。总面积与外周长各是多少？|A 2 cm square is joined outside an 8 cm by 5 cm rectangle along 2 cm of a long side. Find total area in cm² and outer perimeter in cm.|44;30|面积40+4=44；周长26+8−2×2=30，共边在两图中各出现一次。|Add the areas. Add the perimeters and remove the shared length twice.
+p4-8|1.1|点A、B、C构成角ABC。若把两边倒过来写成CBA，角度变了多少度？|The angle named ABC is renamed CBA using the same two rays. By how many degrees has it changed?|0|顶点仍是B，两边没有移动，角度不变。|B is still the vertex and the rays have not moved.
+p4-9|3.3|方格上的一点在竖直对称轴左侧4格。它和镜像点之间横向相隔几格？|A grid point is four squares left of a vertical mirror line. How many squares horizontally separate it from its reflection?|8|左边4格到轴，再向右4格。|Travel four squares to the line and four more on the other side.
+p4-10|4.3|一个四棱锥的展开图有1个正方形底面，侧面全是三角形。侧面有几个？总面数多少？|A square-based pyramid net has a square base and triangular side faces. How many side faces and how many faces altogether?|4;5|底面四边各连一片三角形，加底面共5面。|One triangle attaches to each of four base edges. Include the base for the total.
+p4-11|1.2|折线图三天的人数依次为16、10、19。哪两天之间变化量较大？只填变化量的人数。|A line graph shows 16, 10 and 19 people on successive days. Give the size of the larger day-to-day change.|9|先降6，后升9。比较变化大小而非符号。|The changes are a fall of 6 and a rise of 9. Compare sizes.
+p5-1|2.2|72÷6×3−4 与 72÷(6×3)−4 的结果分别是什么？|Evaluate 72 ÷ 6 × 3 − 4 and 72 ÷ (6 × 3) − 4.|32;0|同级从左向右，第一式12×3−4；第二式先得括号18。|Work left to right without brackets. With brackets, divide 72 by 18 first.
+p5-2|2.1|2又1/8减去3/4是多少？|What is 2 1/8 minus 3/4?|1 3/8|借1个整数，写成1又9/8，再减6/8。|Regroup as 1 9/8 and subtract 6/8.
+p5-3|2.5|4个水罐各有1又3/8 ℓ水，一共多少升？|Four jugs each hold 1 3/8 litres. How many litres altogether?|5 1/2|1又3/8=11/8，乘4得44/8。|Convert to 11/8, then multiply by four and simplify.
+p5-4|1.2|0.048 kg与480 g，哪个较重？两者相差几克？只填差值。|Compare 0.048 kg and 480 g. Enter the difference in grams.|432|0.048 kg是48 g；480−48=432。|Convert to 48 g first, then subtract from 480.
+p5-5|1.4|本金$750，年利率2%，存满一年后利息及本息合计各几元？|A deposit of $750 earns 2% annual interest for one year. Find the interest and the final amount in dollars.|15;765|利息750×0.02=15；再加回750。|Interest is 750 × 0.02 = 15. Add the principal for the final amount.
+p5-6|1.2|甲机4分钟装52盒，乙机6分钟装72盒。两机同时工作10分钟，共装几盒？|A packs 52 boxes in 4 minutes; B packs 72 in 6. Working together at these rates for 10 minutes, how many do they pack?|250|甲每分钟13，乙12，合计每分钟25。|Add the rates 13 and 12 before multiplying by ten.
+p5-7|1.1|三角形面积30 cm²，底12 cm，另有一条斜边长8 cm。对应垂直高几cm？|A triangle has area 30 cm², base 12 cm and a sloping side 8 cm. Find the perpendicular height to that base in cm.|5|高=2×30÷12。斜边不是自动对应的高。|Height = twice the area divided by the base; do not use the sloping side as height.
+p5-8|2.5|水箱内底25×12 cm，高20 cm，里面只有1.8 ℓ水。水深多少cm？|A tank has internal base 25 cm by 12 cm and height 20 cm. It holds 1.8 litres of water. How deep is the water in cm?|6|1800 cm³÷300 cm²=6 cm，不要用总高20 cm当水深。|Convert 1.8 litres to 1800 cm³ and divide by the 300 cm² base.
+p5-9|1.3|两条直线相交，一个角为126°。它的对顶角和邻补角分别多少度？|Two straight lines cross. One angle measures 126°. Give its vertically opposite angle and its adjacent supplementary angle in degrees.|126;54|对顶角相等；在直线上的邻角和为180°。|Opposite angles are equal; adjacent angles on a straight line sum to 180°.
+p5-10|3.2|平行四边形一个内角比直角大17°，它的邻角多少度？|One angle of a parallelogram is 17° more than a right angle. Find its adjacent angle.|73|该角107°，邻角180−107=73°。|The given angle is 107°. Subtract from 180°.
+p6-1|1.1|3/4千克茶叶平分给6人，每人多少千克？|Share 3/4 kg of tea equally among six people. How many kg each?|1/8|3/4÷6=3/24=1/8。|Divide by 6, or multiply by 1/6, then simplify.
+p6-2|1.1|一件物品降价15%后售$68，减价额是多少元？|An item sells for $68 after a 15% discount. Find the discount in dollars.|12|68对应85%，原价68÷0.85=80；80−68=12。|The sale price is 85% of $80. Subtract the sale price from the original.
+p6-3|1.7|绿珠占全部的2/7，其余为黄珠。黄珠:绿珠是多少？|Green beads make up 2/7 of a collection and the rest are yellow. Find yellow : green.|5:2|7份中黄占5份、绿占2份。注意题目先问黄。|Of seven equal shares, five are yellow and two green. Keep the order requested.
+p6-4|1.5|5x−6与29相等，x是多少？|5x − 6 equals 29. Find x.|7|两边先加6，得5x=35，再除以5。|Add 6 to both sides, then divide by 5.
+p6-5|1.2|半径7 cm的四分之一圆，两条直边都在外周上。若π=22/7，它的周长多少cm？|A quarter circle of radius 7 cm has both radii on the outside boundary. With π=22/7, find the perimeter in cm.|25|整圆周长44，弧长11；加两条半径14得25。|A quarter of 44 is 11. Add two radii, totalling 14.
+p6-6|2.4|长方体体积360 cm³，垂直于某面的边长15 cm。该面面积几cm²？|A cuboid has volume 360 cm³. The edge perpendicular to one face is 15 cm. What is that face’s area in cm²?|24|以该面为底，底面积=360÷15。|Use that face as the base and divide volume by perpendicular height.
+p6-7|1.1|正方形的一条边作等腰三角形的底，三角形位于正方形内，顶角为76°。底边某一端，三角形的腰与正方形相邻边夹角多少度？|An isosceles triangle lies inside a square, sharing one square side as its base. Its vertex angle is 76°. At one end of the base, find the angle between the sloping side and the adjacent square side.|38|底角=(180−76)÷2=52°，直角内还剩90−52=38°。|Each base angle is 52°. Subtract it from the square’s 90° corner.
+p6-8|1.2|甲组2人平均9分，乙组6人平均13分。两组合并后平均几分？|Two pupils average 9 marks and another six average 13. Find the average of all eight.|12|总分2×9+6×13=96，再除以8，不能直接平均9和13。|Combine 18 and 78 marks, then divide the 96 marks by eight.
+f5-1|1.3|67 482取至最接近的百后，比原数大多少？|Round 67 482 to the nearest hundred. By how much does the rounded value exceed the original?|18|取至百是67 500，减67 482得18。|67 500 minus 67 482 is 18.
+f5-2|2.2|84个饼，按每袋7个分装。已经装好5袋，还要装几袋？|Pack 84 buns seven per bag. Five bags are ready. How many bags remain to be packed?|7|总共84÷7=12袋，扣去5袋。|There are twelve bags in all. Subtract the five already packed.
+f5-3|3.5|6和8的第一个正公倍数与第二个正公倍数分别是什么？|Give the first and second positive common multiples of 6 and 8.|24;48|8、16、24、32、40、48中，24和48也是6的倍数。|List multiples of 8 and keep the ones divisible by 6.
+f5-4|3.1|把3又2/5写成假分数，再把19/6写成带分数。|Convert 3 2/5 to an improper fraction and 19/6 to a mixed number.|17/5;3 1/6|3×5＋2=17；19÷6=3余1。|Three wholes are 15 fifths. For the second, 19 divided by 6 is 3 remainder 1.
+f5-5|1.2|0.7、0.077和0.707，从小到大排。|Put 0.7, 0.077 and 0.707 in increasing order.|0.077;0.7;0.707|把0.7看作0.700，再比较各位。|Think of 0.7 as 0.700 and compare the place values.
+f5-6|1.1|“每分钟12张”是打印率。3台这样的打印机同时运行，每分钟共印几张？|Each printer produces 12 sheets per minute. What is the total rate for three such printers in sheets per minute?|36|三台同时工作，要把三个每分钟12张相加。|Add three equal rates because the printers work at the same time.
+f5-7|1.4|晚上11:08用24小时制怎么写？|Write 11:08 pm using the 24-hour clock.|23:08|晚上11点加12得23，分钟不变。|Add 12 to the hour; keep 08 minutes.
+f5-8|1.5|正方形面积100 cm²，周长多少cm？|A square has area 100 cm². Find its perimeter in cm.|40|10×10=100，边长10，周长4×10=40。|Find the side first: 10 × 10 = 100. Four sides measure 40 cm.
+f5-9|2.5|一个点周围有三个角，分别为85°、140°和未知角。未知角多少度？|Three angles around one point are 85°, 140° and an unknown angle. Find the unknown angle in degrees.|135|点周总和360°，减85及140。|Subtract both known angles from 360°.
+f5-10|1.2|表里有红12盆、黄9盆、白色未知，总共34盆。白色几盆？|A table shows 12 red pots and 9 yellow pots. The rest of the 34 pots are white. Fill the white entry.|13|总数减已知两类：34−12−9。|Subtract the two known categories from 34.
+f6-1|2.2|2升水装成每瓶1/4升，可装几瓶？|Pour 2 litres into bottles holding 1/4 litre each. How many bottles?|8|每升能装4瓶，两升装8瓶。|There are four quarter-litres in one litre, so eight in two.
+f6-2|1.3|算13÷8并取至小数点后两位。|Calculate 13 ÷ 8 and round to two decimal places.|1.63|商1.625，千分位5，百分位进一。|The quotient is 1.625. Round the hundredths digit up.
+f6-3|1.4|两件各$25的衣服，一件减价20%，另一件原价。共付几元？|Two shirts are marked $25 each. One has a 20% discount; the other is full price. How much is paid in dollars?|45|折扣仅作用于一件：25×0.8+25=45。|Only one shirt costs $20. Add $25 for the other.
+f6-4|1.3|6×6 cm的正方形旁接底6 cm、高3 cm的三角形，图形没有重叠。总面积几cm²？|A square of side 6 cm and a triangle of base 6 cm and perpendicular height 3 cm meet without overlap. Find the total area in cm².|45|36＋6×3÷2=45。|Add the square’s 36 to the triangle’s 9.
+f6-5|2.3|水箱中有2400 cm³的水。倒出0.9升后还剩几毫升？|A tank holds 2400 cm³ of water. After pouring out 0.9 litre, how many millilitres remain?|1500|1 cm³=1 ml；0.9升=900 ml。2400−900=1500。|Use the same unit: 2400 ml minus 900 ml.
+f6-6|1.2|一个三角形已有两角47°和65°。第三角比直角小多少度？|Two angles of a triangle are 47° and 65°. How many degrees smaller than a right angle is the third?|22|第三角180−47−65=68°，90−68=22°。|First find the third angle, 68°, then its difference from 90°.
+f6-7|1.2 平均|三次平均14分，头两次为10和17分。第三次几分？|The average of three scores is 14. The first two are 10 and 17. Find the third.|15|总分42，减去头两次共27分。|The total is 42. Subtract the first two scores, totalling 27.
+`.trim().split('\n');
+for(const row of reasoningChecks){
+ const [id,code,zh,en,key,why,reason]=row.split('|');
+ moreMath(id,code,'易错点复练','Check a common misconception',zh,en,key,why,reason);
+ if(id==='f5-4')units.find(unit=>unit.id===id).questions.at(-1).extra='exact';
+}
+
 const waterReference='https://www.moe.gov.sg/media/newsroom/news/speech/2026/851677b7-137d-44d9-a5b8-70dd7129490c.png';
 const challenges=[
  {
@@ -1817,6 +2070,95 @@ hclUnit('exam-read-two',0,'试卷二｜阅读理解（二）','归纳、概括�
  ['答','第22题　作者在第一段和最后一段两次写地图的摆放方式，有什么作用？','开头“我”特意露出蓝线，想展示自己认为最好的路；结尾把图摊平，是让不同使用者看清两条路线并自己选。前后照应，写出“我”看问题的变化。','自核（4分）：说清开头、结尾各自含义；联系不同需要，指出前后变化。',null,4],
  ['答','第23题　有人建议删掉蓝线，只留下橙线。你会怎样回应？结合文章说明理由。','我主张都留下。蓝线确实较短，适合能跨门槛又赶时间的人；橙线标出斜坡，方便坐轮椅的人。把条件写清，让使用者自己作选择，比替所有人决定更周到。','自核（4分）：立场、蓝线路况、橙线路况、从使用者角度解释选择。其他立场如能回应材料和需要也可讨论，不按固定句子判错。',null,4]
 ],{paper:'二',range:'17—23'});
+
+hclUnit('1-pocket',1,'口袋里的小纸条','识读、量词、朗读与写话','先找人物和物品，再把短句连成一件事。','小雨的口袋里有一张纸。纸上画着一只猫。弟弟说：“猫的尾巴呢？”小雨笑了，把纸翻过来。长长的尾巴画到背面去了！',[
+ ['选','纸在哪里？','小雨的口袋里','第一句点明了位置，不是在弟弟手里。',['小雨的口袋里','桌底','猫的背上']],
+ ['填','一（　）纸，一只猫。填量词。','张','纸张薄而平，常用“张”来数。'],
+ ['选','“翻过来”以后，弟弟会看到什么？','猫尾巴','最后一句说尾巴画到了背面。',['另一张纸','猫尾巴','一条鱼']],
+ ['说','轮流读弟弟的问话和小雨的回答。替小雨说一句原文没有写出的回答。','弟弟：“猫的尾巴呢？”小雨：“你看，在纸的另一面呀！”','回答要解决弟弟的疑问；问话和回答的语气有所不同。'],
+ ['做','在田字格里写“大、太”。哪一笔使第二个字不同？','“太”比“大”多一点。','对照字形与点的位置，再各组一个词，如“大门、太阳”。'],
+ ['答','用“先……再……”说说怎样看完整幅画，再写下来。','先看纸上的猫，再把纸翻过来看它的尾巴。','两个动作的次序要正确。']
+]);
+hclUnit('2-table',2,'食堂里的两张牌','读告示、听说互动、短句','读清楚牌子指的是时间、地点，还是行动。','【蓝牌】请在这里排队买面。\n【黄牌】用过的碗放这里。\n小东一手端着空碗，一手指着蓝牌说：“我要到那里去。”妹妹看着两张牌，拉了拉他的衣角。',[
+ ['选','小东现在应去哪个牌子前？','黄牌','他端的是空碗，不是要去买面。',['蓝牌','黄牌','两处都行']],
+ ['填','从短文里抄一个量词：两（　）牌。','张','文中用“张”来数牌。'],
+ ['答','妹妹为何拉衣角？','她想提醒小东看清牌子，不要把碗送到买面的队伍里。','用手上的物品和牌子的用途来推断。'],
+ ['说','如果是你，会怎样提醒小东？','哥哥，黄牌那边才收用过的碗，我们一起过去吧。','有正确地点，也留意礼貌。'],
+ ['答','给排队的人写一句温和的提醒，意思是不要挤。','请大家一个一个来，留一点空间。','对象清楚，说明要怎么做。'],
+ ['选','哪一句正确使用“再”？','我先放碗，再洗手。','“再”表示接着做另一个动作；“在”可表示地点。',['我先放碗，再洗手。','我再食堂吃饭。','黄牌再门边。']]
+]);
+hclUnit('3-lost',3,'一顶帽子的两则消息','通知、比较资料、书面互动','两份消息可以互相印证，也可能只说了事情的一部分。','【招领】周二课间，在球场西门外拾到帽子一顶。请失主到办公室说出帽上的特别记号。\n【留言】美琳，我把蓝帽子忘在西门外了。帽子里面缝着一条白色带子，上面有妈妈写的一个“禾”字。你看见它了吗？——小禾',[
+ ['填','从招领启事中找出两个字，指丢东西的人。','失主','“拾到”是捡到，“失主”是失物的主人。'],
+ ['选','两则消息直接相同的线索是哪项？','西门外','颜色和白带只在留言中出现。',['白带','蓝色','西门外']],
+ ['答','为什么招领启事不把特别记号写出来？','让来领的人自己说出记号，可以帮助辨认真正的主人。','解释办法和目的，不能说启事作者一定忘记了。'],
+ ['答','小禾怎样向办公室说明这顶帽子是她的？','我的帽子里面有条白带，带上写了“禾”。我在球场西门外弄丢了它。','至少提供一项别人不易知道的特征。'],
+ ['说','扮演美琳，告诉小禾该去哪儿、带上什么信息。','去办公室问问吧。记得把帽子里面那条白带和“禾”字说清楚。','不要保证肯定是那顶，要留待核实。'],
+ ['答','为找到帽子后的小禾写一句回复。','我到办公室核对了白带，已经领回帽子。谢谢你提醒我！','交代结果，并回应朋友。']
+]);
+hclUnit('4-door',4,'没有响起来的门铃','人物推断、语意、动作描写','留意人物选择不做的事，它也可能透露人物的想法。','子恩答应替邻居送回一本图册。到了门口，他举起手，正想按铃，却看见门上贴着“宝宝刚睡着”。他把手收回来，轻轻敲了两下。过了一会儿，邻居打开门，朝他竖起拇指。',[
+ ['填','“竖起拇指”的“竖”是表示方向的动词。它的反义方向是“横”还是“轻”？','横','横、竖是方向，“轻”描述力度等。'],
+ ['答','子恩改变了哪个动作？什么使他改变？','他原想按铃，读到宝宝刚睡着的字条后，改成轻轻敲门。','指出原动作、线索及新动作。'],
+ ['答','邻居没说话，为什么竖起拇指？','邻居欣赏他留意字条又放轻声音，才用手势表示感谢或称赞。','用情境支持解释，不能只说“因为开心”。'],
+ ['选','哪一句不是文中明说的事实？','宝宝一定没醒','文中没有交代宝宝之后的情况。',['门上有字条','宝宝一定没醒','子恩敲了两下门']],
+ ['答','把“他很小心”改成一个具体动作，不重复“轻轻敲了两下”。','他把图册紧贴在胸前，连翻页的手也停住了。','动作要与怕吵醒宝宝相关。'],
+ ['说','如果邻居没开门，讨论另一个既能还书又不吵人的办法。','我会发条短信说明自己来过，约个方便的时间再送，不把图册丢在门外。','说明如何兼顾归还、安全与休息。']
+]);
+hclUnit('5-ledger',5,'义卖报告里的“全部”','辨别证据、评价与修订','数字能支持具体结论，不一定能支持带有“都、总是”的判断。','收摊后，文康写道：“同学们都喜欢我们的书签。”搭档把收款簿推过来：“三十张卖了二十二张。你能从簿子里看见没买的人为什么没买吗？”文康想起一位同学说自己带的钱不够，便划掉了“都”。',[
+ ['填','从短文中抄出文康删掉的一个字。','都','它把局部现象扩大成所有人的意见。'],
+ ['答','“卖了二十二张”不能证明什么？','不能证明所有同学都喜欢，也不能证明没买的人都不喜欢。','分清购买行为和个人喜好。'],
+ ['选','哪句最适合写进销售记录？','本次准备三十张，售出二十二张。','能从簿子直接查证。',['八个人讨厌书签。','本次准备三十张，售出二十二张。','所有买家下次还会来。']],
+ ['答','给报告补一句既有判断又不过度肯定的话。','超过一半的书签售出了；如果想了解同学喜欢哪些图案，还需要收集他们的意见。','数字与推断分开，说明还缺什么证据。'],
+ ['说','设计一句不会诱导对方的调查问题。','你会不会选这种书签？能说说原因吗？','避免“是不是非常喜欢”这类带答案的问题。'],
+ ['答','解释文康最后的动作怎样表现他的态度。','他肯根据提醒删去过强的字眼，说明他愿意修正说法，而不只是为摊位说好话。','用动作说明品质。']
+]);
+hclUnit('6-caption',6,'同一张照片的两个标题','细读、论证、书面表达','标题可以引导读者，却不能为照片添加未经证实的故事。','班刊征稿。照片里，国安撑着一把伞站在校门口，伞尖滴着水，身旁一位低年级同学正系鞋带。编辑想用《雨中的英雄》，摄影同学却写《等一等》。国安看了说：“我不知道他为什么停下，只是大家一起放学，我也没急着走。”',[
+ ['答','哪些是照片直接可见的信息？列举两项。','国安撑伞站在校门口，身旁同学正在系鞋带。','不要写“国安救了他”等看不见的因果。'],
+ ['答','为什么国安的话会让编辑重新考虑第一个标题？','他只说自己没急着走，没有说做了英勇的事；“英雄”把普通举动夸大了。','将措辞与证据比较。'],
+ ['答','不超过十五个汉字概括两人的分歧。','标题该突出英雄还是等待。','指出争论的是照片的诠释，不是摄影技术。'],
+ ['答','提出第三个标题，并说明它怎样既吸引人又不过度推断。','《校门口的片刻》：点明地点和短暂停留，把两人的关系留给读者观察。','标题和理由要相配。'],
+ ['答','写一则给摄影同学的简短留言，询问发布前应确认的一件事。','你好，这张照片有两位同学的正面，请问他们是否同意在班刊刊登？若还没有，我们先征求意见。','说清对象、事项及后续行动，语气得体。'],
+ ['选','“国安没有急着走”与“国安故意挡住去路”有什么区别？','后一句加入未经证实的意图','停留是行为，挡路的动机不能从这里断定。',['两句同义','前一句更夸张','后一句加入未经证实的意图']]
+]);
+function addHclForm(form,data){
+ const prefix=`mock-${form}-`,mark=`模拟 ${form.toUpperCase()} · `;
+ hclUnit(prefix+'write',0,mark+'卷一｜写作二选一','命题作文、完成文章','限时练习可用50分钟，两题只选一题。写一篇200字以上的记叙文，先构思再成篇。','自选其一。命题作文紧扣题眼；完成文章要延续所给开头的人物、视角和情境。',data.writing.map(([prompt,key,why])=>['作文',prompt,key,why,null,40]),{paper:'一',range:'二选一',writingChoice:true,form});
+ hclUnit(prefix+'cloze',0,mark+'卷二｜综合填空','语境、搭配','先通读短文，再把词语代回去。每题2分。','词库：'+data.bank.join('、')+'。\n'+data.cloze,data.words.map(([key,why],pos)=>['选',`第${pos+1}题　选择适合〔${pos+1}〕的词语。`,key,why,[],2]),{paper:'二',range:'1—5',bank:data.bank,form});
+ hclUnit(prefix+'edit',0,mark+'卷二｜字词改正','辨字、辨义','按指定范围改字或改词。先读完整句，再写所需答案。',data.editText,data.edits.map(([prompt,key,why],pos)=>['填',`第${pos+6}题　${prompt}`,key,why,null,2]),{paper:'二',range:'6—10',form});
+ for(const [index,section] of data.readings.entries()){
+  const start=index?17:11,marks=index?[2,3,3,4,4,4,4]:[2,2,2,3,3,4];
+  hclUnit(prefix+'read-'+(index+1),0,mark+'卷二｜'+section[0],'开放式阅读理解','先独立作答。示例不是唯一答案；用原文依据核对推理。分问分值与要点为本站设置。',section[1],section[2].map(([prompt,key,why],pos)=>['答',`第${start+pos}题　${prompt}`,key,why,null,marks[pos]]),{paper:'二',range:index?'17—23':'11—16',form});
+ }
+}
+addHclForm('b',{
+ writing:[
+  ['命题作文：《这一次，我没有插嘴》。写出你为何想插嘴、后来怎样做及事情的结果。','我把计时器放在桌面上。我们只有十分钟商量怎样分配班会的工作，偏偏第一次当组长的俊杰说一句就停一停。我张开嘴，差一点替他把任务全分好了。\n他低头看着一张画满格子的纸。我以为他忘了下一句，坐在旁边的敏敏却把椅子往后挪了挪，让他能把纸摊平。我这才看清，每一格里都写着一个同学上次做过的工作，只剩最后一格是空的。\n我把伸出去的手缩回来。俊杰抬起头问：“谁上次一直站在幕后，这次想试试报幕？”平时不太开口的秀丽举起了手。我原本准备脱口而出的安排里，根本没有她的名字。\n计时器响时，纸上的格子刚好填完。那十分钟并没有因为我少说几句话而浪费。离开教室前，我向俊杰借来那张纸，在下次班会的记事本上也画了一排格子。','转折不是突然变得有礼貌，而是在看清格子后明白对方已有考虑。检查开头“想插嘴”和结尾的行动是否前后照应。'],
+  ['完成文章：“开门时，一片小小的叶子从门缝飘了进来。我弯腰一看，叶子背面竟写着一行字……”请续写。','“请到楼下的老树旁来。”字歪歪的，我一眼就认出是邻居小康写的。上周他曾想教我拓印树皮，我嫌麻烦，随口说改天再去。我捏着叶柄下楼，以为他又摆好了纸和蜡笔。\n树下却只有一张空凳子。小康从树后探出头，手里拿着一本薄薄的册子。他明天就要搬走，想把这里的树留在新家，却不想折下树枝。我这才知道，这不是一张催我赴约的字条，而是他最后一次请我帮忙。\n我们把纸轻轻贴在树干上，用蜡笔侧面慢慢擦过。第一张纸歪了，我正要揉掉，小康却把它摊开，说那条歪线就像我们每天绕过树根的小路。我们把两张纹路不同的纸并排贴进册子，在下面写好日期。\n第二天，他把册子装进书包。我没有再说“改天见”，而是把自己的地址写在最后一页，约好收到他的第一封信时，回寄一片新画的叶子。','接住“叶子背面的字”，解释字条来源、目的及人物关系；拓印和通信是可以看见的行动，不必用一段大道理结束。']
+ ],bank:['提醒','犹豫','分担','忽视','顺序','坚持','取代','温和'],
+ cloze:'说故事比赛前，小芸一直〔1〕要不要报名。老师没有替她作决定，只〔2〕她先把故事讲给一个人听。听完后，朋友没有挑她的发音，而是指出两段事情的〔3〕颠倒了。小芸重新画了一张情节图，每天〔4〕练一小段。她终于明白，伙伴的鼓励不能〔5〕自己的练习。',
+ words:[['犹豫','“要不要”显示拿不定主意。'],['提醒','老师让她注意可先试讲，不是替她决定。'],['顺序','“颠倒”的是情节的前后。'],['坚持','每天持续而不中断。'],['取代','鼓励有帮助，但不能替代本人练习。']],
+ editText:'星期一，组员到植物园参观。老师事先说明，各组要〔6〕遵守观察记录，不可只凭印象填写。到了池边，丽丽拿出〔7〕望远竟，看清一只鸟的羽色。她轻声〔8〕问侯管理员，并请教鸟的名字。回校后，她把两张不同日期的照片〔9〕比赛了一番，终于〔10〕辩认出同一只鸟。',
+ edits:[['“遵守观察记录”用词不当。用表示“把观察所得写下来”的两个字替换“遵守”。','做好／完成／填写','“做好／完成／填写观察记录”可通，“遵守”常搭配规则。'],['“望远竟”中“竟”应改成哪个字？','镜','望远镜是看远处物体的器具。'],['“问侯”的“侯”应改成哪个字？','候','“问候”指打招呼、表示关心。'],['把“比赛”换成表示对照异同的两字词。','比较／对比','两张照片用来比较，并不参加竞赛。'],['“辩认”的“辩”应改成哪个字？','辨','辨认是分辨并认出；辩论才用“辩”。']],
+ readings:[
+ ['阅读理解（一）',`① 阿荣在社区阅览角值班。他把新到的图书按封面颜色排得整整齐齐。站远一看，书架像一条彩虹。他拍了张照片，打算给老师看。\n② 一个小女孩来找恐龙的书。阿荣问她封面是什么颜色，她摇头。他只好从红色的一端一本本翻过去。等找到时，女孩的爸爸已经在门口看了两次手表。\n③ 阿荣把手机放进口袋。他先在两块硬纸板上写下“故事”和“知识”，把书分开放，再在知识类里插了一张画着恐龙的小卡。第二天，女孩来还书，顺着卡片把书放回原处，还找到另一本讲化石的书。\n④ 照片里的彩虹不见了。阿荣重新拍了一张，这次镜头对着女孩自己找到书的那只手。`,[
+ ['抄出第①段表示有条有理、不凌乱的词。','整整齐齐。','定位排书后的状态。'],['阿荣最初按什么标准排书？他觉得效果如何？','按封面颜色排，他觉得像彩虹一样好看。','标准和主观感受各一点。'],['为什么女孩摇头后阿荣只好逐本翻找？','书按颜色放，但她只知道题材，不知道封面颜色。','把读者知道的信息与排法相对照。'],['爸爸两次看手表，这个动作有什么作用？','暗示找书花了不少时间，也让人看出旧排法不方便。','由动作推断，不必断言爸爸生气。'],['第二天的哪两件事说明新排法有用？','女孩能把书归回正确位置，又能自己找到另一本相关的书。','指出归还与寻找两个用途。'],['两张照片的重点有何不同？从中看出什么变化？','第一张重在书架好看，第二张重在读者能用。阿荣从欣赏自己的布置，转为留意别人实际找书的需要。','比较拍摄对象及它们反映的判断标准。']]],
+ ['阅读理解（二）',`① 为了做口述历史作业，我带着四个问题去访问婆婆。第一个是“您小时候最爱吃什么？”我按下录音键，眼睛却一直盯着纸上第二行。\n② “最爱吃鱼丸面，不过我记得最清楚的是那个空碗。”婆婆说。我急着问下一题，一时没听清“空碗”两个字。回家整理录音时，我才听见后面有很长的停顿。原来我以为答案已经说完，她却像在等我问下去。\n③ 第二天我没带问题纸，只带了录音笔。我问空碗的事。婆婆告诉我，小时候她替邻居送面，跑得太快，汤洒了一地。她捧着空碗回去，以为摊主一定要她赔钱。摊主却先替她擦去手背上的汤，再教她端碗时不要只看脚尖。\n④ 我把这段话剪进班级节目，没有加上“摊主真善良”的旁白。节目播出时，坐在后排的同学低头看看自己的手背。回座位后，他问我：“那个摊主是不是怕她烫伤？”我打开记事本，把他的问题也记下来。`,[
+ ['第①段哪个动作暗示“我”没有专心听？','眼睛一直盯着纸上第二行。','抄出与准备下一题有关的动作。'],['婆婆停顿和“我”的误解有什么关系？','婆婆可能等“我”追问空碗；“我”却以为她答完了，急着换题，错过了故事。','区别两个人对停顿的理解。'],['第二次访问的准备有何变化？为什么？','不再带问题纸，只带录音笔；“我”想顺着婆婆的话追问，不再被预设题目牵着走。','写出具体变化及原因。'],['摊主做了哪两件出乎婆婆意料的事？','没有先要她赔钱，而是先擦掉手背上的汤，再教她怎样端好碗。','交代原来的预期与实际行动。'],['不超过二十个汉字概括“我”重新访问的收获。','追问空碗，听到了摊主关怀婆婆的往事。','突出追问及故事核心，不罗列四个问题。'],['不加评价的旁白反而有效，你怎样理解？','动作本身已能让听众感受摊主的关心。不先给结论，听众能从细节形成自己的问题。','联系同学看手背和追问的反应。'],['末句“我”又记问题，与开头拿着问题纸是否矛盾？说明看法。','不矛盾。开头是照着预设问题走而忽略回答；结尾是认真听了同学的反应后记录新问题。问题仍有用，关键是能不能真正听人说话。','须比较问题的来源及“我”的态度，而非简单否定准备工作。']]]
+ ]});
+addHclForm('c',{
+ writing:[
+ ['命题作文：《原来我也能帮上忙》。选一件具体的事，写出你怎样从旁观变成参与。','排练那天，我的声音刚好哑了。我看着名单上自己的名字被轻轻划掉，拿起水壶就想离开礼堂。少一个报幕的人，老师总能再找一个，我还留在这里做什么呢？\n后台忽然传来一阵轻响。原来扮小树的同学提早上场，把正在换幕的伙伴挡在半路。他们听不清前台的音乐，只能伸长脖子猜。我坐在侧门旁，既看得见舞台，又看得见后台。一个念头冒出来：出声不是报信的唯一办法。\n我找来三张颜色不同的卡纸，在上面分别画了“等候”“准备”和“上场”的图案。趁老师让大家休息时，我把想法演示了一遍。起初，我一见到前面的演员转身就举起“上场”，结果还是早了。我们把提示改在最后一句台词说完以后，又试了两次。\n正式演出时，我没有讲一个字。最后一棵“小树”走上台前，那位同学回头看了我一眼。我把手中的卡片慢慢放下，水壶还在原处，我却已经不想走了。','题眼是“原来”和“也”。先交代遇到限制，再写发现他人需要、尝试和调整，结果才显得可信。'],
+ ['完成文章：“我答应替姐姐把包裹送到楼下。刚走到电梯口，里面传出一阵沙沙声。我停住脚步……”续写时解释声音与后续行动的关系。','我把包裹轻轻放在地上，耳朵贴近纸盒。又是一阵细响，好像有什么在里面来回滑动。我差点扯开胶带。可姐姐只托我送盒子，并没有让我拆，我便抱着它回去问清楚。\n姐姐摸了摸盒底，脸色一变。原来里面是她为社区展览做的纸船。每条船下面本来都垫着小纸圈，回程巴士上颠了一下，纸圈可能松了。我们一同拆开盒子，一条小船果然滑到了角落，船头微微翘起。\n“楼下的人还在等。”姐姐看看钟。我跑到楼下，把事情说明白，又请负责布展的叔叔等我们几分钟。他递给我一些干净的软纸，说可以叠成小格子，把船分开固定。我带着纸上楼，姐姐修船头，我来量格子的宽度。\n第二次走到电梯口，我特地停了一下。盒里这回安安静静的。到了楼下，叔叔打开盒盖，我们没有急着介绍哪条船最漂亮，而是先一起数了数：每一条都稳稳地待在自己的小格子里。','承接第一人称、送包裹和沙沙声；不要为了制造意外而忘了交付包裹。说明为何先问而不是擅拆。']
+ ],bank:['维持','限制','腾出','察觉','建议','接受','均匀','代价'],
+ cloze:'阅览室的志愿者一直想〔1〕安静的环境。可是搬书车一经过门口，轮子就会响。小林蹲下来看，才〔2〕一只轮子卡着纸片。他请大家〔3〕一点位置，把车推到墙边检查。伙伴〔4〕先取出纸片再试推。大家〔5〕了这个办法，不久车子便能安静地前行。',
+ words:[['维持','让安静的状态持续。'],['察觉','检查后才发现异常。'],['腾出','把原来占用的空间空出来。'],['建议','伙伴提出办法，不是强行决定。'],['接受','大家采纳这个办法。']],
+ editText:'制作班报时，慧心〔6〕担人小编辑。她先核对活动的日〔7〕其，再把照片按先后〔8〕循序排好。一位同学写了三次同样的经过，慧心请他〔9〕消灭多余的句子。班报印好后，两人向全班〔10〕借用了各自学到的经验。',
+ edits:[['“担人小编辑”的“人”应改成什么字？','任','“担任”表示担当某项职务。'],['“日其”的“其”应改成什么字？','期','表示年月日的是“日期”。'],['把“循序”改成能放在“按先后……排好”中的两字词。','顺序／次序','“按先后顺序／次序”是合适搭配。'],['将“消灭”改成适合修改文章的两字词。','删去／删除／删掉','多余的句子应删掉，不说消灭句子。'],['把第10处“借用”换成表示向听众说明情况的两字词。','介绍／讲述','自己的经验不需要向全班“借用”。将经验说给大家听，可用“介绍”或“讲述”。']],
+ readings:[
+ ['阅读理解（一）',`① 放学后，健文总抢在别人前面把球收进袋子，教练夸他动作快。新学期，教练交给他一串器材柜的钥匙。健文把钥匙穿在鞋带上，走路叮当作响。\n② 一天，他急着赶巴士，把柜门一推便跑了。第二天，一只球滚在柜外，柜门留着一道缝。他马上掏出钥匙说：“我明明锁了！”教练没争，只让他慢慢做一遍昨天的动作。\n③ 健文推上柜门，转动钥匙，拔出来，再轻轻一拉——门又开了。原来柜底一条绳子夹在门边，门没有合紧。他把绳子绕好，重新锁门，伸手再拉一次。这一次门纹丝不动。\n④ 后来健文还是第一个开始收球，却不再总是第一个离开。钥匙在鞋带上不再叮当响了，被他放进了有拉链的口袋。`,[
+ ['抄出形容柜门一点儿也不动的词。','纹丝不动。','看重新锁门并拉门之后的结果。'],['教练起初为什么夸健文？','他常抢先把球收好，动作很快。','说明教练看到的具体表现。'],['发现球滚在外面时，健文最先怎样回应？','他立刻拿出钥匙，坚称自己明明锁过门。','答他的动作及话语，不急着评断。'],['教练让他重做动作而不争辩，有什么好处？','让他亲眼发现转过钥匙也可能没有锁紧，比口头责备更容易查出绳子夹门的原因。','联系柜门能被拉开的实际结果。'],['“第一个开始”却不总是“第一个离开”说明什么？','他仍主动做事，却愿意多花时间检查，不再只求动作快。','前后两半都解释。'],['用“保管钥匙”还是“对工作负责”作主题更恰当？举例说明。','“对工作负责”更恰当。健文发现只转钥匙不够，学会整理绳子并拉门检查。钥匙只是帮助写出他态度转变的物件。','主题应能解释人物的前后变化，而非只指出物品。']]],
+ ['阅读理解（二）',`① 义演节目单快印好了，角落里却还留着一个空框。负责排版的我在里面打上“特别感谢”，填入三位领演同学的姓名。小亭指着空框的边沿说：“那几个每天收椅子的人呢？”我说：“不可能把每个人都写上去。”\n② 第二天下午，我到礼堂送校样。台前没有人，只有一排排椅子整齐地靠在墙边。我想把节目单放在第一张椅子上，椅脚却摇晃起来。一个低年级男孩从后面跑来，把一张折好的硬纸片塞到椅脚下。“这张要靠墙，不能给观众坐，”他解释，又在椅背贴上一张修理字条。\n③ 我没有立刻问他的名字。我跟着他走了一圈，才知道那些堆好的椅子先按好坏分开，再按第二天要摆的行数分堆。以前我以为所谓收椅子，不过是把它们搬到一起。\n④ 回到教室，我删掉了三个人名，小亭却摇头：“别人做的事也不该因为我们没空写，就像没发生过。”我们最后留下领演名单，另在框里画了后台工作的路线：从检查椅脚，到标记、送修和重新摆放。框下还有一句：“也谢谢每一双没有出现在舞台上的手。”`,[
+ ['第①段“我”起先打算怎样使用空框？','打上“特别感谢”，只填三位领演同学的姓名。','写标题用途和所选的人。'],['男孩塞纸片之后为什么还要贴字条？','垫纸只暂时稳住椅子，不代表修好了。贴字条提醒别人不要让观众坐，并安排修理。','从“不能给观众坐”推出目的。'],['“我”为什么没有立刻问男孩的名字？作一个有依据的推断。','“我”开始想了解他们究竟做了什么，而不只是赶紧添一个名字；后来跟着走一圈正是证据。','推断要与之后的行动相容。'],['“我”对收椅子的理解怎样改变？','以前以为只是搬到一起；现在知道要检验好坏、标记待修，还要按摆放行数分堆，是关乎安全和次日安排的工作。','指出新知道的至少两项具体工作。'],['不超过二十个汉字概括第④段解决问题的办法。','保留领演名单，用路线图感谢后台工作者。','保留名单和展示后台两方面缺一不可。'],['小亭先问收椅子的人，后来又反对删掉领演名字。她的想法变了吗？','没有。她一直希望不同人的付出都被看见，补上后台人员不等于抹去领演者的劳动。','以两次言行说明同一原则。'],['最后一句为什么用“手”而不是再列一串姓名？结合全文作答。','“手”指许多实际做事的人，与检查、标记等动作呼应。列姓名可能漏掉人；写工作及感谢的话既具体又照顾到没上台的人。','解释“手”的所指，联系空框有限及路线图的作用。']]]
+ ]});
 
 const studioUnits=[];
 const studioSources={
@@ -2375,6 +2717,525 @@ sci('foundation-exam','fsc-b','Booklet B: short and structured responses¦乙册
  written('(a) A green plant gets water and carbon dioxide but no light. Which condition for food production is missing? What food would normally be made? (b) Name the main natural source of this light and one gas the plant normally releases during photosynthesis.¦（a）绿色植物有水和二氧化碳，却没有光。制造食物缺少什么条件？通常制造什么食物？（b）这种光的主要天然来源是什么？光合作用通常释放什么气体？','(a) Light is missing; sugar is the food. (b) The Sun is the main source and oxygen is released.¦（a）缺少光；制造的食物是糖。（b）光的主要天然来源是太阳，释放的气体是氧气。','Distinguish the energy source, food product and gas output.¦区分能源、食物产物和释放的气体。')
 ],{itemMarks:[2,2,2,2,2,4,4,4,4,4]});
 
+el('p1','p1-bell','Who rang the bell?','Sounds, sequence and short sentences','Read each sentence aloud. Match the naming word to its action. Say what happened before writing about it.','A bell rang. Nan opened the door. A boy held up a red bag. “Is this yours?” he asked. Nan looked inside and saw her green scarf.',[
+ shortAnswer('Copy the word that names the sound-maker in the first sentence.','bell','The bell made the sound; rang tells what it did.'),
+ choice('Which word begins with the same sound as “bag”?','door~boy~scarf',1,'Bag and boy start with /b/.'),
+ choice('Who opened the door?','The boy~The scarf~Nan',2,'The second sentence names Nan as the person opening it.'),
+ written('Ask Nan a question about the scarf.','Is your scarf green?','Use a question word or question pattern and a question mark.'),
+ written('Write one sentence telling what Nan saw.','Nan saw her green scarf inside the bag.','Start with a capital, name the scarf and finish with a full stop.'),
+ written('Tell a partner the story in two actions, in order.','First Nan opened the door. Then she looked in the bag.','Use the same doer for both actions and keep the order.')
+]);
+el('p2','p2-kite','The torn kite','Grammar, vocabulary and recount','Read for the problem, the action and the result. Use the past tense for events that have finished.','The wind pulled Jo’s kite into a bush. Jo held the string while Finn lifted a branch. The kite came free, but a small corner was torn. They patched it before trying again.',[
+ choice('What caught the kite?','A bench~A bush~A box',1,'The first sentence names a bush.'),
+ shortAnswer('Write the past tense of “hold” used in the story.','held','Held is an irregular past tense.'),
+ choice('What does “patched” mean here?','Mended a damaged part~Flew it higher~Sold the kite',0,'The torn corner needed a repair.'),
+ written('Combine the two actions with “while”.','Jo held the string while Finn lifted a branch.','Do not switch which child did which action.'),
+ written('Write what might happen if Jo pulls hard before Finn lifts the branch.','The kite might tear more because it is still caught.','Use “might”; this is a prediction, not something the text says happened.'),
+ written('Leave a short thank-you note to Finn.','Dear Finn, thank you for lifting the branch so I could free my kite. Jo','Give the person, the helpful action and its effect.')
+]);
+el('p3','p3-timetable','Two jobs before lunch','Reading and viewing · Information transfer','A timetable gives planned times. An update can replace one part without replacing the whole timetable.','CLASS JOBS • 10:10: collect paper in Room 3. • 10:25: deliver paper to the hall. • 10:40: return the empty tray.\nUPDATE: Take the paper to the library instead. All times stay the same.',[
+ choice('What changed?','The first collection~The delivery place~The return time',1,'Only the destination in the second task is replaced.'),
+ shortAnswer('What time is delivery? Use h:mm.','10:25','All times stay the same.'),
+ written('Why would copying the original list without the update cause a problem?','The helper would take the paper to the hall instead of the library.','Name both the outdated detail and the correct one.'),
+ choice('Which is a command?','The tray is empty.~Is it time?~Return the tray.',2,'The verb return tells the reader what to do.'),
+ shortAnswer('Correct the spelling in “deliver the papper”.','paper','Paper has one p in the middle of the word.'),
+ written('Tell the next helper the complete delivery instruction in one sentence.','At 10:25, take the paper to the library.','Give the action, place and unchanged time.')
+]);
+el('p4','p4-ticket','The ticket with two dates','Reading closely · Requests','Decide what each date belongs to. In a request, give the recipient enough information to make a decision.','BOOK TALK • Event: 12 September, 3 pm, Green Room. • Confirm by: 9 September. • One guest per ticket. Mia wants her cousin to come, but her cousin finishes school at 3:15 pm.',[
+ choice('Which date is not the event date?','12 September~9 September~Both dates',1,'9 September is a deadline for confirming.'),
+ written('Give a reason the cousin may not be able to attend the start.','School finishes fifteen minutes after the talk begins, before allowing for travel.','Use both times and avoid assuming the travel time is zero.'),
+ shortAnswer('The ticket belongs to Mia. Complete: It is ___.','hers','Use a possessive pronoun when no noun follows.'),
+ written('Write a question to the organiser asking whether a late guest may enter.','My guest finishes school at 3:15. May she enter the Green Room after the talk has started?','Do not say that late entry is already allowed.'),
+ choice('Which phrase accurately explains “one guest per ticket”?','Each ticket allows one guest.~Each guest invites three people.~Guests do not need permission.',0,'The phrase sets a limit, not a minimum.'),
+ written('Rewrite “My cousin could come. She would arrive late.” using “but”.','My cousin could come, but she would arrive late.','Keep the contrast and the degree of certainty.')
+]);
+el('p5','p5-pledge','A promise on a poster','Evidence, register and editing','Separate a promise made by the organisers from evidence that the result has already occurred.','A poster reads: “Bring a used folder and give it a second life.” Last week the desk collected 40 folders, repaired 26 and passed 18 to new users. A pupil wrote, “The poster proves that every folder has found a new home.”',[
+ written('Identify the error in the pupil’s claim.','The poster invites action. Only 18 folders are recorded as passed on, so it does not prove that all 40 reached new users.','Use the figures and distinguish intention from outcome.'),
+ shortAnswer('How many more folders were repaired than passed on? Enter a number.','8','26 minus 18 is 8.'),
+ choice('Which verb best describes making a damaged folder usable again?','discard~restore~predict~interrupt',1,'Restore means bring back into usable condition.'),
+ written('Begin with “Of the 40”: The desk collected 40 folders and repaired 26 of them.','Of the 40 folders the desk collected, 26 were repaired.','Keep the total and the subset distinct.'),
+ written('Write one fair follow-up question for the organisers.','What is planned for the repaired folders that have not yet been passed on?','Ask for information that the figures do not already supply.'),
+ written('Revise the poster claim as a one-sentence report for a teacher.','Of 40 folders collected last week, 26 were repaired and 18 have already been passed to new users.','Use a factual tone and the correct unit.')
+]);
+el('p6','p6-editions','Two versions of the announcement','Listening, evaluation and synthesis','Listen for exactly what was confirmed. Words such as “if” and “might” change what a reader is entitled to conclude.','First announcement: We hope to open the side entrance on Wednesday if the signs are ready.\nSecond announcement: The signs arrived this morning. Before opening the entrance, the caretaker still needs to check the latch. Please use the main gate until a further notice.',[
+ choice('Which detail is confirmed in the second announcement?','The side entrance is open.~The latch is broken.~The signs have arrived.~Wednesday has been cancelled.',2,'The latch still needs checking; that does not mean it is broken.'),
+ written('Why did the first announcement not guarantee an opening date?','“Hope” and “if” made it a plan dependent on the signs being ready.','Cite wording showing uncertainty.'),
+ written('Explain why the arrival of the signs is not enough to tell pupils to use the side entrance.','A further check is needed and the latest instruction is to use the main gate.','Distinguish a necessary condition from an official instruction.'),
+ written('Write a one-sentence message to a pupil absent today.','Keep using the main gate until a new notice confirms that the side entrance is open.','Leave out unnecessary speculation about the latch.'),
+ shortAnswer('Replace “The caretaker will insspect the latch” with the correctly spelt verb only.','inspect','Inspect has one s.'),
+ written('Explain to a partner how you would check a rumour that the side entrance is already open.','I would look for the latest notice or ask the office rather than treating an earlier hope as a final decision.','Name a source and explain why it is better evidence.')
+],{listen:true});
+el('f5','f5-order','A lunch order card','Foundation · Read and respond','Identify the customer, item and collection time. Use a full sentence when explaining an instruction.','ORDER CARD • Customer: Tess Lim • Item: vegetable bun • Collection: 12:40, Stall 2 • Show the card before collecting.',[
+ shortAnswer('Full name of customer:','Tess Lim','Copy both names.'),
+ shortAnswer('Collection time (h:mm):','12:40','This is the collection time, not an order number.'),
+ choice('What should Tess show?','A pencil~The order card~Her lunch bag',1,'The final instruction specifies the card.'),
+ written('Tell a friend where to meet Tess.','Meet Tess at Stall 2 at 12:40.','Include the place and time.'),
+ written('Use “before” to tell Tess the order of the last two actions.','Show the card before you collect the vegetable bun.','Showing the card comes first.')
+]);
+el('f6','f6-fix','A reply to the booking desk','Foundation · Edit, infer and write','Find the one detail that needs to change. Keep the other booking details when replying.','Rae asked for Room 4 on Friday at 2 pm. The desk replies: “Room 4 is taken then. Room 7 is free at the same time. Please reply by Thursday.”',[
+ choice('What is different in the offer?','The room~The day~The time',0,'The desk offers Room 7 at the same time.'),
+ shortAnswer('On which day must Rae reply by?','Thursday','Friday is the room booking, not the reply deadline.'),
+ written('Write Rae’s reply to accept.','Thank you. I would like to book Room 7 on Friday at 2 pm. Rae','Confirm the replacement room, original day and time.'),
+ shortAnswer('Correct the spelling in “I acept the offer”.','accept','Double c in accept.'),
+ written('Join using “so”: Room 4 was taken. Rae chose Room 7.','Room 4 was taken, so Rae chose Room 7.','Keep the cause before the result.')
+]);
+
+sci('p3','p3-sort','A museum tray¦博物架上的样品','Diversity and cycles¦多样性与循环','A useful grouping rule must be observable and apply to every object in the named group. A good label describes what you see, not just how you feel about it.¦分类规则应可观察，并适用于该组每个物体。标签应描述观察，而非只写感受。','A tray contains a feather, an empty plastic egg, a metal clip, an intact dry bean seed and a small wooden ruler. Another tray has pictures of an adult bird and a chick.¦托盘里有羽毛、空塑料蛋、金属夹、完整干豆种子和木尺。另一个托盘有成鸟与雏鸟图片。',[
+ choice('Which sample could itself grow into a new plant under suitable conditions?¦在合适条件下，哪个样品本身可能长成新植株？','The wooden ruler¦木尺~The intact bean seed¦完整豆种子~The plastic egg¦塑料蛋',1,'A viable seed can germinate; a ruler made from a tree is not a growing plant.¦有活力的种子可萌发，树制成的尺不是活着的植株。'),
+ written('Why is “once came from a living thing” not the same as “is alive now”? Use one sample.¦用一个样品说明“来自生物”和“现在是生物”有什么不同。','The feather came from a bird but the detached feather does not grow or reproduce on its own.¦羽毛来自鸟，但脱落的羽毛本身不会生长繁殖。','Distinguish origin from present characteristics.¦区分来源和现有特征。'),
+ written('How could you check whether the clip is made of magnetic material?¦如何检查夹子是否由磁性材料制成？','Bring a known magnet near it and observe whether the clip is attracted. Do not decide by shine alone.¦把已知磁铁移近，观察夹子是否受吸引，不只凭光泽判断。','The result concerns this clip, not all metals.¦结果只说明这枚夹子，不能推广到所有金属。'),
+ choice('What feature is visible on both the chick and the adult bird?¦雏鸟和成鸟都可见什么特征？','A pupal case¦蛹壳~A beak¦喙~Six jointed legs¦六条分节的腿',1,'Birds have beaks. Chicks do not pass through a pupal stage.¦鸟有喙，雏鸟不经过蛹期。'),
+ written('Suggest one way to compare two ruler materials for flexibility without changing the sample size.¦在样品大小不变的情况下，怎样比较两种尺材的柔韧性？','Compare strips of equal dimensions under the same gentle bending conditions and observe whether each bends without breaking.¦用尺寸相同的条材，在同样的轻微弯曲条件下观察能否弯而不折。','Do not change thickness and material at the same time.¦不要同时改变厚度和材料。')
+],{page:39});
+sci('p4','p4-window','The window display¦橱窗展示','Light, materials and heat¦光、材料与热','Change one factor at a time and specify what you measure. A label such as “better” is not an observation until you say better for what.¦一次改变一个因素，并说清测量什么。“更好”不是观察，除非说明对什么用途更好。','Two display boxes each have a dark card and a small lamp. One has a clear lid; one has an opaque lid. Later, two identical boxes with clear lids hold warm cups, one wrapped in cloth and one unwrapped.¦两个展示盒里各有深色卡片和小灯；一盒用透明盖，一盒用不透明盖。另一组用相同的透明盖盒放温水杯，一杯裹布、一杯不裹。',[
+ written('With both lamps on, explain why the card is more easily seen through the clear lid.¦两灯都亮时，为什么透过透明盖较易看到卡片？','Light from the lamp reflects off the card and passes through the clear lid to the eye. The opaque lid blocks that path.¦灯光从卡片反射，经透明盖进入眼睛；不透明盖阻挡这条光路。','Trace the path to the eye.¦说清到眼睛的光路。'),
+ choice('To compare the cloth wrapping, which should match?¦为比较布的包裹效果，什么应相同？','Starting water temperature and amount¦水的初温与水量~Only the pupil’s name¦只需学生名字~The final reading regardless of result¦不论结果都让末温相同',0,'Starting conditions must match; final readings are outcomes.¦初始条件应相同，末温是观察结果。'),
+ shortAnswer('A cup cools from 51 °C to 43 °C. Give the temperature drop in °C.¦一杯水从51°C降到43°C，降温多少摄氏度？','8¦8','51 − 43 = 8. The final temperature is not the drop.¦51－43＝8，末温不是温降。'),
+ written('Would touching each cup be a better measure than using a thermometer? Explain.¦用手摸杯子比用温度计更适合比较温度吗？说明。','No. A thermometer gives comparable numerical readings; touch is subjective and hot surfaces should not be touched.¦不是。温度计提供可比较的数值；触感主观，而且不应触碰热表面。','Name both a measurement benefit and a safety consideration.¦分别说出测量优势与安全考虑。'),
+ written('One lid is larger and made of a different material. Why is a different shadow not enough to identify a material effect?¦一个盖子较大，材质也不同。影子不同为何不足以判定是材质所致？','Size as well as material changed. Compare lids of equal size and shape at fixed positions.¦大小与材质同时改变。应使用相同大小形状的盖，固定位置再比较。','Identify the confounding factor and a fairer comparison.¦指出干扰因素和更公平的方法。')
+],{page:76});
+sci('p5','p5-routes','Three transport diagrams¦三幅运输路线图','Systems and data¦系统与数据','Ask which substance moves, where it enters, and what carries it. Arrows for different systems do not automatically mean the same thing.¦先问什么物质移动、从哪里进入、靠什么运输。不同系统中的箭头不一定表示同一件事。','Diagram A: root → stem → leaf. Diagram B: small intestine → blood → muscle. Diagram C: nose → windpipe → lungs.¦图甲：根→茎→叶。图乙：小肠→血液→肌肉。图丙：鼻→气管→肺。',[
+ shortAnswer('Which substance is traced in A?¦甲追踪的主要物质是什么？','water¦水~water¦水分','Roots absorb water and the stem carries it upwards.¦根吸水，茎向上运水。'),
+ written('Explain why “whole grains of rice” is an unsuitable label on arrow B.¦为什么乙的箭头不应标“整粒米饭”？','Food is digested first. Absorbed digested nutrients, not whole grains, travel in blood.¦食物先被消化，血液运输的是被吸收的养分，而不是整粒米饭。','State the change and the carrier.¦说明先发生的变化及载体。'),
+ written('Where can oxygen in C enter route B’s carrier?¦丙中的氧气可在哪里进入乙所用的载体？','It enters blood at the lungs. Blood then supplies the body.¦在肺部进入血液，再由血液供应全身。','The heart pumps but does not manufacture oxygen.¦心脏泵血，并不制造氧气。'),
+ choice('Which pair exchanges gases for respiration?¦哪一对都会为呼吸作用交换气体？','Humans only, never plants¦只有人，植物不会~Both humans and living plants¦人与活植株都会~Only objects that walk¦只有会走动的物体',1,'Living plants respire too, including in darkness.¦活植物也呼吸，在暗处也是如此。'),
+ written('A fourth arrow runs from a leaf to a growing root. Why not simply reverse all of A’s labels?¦第四支箭从叶到正在生长的根，为什么不能把甲的标签一律倒过来？','Food made in leaves can move to roots through food-carrying tubes. It is not the same substance or transport route as water moving up.¦叶制造的食物可经运送养分的管道到根，这与水向上的物质及通路不同。','Separate the substances, routes and destinations.¦分清物质、路线和目的地。')
+],{page:55});
+sci('p6','p6-counts','A count is not a cause¦计数不等于因果','Environment and inquiry¦环境与科学探究','Compare like with like. Sampling effort, time and area can affect a count even when the underlying population has not changed.¦比较要有相近条件。观察时间、面积和努力程度都会影响计数，不一定表示种群本身已改变。','In three equal garden squares a class counted 3, 5 and 4 butterflies in the morning. In the afternoon it counted 6, 8 and 7 during the same length of time. Flowers were open and the weather was sunnier in the afternoon.¦学生在三个同样大的花园样方上午数到3、5、4只蝴蝶，下午以相同观察时长数到6、8、7只。下午花开着，天气也较晴朗。',[
+ shortAnswer('How many more sightings were recorded in total in the afternoon?¦下午合计比上午多记录到几次？','9¦9','21 − 12 = 9 sightings. These are not necessarily nine new individuals.¦21－12＝9次，不一定是九只新个体。'),
+ written('Why would “all nine extra butterflies were born at noon” be unsupported?¦为什么“多出的九只都在中午出生”没有依据？','The counts are sightings. Animals may have moved into view or become easier to observe; births were not measured.¦记录的是看到的次数，动物可能移入或较易观察；并未测量出生数。','Separate observations from possible explanations.¦区分观察与可能解释。'),
+ choice('Which factor was kept the same?¦哪个条件保持相同？','Weather¦天气~Flower opening¦开花情况~Observation duration¦观察时长',2,'The passage states matching observation times and square sizes.¦材料明确给出相同的时长与样方大小。'),
+ written('How could new observations better test the effect of open flowers?¦要更好测试开花的影响，新的观察怎样安排？','Compare equal plots with different flower availability at the same time in similar weather. Repeat observations over several days.¦在相同时间及相近天气下比较开花情况不同、面积相同的样方，并在多日重复。','Control weather and sampling effort; avoid disturbing the animals.¦控制天气和观察条件，不干扰动物。'),
+ written('Predict an effect on a predator if fewer insects visit the garden for weeks.¦若连续数周较少昆虫来园，预测对捕食者的一个影响。','An insect-eating bird may find less food and move elsewhere. The effect depends on other prey too.¦食虫鸟可能较难找到食物而移往别处，结果也取决于其他猎物。','Use a conditional claim and link it to food supply.¦使用有条件的推断，并联系食源。')
+],{page:68});
+sci('f5','f5-trail','Follow the missing link¦找出缺失环节','Foundation · Systems and cycles¦基础 · 系统与循环','Name the parts in order, then explain what travels along each route.¦先依次认出各部分，再说明路线运送的物质。','A classroom poster has three unfinished lines: nose → ? → lungs; root → ? → leaves; water vapour → cool surface → droplets.¦海报上有三行：鼻→？→肺；根→？→叶；水蒸气→冷表面→水滴。',[
+ shortAnswer('Fill the missing airway.¦填上缺少的呼吸通道。','windpipe¦气管~trachea¦气管','Air travels through the windpipe to the lungs.¦空气经气管到肺。'),
+ shortAnswer('Fill the missing plant part.¦填上缺少的植物部位。','stem¦茎','The stem contains tubes that carry water.¦茎内有输水的管道。'),
+ choice('Which change makes the droplets?¦哪种变化形成水滴？','Melting¦熔化~Condensation¦凝结~Freezing¦凝固',1,'Water vapour becomes liquid when it cools.¦水蒸气冷却变为液体。'),
+ written('Why is soil not the substance on the plant route?¦为什么植物路线所运送的物质不是土壤？','Roots take in water and mineral salts. Whole soil particles do not travel to the leaves.¦根吸收水和无机盐，不是把整粒土运到叶。','Identify what actually travels upwards.¦指出实际向上运输的物质。'),
+ written('What does blood carry from the lungs? Name the organ that pumps it.¦血液从肺运走什么？写出泵血的器官。','Blood carries oxygen; the heart pumps the blood.¦血液携带氧气；心脏泵血。','The lungs exchange gases; they do not pump blood around the body.¦肺交换气体，不负责向全身泵血。')
+],{page:56});
+sci('f6','f6-field','A picture of the field¦草地观察记录','Foundation · Survival and forces¦基础 · 生存与力','Use a specific observation to support each explanation. Do not confuse what an organism eats with where it lives.¦解释应有具体观察依据。不要混淆食物与住处。','A grasshopper feeds on grass. A bird hunts it. Nearby a ball is pushed along a level path and slows after the hand releases it.¦蚱蜢吃草，鸟捕食蚱蜢。旁边的球被推着沿水平路面运动，松手后变慢。',[
+ shortAnswer('Name the producer in this food chain.¦写出这条食物链的生产者。','grass¦草~grass¦青草','Grass makes food using light.¦草利用光制造食物。'),
+ choice('Which arrow shows energy moving from food to eater?¦哪条箭头表示能量从食物传给取食者？','Bird → grasshopper¦鸟→蚱蜢~Grasshopper → bird¦蚱蜢→鸟~Bird → Sun¦鸟→太阳',1,'The bird obtains energy when it eats the insect.¦鸟吃昆虫，从中获得能量。'),
+ written('Why might fewer birds visit after most grass is removed?¦大部分草被除去后，为什么到访的鸟可能减少？','Fewer plants can support fewer grasshoppers, leaving less prey for birds.¦草少可能养活较少蚱蜢，鸟的猎物就少。','Include the insect as the intermediate link.¦要写出蚱蜢这个中间环节。'),
+ shortAnswer('Which force pulls the released ball towards Earth?¦哪个力把松手后的球拉向地球？','gravity¦重力~gravitational force¦地球引力','Gravity still acts when the hand is not touching it.¦手离开后重力仍作用。'),
+ written('A pupil says a stationary object cannot change shape under a push. Give a counterexample.¦有人说静止物体被推压也不改变形状，请举反例。','Press a lump of soft clay on a table. It can flatten without travelling along the path.¦按压桌上的软泥，它可以变扁而没有沿路面移动。','A force can change shape as well as motion.¦力除了改变运动，也能改变形状。')
+],{page:72});
+
+function elMc(prompt,options,why){return choice(prompt,options,0,why);}
+function elRows(raw){return raw.trim().split('\n').map(line=>line.split('|'));}
+function elChoices(raw){return elRows(raw).map(row=>elMc(...row));}
+function elWritten(raw){return elRows(raw).map(row=>written(...row));}
+function elGaps(raw){return elRows(raw).map(([answer,why],pos)=>shortAnswer(`Supply one word for [${pos+1}].`,answer,why));}
+function addEnglishForm(form,data){
+ const letter=form.toUpperCase();
+ for(const foundation of [false,true]){
+  const level=foundation?'foundation-exam':'exam',prefix=`${foundation?'fel':'el'}-${form}-`,writing=data.writing[foundation?1:0];
+  const put=(id,title,paper,guide,material,tasks,config={})=>{
+   const arranged=tasks.map((task,index)=>{
+    if(task.kind!=='choice')return task;
+    const shift=(index+id.length+(form==='b'?1:3))%task.options.length;
+    return {...task,options:task.options.slice(shift).concat(task.options.slice(0,shift)),index:(task.index+task.options.length-shift)%task.options.length};
+   });
+   elPaper(level,prefix+id,`Form ${letter} · ${title}`,guide,material,arranged,paper,{form,...config});
+  };
+  put('write','Writing',1,'Complete both tasks in 70 minutes if practising under timed conditions. Plan for the stated audience and check tense, punctuation and paragraphing.',writing.brief,[written(...writing.short),written(...writing.long)],{figures:['',writing.picture],itemMarks:foundation?[9,16]:[14,36]});
+  put('usage','Language in context',2,'Choose the option that fits the whole sentence. Each question is independent.','Read each sentence carefully. Pay attention to the time, the doer and the relationship between ideas.',foundation?[...data.grammar.slice(0,5),...data.punctuation,...data.vocab.slice(0,3)]:[...data.grammar,...data.vocab],{marks:1});
+  if(!foundation)put('vcloze','Vocabulary cloze',2,'Read the whole passage before choosing each word.',data.vclozeText,data.vcloze,{marks:1});
+  put('poster','Visual text',2,'Use the headings, dates and conditions on the notice. Distinguish a deadline from an event date.',data.poster,data.posterQs,{display:true,marks:1});
+  if(foundation){
+   put('form','Form filling',2,'Complete each field with the requested information.',data.formText,data.formRows.map(([prompt,answer,why])=>shortAnswer(prompt,answer,why)),{marks:1});
+  }else put('grammar','Grammar cloze',2,'Use the word bank and the meaning of the whole passage.',data.grammarText,data.grammarGaps,{marks:1});
+  const editRows=foundation?data.edit.slice(0,6):data.edit;
+  put('edit','Edit the marked words',2,'Correct the word in square brackets. Do not change any other words.',editRows.map(([line],index)=>`${index+1}. ${line}`).join('\n'),editRows.map(([,answer,why],index)=>shortAnswer(`Write the corrected word for sentence ${index+1}.`,answer,why)),{marks:1});
+  let passage=data.compText,gaps=data.compGaps;
+  if(foundation){
+   const retained=data.keep;
+   passage=passage.replace(/\[(\d+)\]/g,(_,number)=>retained.includes(+number)?`[${retained.indexOf(+number)+1}]`:gaps[+number-1].answers[0]);
+   gaps=retained.map((number,pos)=>({...gaps[number-1],prompt:`Complete gap [${pos+1}] with one suitable word.`}));
+  }
+  put('compcloze','Comprehension cloze',2,'Use one suitable word for each gap. Other sensible wording can be discussed with a teacher.',passage,gaps,{marks:1});
+  put('synthesis','Synthesis and transformation',2,'Preserve the original facts, time and relationship between ideas.', 'These sentences are independent. Write a complete sentence for each task.',foundation?data.synthesis.slice(0,3):data.synthesis,{marks:foundation?1:2});
+  put('reading',foundation?'Two passages':'Reading comprehension',2,'Use the text rather than general knowledge. Where asked, explain how a detail supports your inference.',foundation?data.fText:data.readText,foundation?data.fRead:data.readQs,foundation?{itemMarks:[1,2,1,2,1,2,1]}:{marks:2});
+  const audioBlocks=foundation?[data.listening[0],data.listening[2],data.listening[3],data.listening[4]]:data.listening;
+  audioBlocks.forEach((block,index)=>{
+   const tasks=foundation&&[1,2].includes(index)?block.items.slice(0,4):block.items;
+   put('listen-'+(index+1),`Listening ${index+1}: ${block.title}`,3,'Preview the questions, then have the script read twice. Keep the transcript closed until you have answered.',block.script,tasks,{listen:true,order:index+1,marks:1,board:block.board});
+  });
+  put('oral','Oral communication',4,'Read the passage aloud, then discuss the separate picture stimulus. The drawing is an original substitute for an exam photograph.',foundation?data.oral.easy:data.oral.text,[
+   written('Read aloud. Record one change you made after hearing a partner’s feedback.',data.oral.model,'Check pronunciation, phrasing and expression. Read at a pace a listener can follow.'),
+   written(...data.oral.conversation)
+  ],{figures:['',data.oral.picture],itemMarks:foundation?[8,12]:[15,25]});
+ }
+}
+addEnglishForm('b',{
+ writing:[
+  {brief:'School garden open day • Tuesday, 2–4 pm • Families enter by the side gate • Three pupils guided each group • Two visitors missed the last stop because the arrows ended early • Next time add a sign at the fork.',picture:'repair-cues',
+   short:['Write a report for the teacher in charge. Include the date or day and time, entry point, how groups were guided, the difficulty and one improvement. Explain how the improvement would help.','On Tuesday the school garden welcomed families from 2 to 4 pm at the side gate. Three pupils guided each group. Two visitors missed the last stop because the arrows ended before the fork. I recommend placing a sign at the fork so that anyone who falls behind can still find the final stop.','Write as someone reporting what happened. Keep the observed problem separate from your proposed solution.'],
+   long:['Write at least 150 words about “A small change”. Use at least one picture: a peg, a clock or a folding screen.','On Saturday I was put in charge of the display of drawings. I had one instruction: keep the drawings in order until the visitors arrived. I laid them carefully on a table in the courtyard and stepped back to check the row.\nA breeze lifted the first corner. By the time I caught it, two more drawings had landed on the grass. My first idea was to ask for another table inside. Then I saw the washing line beside the caretaker’s room and remembered the packet of wooden pegs in our craft box. I asked permission to tie a cord between the two display stands. Instead of lying flat, each drawing could hang from the cord.\nThe first visitor was a little girl. She walked along the line slowly, stopping under a picture of a kite. On the table it would have been above her head. She pointed at a tiny person holding the string, a detail that even I had missed. I had changed the display to keep the paper still. I had not expected the change to give somebody a better view.','The peg helps solve a concrete problem and has an unexpected benefit. Check that the title fits the whole story, not just the first paragraph.']},
+  {brief:'NOTICE • Family garden walk • Tuesday at 2 pm • Meet at the side gate • Bring water • Book at the office on Monday • You may invite one friend.',picture:'lost-story',
+   short:['Invite a friend by email. Include the activity, day, time, place, what to bring and how to book. Add a reason to come.','Hi Pam, would you like to join me on the family garden walk on Tuesday at 2 pm? Meet me at the side gate and bring some water. We can book at the office on Monday. I hope we can spot the fruit trees together. Let me know! Lee','Use the final arrangements from the notice and speak directly to the friend.'],
+   long:['Use the picture sequence: a cap on a hook, an empty hook, a child holding up a cap. Write a story of at least 120 words and provide an ending.','I hung my new cap on the hook outside the music room. It had a silver star on the front and my initials on the inside. When I came out of class the hook was empty. I looked under the bench and inside my bag, but the cap was not there.\nJust then a younger boy ran towards me holding a cap above his head. He had taken it by mistake because his own cap also had a star. When he tried it on, it slipped down over his eyes. He checked the label and realised what he had done.\nWe walked back together and found his smaller cap on the next hook. I thanked him for coming back so quickly. Now I look at the label before I take anything home, even when I am sure it is mine.','The pictures form a sequence. Explain the misunderstanding and how it was resolved without inventing a thief.']}
+ ],
+ grammar:elChoices(`
+The row of hooks ___ beside the door.|is~are~have~were being|The singular head noun is row.
+We ___ the rope when the bell rang.|were measuring~measure~will measure~have measured|The action was in progress when another past event interrupted it.
+Please return this card to ___.|us~we~our~ours|The preposition “to” takes an object pronoun.
+Mei has lived here ___ January.|since~for~during six~while|January is a starting point, not a duration.
+The boy ___ cap was missing waited by the gate.|whose~who~whom~which|Whose links a person with the thing belonging to him.
+No sooner had the visitor arrived ___ the talk began.|than~then~when~as|The paired construction is “no sooner ... than”.
+There is very ___ ink left in the bottle.|little~few~many~several|Ink is an uncountable noun here.
+Had I seen the label, I ___ the box there yesterday.|would have left~will leave~am leaving~have left|The inverted if-clause describes an unreal past condition.
+Neither the sign nor the maps ___ legible in yesterday’s rain.|were~was~is~has been|The nearer subject maps is plural and the time is past.
+This is the very path along ___ the runners returned.|which~whose~whom~what|The relative pronoun refers to a path and follows a preposition.
+`),punctuation:elChoices(`
+Which punctuation mark completes the direct question “Where did you find it”?|?~!~;~:|A direct question normally ends with a question mark.
+Which phrase means the room belonging to the teachers together?|the teachers’ room~the teacher’s room~the teachers room~the teachers’s room|Add an apostrophe after the plural noun ending in s.
+`),vocab:elChoices(`
+She managed to ___ a glimpse of the departing bus.|catch~hold~pull~lay|The usual expression is “catch a glimpse”.
+A path described as steep has a sharp ___.|slope~colour~sound~smell|Steep describes the angle of an incline.
+The tiny print was barely ___.|legible~audible~edible~portable|Legible means clear enough to read.
+He did not throw the fragile cup down; he ___ it into the box.|lowered~flung~hurled~kicked|Lowered describes controlled downward movement.
+The caretaker was reluctant to discard the board. She was ___.|unwilling~delighted~ordered~unable to see|Reluctance is unwillingness, not physical inability.
+`),vclozeText:'A knot had worked [1] during the walk. The water bottle began to [2] against the frame. Alia stopped to [3] the strap. She gave it a [4] pull to check the knot. Only when the bottle stayed still did she [5] the journey.',
+ vcloze:elChoices(`
+[1] The knot had worked ___.|loose~deep~sharp~rough|The bottle was no longer secure.
+[2] The bottle began to ___ against the frame.|knock~whisper~melt~gaze|A loose bottle can swing and strike the frame.
+[3] Alia stopped to ___ the strap.|tighten~count~pour~sprinkle|The strap needed to hold the bottle securely again.
+[4] She gave it a ___ pull.|firm~distant~faded~hollow|A firm pull tests the knot.
+[5] She could now ___ the journey.|resume~refuse~repair~return to its owner|Resume means continue after stopping.
+`),poster:'POSTCARD MORNING\nSaturday 16 May • 9:30–11:00 • Room 3\nChoose one print from the display. Make a postcard for a neighbour. Paper and stamps supplied; bring a pen. Reserve a seat at the desk by 13 May. The lift beside Room 1 serves Room 3.',
+ posterQs:elChoices(`
+What will a visitor make?|A postcard~A lift sign~A display desk~A postage stamp|The activity, not the items supplied, is the postcard.
+Which date is the last day to reserve?|13 May~16 May~11 May~9 May|Booking closes before the event.
+What must the visitor bring?|A pen~A stamp~Paper~A desk|Paper and stamps are supplied.
+Where does the activity take place?|Room 3~Room 1~Inside the lift~At the booking desk|The lift is beside Room 1; the session is in Room 3.
+Which reader particularly needs the lift information?|Someone avoiding stairs~Someone selecting ink~Someone posting the card~Someone choosing a stamp|It describes a route to the room, not a writing requirement.
+`),formText:'Applicant: Lina Goh • Class 6K • Requested activity: Postcard Morning. She will bring a pen.',
+ formRows:[['Applicant’s full name','Lina Goh','Include both parts.'],['Class','6K~6 K','Give the class, not the room.'],['Activity name','Postcard Morning','Copy the event name.']],
+ grammarText:'Bank: who, had, into, on, which, were, their, after, because, beside, since, whom, unless, during, at.\nThe helpers [1] organised the walk [2] marked the route before dawn. They put pencils [3] a tin and left it [4] the counter. The map, [5] included a new path, was easy to read. Two families [6] waiting. They checked [7] tickets. They set off [8] the guide had finished speaking. One child stayed close [9] she was nervous. Her father walked [10] her.',
+ grammarGaps:elGaps(`who|The pronoun is the subject of organised.\nhad|Past perfect places marking before the later event.\ninto|The pencils move inside the tin.\non|The tin rests on the counter surface.\nwhich|The extra clause describes the map.\nwere|Two families is plural and the story is in the past.\ntheir|A possessive determiner is needed before tickets.\nafter|The talk finishes first.\nbecause~since|Her nervousness explains the action.\nbeside|This means at her side.`),
+ edit:elRows(`
+Yesterday I [bring] the list.|brought|Use the irregular past tense.
+Each desk [have] a number on it today.|has|Each desk is singular.
+The pupils [was] already inside.|were|Pupils is plural.
+He used a [ruller] to draw a line.|ruler|Ruler has one l.
+The lift was [oposite] the stairs.|opposite|Double p in opposite.
+I sent a [mesage] to Mum.|message|Double s in message.
+We moved the crate [careful].|carefully|Use an adverb to describe moving.
+The paint [dry] completely last night.|dried|Change y to i before adding -ed.
+The room was [brighterr] than before.|brighter|The comparative ends in -er.
+They [planed] the activity well in advance.|planned|Double n in the past tense of plan.
+`),compText:'A folded card fell [1] of my pocket. The wind blew it [2] a bench. I knelt [3] and reached for it, but my fingers were [4] short to touch it. A passer-by offered [5] help. She took a long ruler [6] her bag and pushed the card towards [7]. I thanked her [8] stopping. The card was damp, [9] the address was still clear. I put it [10] two dry sheets of paper to keep it flat. When I got [11], I placed a book on [12] of the sheets. An hour [13], the card was dry enough to read. I copied the address [14] my notebook so that I would not [15] it again.',
+ compGaps:elGaps(`out|Fall out of a pocket.\nunder~beneath|The card is out of reach below the bench.\ndown|Kneel down to reach the ground.\ntoo|Too short to touch expresses insufficiency.\nto|Offer to help.\nfrom|The bag is the source.\nme|The narrator receives the card.\nfor|Thank someone for doing something.\nbut~yet|The address remains clear despite the dampness.\nbetween|Two sheets surround it.\nhome|The narrator reaches home.\ntop|On top of the sheets.\nlater|This marks elapsed time.\ninto~in|The notebook is the destination.\nlose~misplace|A written copy makes losing the information less likely.`),keep:[5,8,12],
+ synthesis:elWritten(`
+Join with “because”: The queue moved quickly. Both counters were open.|The queue moved quickly because both counters were open.|Preserve cause and result.
+Use “while”: I read the map. My brother held the torch at the same time.|I read the map while my brother held the torch.|Keep both doers and the overlap.
+Use “but”: The path was long. The path was level.|The path was long but level.|Keep both features.
+Begin “Only after”: I noticed my mistake only after I checked the number.|Only after I checked the number did I notice my mistake.|Invert did and I, and use the base verb notice.
+Begin with “The letter”: Somebody had already sealed the letter.|The letter had already been sealed.|Keep the past perfect and use the passive.
+`),readText:'At the end of the path stood two posts. One had a bright arrow on it. The other carried only the pale outline of an arrow that had fallen off. I was about to paint over the outline when a runner called out, “Leave that until I come back!”\nI waited. Ten minutes later she returned with an old photograph of a turning race. The arrow in the photograph pointed to the bridge; the bright arrow on the other post pointed to the hall. “They were never meant to say the same thing,” she said. I had assumed that both signs belonged to the walking trail.\nI fetched a new board. Instead of covering either post, I wrote two labels: “Race route — bridge” and “Visitors — hall”. We tested them on a family who had just arrived. The parents went to the hall; their daughter stopped to ask about the race. By the time I put my brush away, the runner was telling her why the old course crossed the bridge twice.',
+ readQs:elWritten(`
+What two things did the writer see on the posts?|A bright arrow and the pale outline left by a missing arrow.|Identify the remaining mark, not a second intact arrow.
+What was the writer about to do?|Paint over the pale outline.|This was the plan before the runner called out.
+Why did the runner leave and then return?|She went to fetch an old photograph that could explain the mark.|Connect the object with its purpose.
+Where had the missing arrow pointed?|Towards the bridge.|Read the direction in the photograph, not the bright sign.
+What mistaken assumption did the writer make?|That both signs were for the walking trail and served the same purpose.|The evidence showed two different routes.
+Why was the photograph better than a guess?|It showed the old arrow in its earlier context, with a direction connected to the race.|Explain what evidence it provided.
+Give two details included in the new labels.|They named the type of route or user, and the destination for each.|The labels do more than show arrows.
+Why test the signs on a newly arrived family?|New visitors could show whether the labels made sense without prior knowledge.|Relate the test group to the signs’ intended readers.
+How did the daughter react differently from her parents?|They followed the visitor route to the hall; she stopped to ask about the race.|Compare both outcomes.
+What does the ending suggest about keeping part of the old route visible?|It helped someone discover a local story as well as finding a direction. The runner could now explain the course to the girl.|Support the inference with the final conversation.
+`),fText:'Passage A: Dan saw a pale mark on a signpost. He was ready to paint it over. A runner showed him a photograph. The mark had once been an arrow pointing to an old race route.\nPassage B: Notice to visitors — Follow the blue arrow to the hall. If you want to see the old bridge, ask at the map desk before four. The desk is closed on Monday.',
+ fRead:[shortAnswer('A: What did Dan see on a signpost?','a pale mark~pale mark~a mark','The mark was left by an arrow.'),written('A: What did Dan plan to do, and what changed his mind?','He planned to paint over the mark. The runner’s photograph showed that it was part of an old route.','Include his first plan and the new information.'),shortAnswer('A: Who showed him the photograph?','a runner~runner~the runner','The runner brings the evidence.'),written('A: Why might it be worth keeping the mark?','It shows where the race route used to go and could help explain the route’s history.','Link the mark to the former arrow.'),shortAnswer('B: What colour is the arrow to the hall?','blue','The notice specifies blue.'),written('B: Tell a friend how to find out about the bridge.','Ask at the map desk before four on a day when it is open, not Monday.','Include the place and relevant time or day restriction.'),shortAnswer('B: On which day is the desk closed?','Monday','The last sentence gives the day.')],
+ listening:[
+ {title:'The three counters',board:[['Counter','Left · P','Middle · Q','Right · R'],['Item','Maps','Tickets','Bottles']],script:'Start at the tickets counter in the middle. Show your ticket at the maps counter next. Only after collecting your map should you collect your bottle. If you have your own bottle, leave from the maps counter instead.',items:elChoices(`Where do you start?|Q~P~R|Tickets are at Q.\nWhere do you show your ticket next?|P~Q~R|The maps counter is P.\nWhere are bottles collected?|R~P~Q|Bottles are at the right-hand counter.\nWhich route fits a visitor with a bottle already?|Q to P, then leave~P to R to Q~R straight to P|The visitor still needs a ticket and map but skips R.`)},
+ {title:'Workshop board',board:[['Slot','Time','Task'],['1','9:00','Drawing'],['2','10:00','Cutting'],['3','11:00','Printing']],script:'Jas can only come after half past nine and must leave before eleven. Dev wants to use ink to print a pattern. Noor wants to draw before the other groups start.',items:elChoices(`Which slot can Jas start?|2~1~3|Only ten lies in the available window.\nWhich slot fits Dev?|3~2~1|Printing is at eleven.\nWho should choose slot 1?|Noor~Jas~Dev|The earliest session is drawing.`)},
+ {title:'The key in the cup',script:'I left the cupboard key in a cup, not because the cup was empty but because the hook had broken. At lunch I saw the cup beside the sink. Before anyone washed it, I lifted it and heard a faint rattle. The key slid out. I pinned a note beside the broken hook and gave the key to the caretaker until the hook could be replaced.',items:elChoices(`Why use a cup?|The hook was broken.~The key was dirty.~There was no cupboard.|The broken hook made a temporary place necessary.\nWhere was the cup at lunch?|By the sink~In a drawer~On the hook|The location had changed.\nWhat sound helped the speaker?|A rattle~A bell~A shout|The key moved inside the cup.\nWho received the key?|The caretaker~A visitor~The cleaner’s son|The caretaker kept it temporarily.\nWhy put a note by the hook?|To explain where the key had gone~To advertise cups~To cancel lunch|People looking in the usual place needed an explanation.`)},
+ {title:'An umbrella review',script:'The loan umbrellas at the gate were a welcome sight on Friday. Mine opened easily, but its number was hard to read. I wrote it on my slip before walking home. On Monday the gate was crowded, so I returned it at the side office instead. I would borrow one again, though I hope the numbers will be printed larger.',items:elChoices(`How did the speaker feel on seeing the umbrellas?|Relieved~Angry~Bored|They were a welcome sight.\nWhat was difficult?|Reading the number~Opening the umbrella~Finding the gate on Friday|The number was hard to read.\nWhen was it returned?|Monday~Friday morning~Sunday|The speaker describes the Monday return.\nWhere was it returned?|Side office~Main gate~At home|The crowd led to an alternative return point.\nWhich improvement is requested?|Larger numbers~A smaller gate~Heavier umbrellas|The closing suggestion concerns print size.`)},
+ {title:'A short announcement',script:'Tomorrow’s story walk still begins at eight. Because the lower path is damp, gather at the upper gate instead. Bring your name card; the helpers already have copies of the story.',items:elChoices(`What stays the same?|The start time~The gate~The condition of the path|“Still” signals no time change.\nWhere should pupils gather?|Upper gate~Lower path~Story room|The wet path prompted a change.\nWhat should pupils bring?|Name cards~Story copies~Floor cloths|The helpers supply the story.`)}
+ ],oral:{text:'You are thanking guests at the end of a drawing exhibition. Thank you for looking so closely at our work. Before you leave, choose one drawing and tell its artist what you noticed. A small detail in your comment might give someone a big idea for the next picture.',easy:'A boat appeared beyond the bend. Tess leaned forward to see its name. The letters were tiny, but a red flag at the front was easy to spot.',model:'I paused at the full stops and gave the key words enough time to be heard without shouting.',picture:'lost-story',conversation:['Look at the lost-item pictures. If you found an object that looked like yours, what would you check? Describe a similar situation or a possible next step.','I would check a label and describe the item to the office rather than assuming it was mine. Two children can own caps of the same colour.','Use a visible clue, distinguish inference from fact and respond to a follow-up question.']}
+});
+
+addEnglishForm('c',{
+ writing:[
+  {brief:'Listening booth trial • Thursday during recess • Beside the library entrance • Pupils could hear recordings of school memories • Voices from the queue sometimes covered quiet recordings • A spare folding screen is available in the hall.',picture:'signal-cues',
+   short:['Write an email to the librarian about the trial. Give the time and place, explain what pupils could do and the difficulty observed, and propose a practical use for the spare screen. Explain why your suggestion might help.','Dear Ms Koh, we tried the listening booth beside the library entrance during recess on Thursday. Pupils could listen to recordings of school memories. Voices in the queue sometimes made the quieter parts difficult to hear. Could we use the spare folding screen from the hall to guide the queue a little farther from the listeners? We could repeat the trial and ask whether the recordings are clearer. Thank you, Priya','Use the spare resource plausibly. Do not claim that a screen is soundproof or that the idea has already been approved.'],
+   long:['Write at least 150 words on “A signal”. Use at least one picture: a coloured flag, a torch or a noticeboard.','From my place beside the curtain, I could see the dancers but not the pianist. Our teacher had promised to nod when it was time to open the curtain. During the final rehearsal her nod disappeared behind the tall paper tree that somebody had moved to the front of the stage.\n“Just listen for the music,” my partner suggested. I tried. There was a cough, the scrape of a chair and then a single note. I pulled too soon. The dancers were still bending down to straighten their ribbons.\nWe had five minutes left. I found a small yellow flag from the sports cupboard and asked the teacher to lift it above the paper branches instead. First we agreed on exactly what the signal meant: flag up meant wait; flag down meant open. We practised it once with the music and once in complete silence.\nThat evening I saw the bright square rise behind the tree. My fingers tightened on the cord, but I did not pull. I waited until the yellow slipped out of sight. This time the curtain opened on six dancers looking straight at the audience.','A signal only helps once its meaning is shared. Follow one signal from the original problem to its use.']},
+  {brief:'NOTICE • Make a paper lantern • Sunday at 11 am • Community room beside the lift • Bring a pair of scissors • Paper provided • Tell the organiser by Thursday if you are coming.',picture:'spilled-story',
+   short:['Email your cousin about making a lantern together. Include the time, place, what to bring, what is provided and what you must do by Thursday. Give a reason to join.','Hi Nila, would you like to make a paper lantern with me on Sunday at 11 am? It is in the community room beside the lift. Bring scissors; the organisers provide the paper. We must tell the organiser by Thursday if we are coming. It would be fun to hang our lanterns together. Let me know soon! Jay','Keep the weekday for the reply distinct from the weekday of the activity.'],
+   long:['Use the picture sequence: a cup on the edge of a desk, a wet patch beside a drawing, a cloth and a new sheet. Write at least 120 words and give the story an ending.','I had nearly finished my drawing when I reached for the green pencil. My elbow caught the paper cup at the edge of the desk. Water ran towards the picture. I lifted the top of the sheet just in time, but a wet mark spread across one corner.\nMy classmate passed me a cloth and moved the cup to a shelf. We dried the desk first so that the next sheet would not get wet too. I wanted to start all over again. Then I noticed that the wet mark looked like a little cloud. I let the corner dry and drew a kite on the clean part of the paper, with its string leading up to the cloud.\nAt the end of the lesson I put the spare sheet back for somebody else. The next time I wanted a drink, I walked over to the shelf instead of bringing the cup to my desk.','Keep the sequence clear: accident, useful response and a believable ending. Explain where the fresh sheet or cloth fits.']}
+ ],
+ grammar:elChoices(`
+Everyone in the two teams ___ a turn today.|gets~get~getting~were getting|Everyone takes a singular verb.
+The bicycle belongs to my sister. It is ___.|hers~her~she~herself|A possessive pronoun can stand alone after is.
+The children ___ already left when I reached the bus stop yesterday.|had~have~are~will|Use past perfect for the earlier completed action.
+I have known Rani ___ five years.|for~since~at~on|Five years is a duration.
+Do you know the person ___ sent the parcel?|who~whom~whose~which|The missing word is the subject of sent and refers to a person.
+If we had closed the lid, the papers ___ dry.|would have stayed~will stay~stay~have stayed|This describes an unreal past condition and its imagined result.
+Either the boys or their coach ___ holding the key now.|is~are~were~have been|The nearer subject coach is singular.
+The helper showed us how ___ the stand safely.|to fold~folded~folds~folding to|Use how + to-infinitive.
+Not until the gate opened ___ the crowd move.|did~has~was~is|After the fronted negative time phrase, use did with the base verb.
+Which sentence keeps the verb pattern correct?|They suggested moving the bench.~They suggested to move the bench.~They suggested move the bench.~They suggested moved the bench.|Suggest can be followed by a gerund.
+`),punctuation:elChoices(`
+Which mark separates items in the list “pens ___ rulers and clips”?|,~?~!~:|Use a comma between items in a simple list.
+Which phrase means the handle of one bag?|the bag’s handle~the bags handle~the bags’ handle~the bag handle’s|The singular owner bag takes apostrophe-s.
+`),vocab:elChoices(`
+When the water was scarce, the class used it ___.|sparingly~carelessly~loudly~roughly|Sparingly means in small, careful amounts.
+An accurate account is one that is ___.|correct~long~secret~amusing|Accuracy concerns correctness, not length.
+A visitor who hesitated at the entrance ___.|paused uncertainly~ran in confidently~closed it firmly~paid in advance|Hesitation suggests uncertainty.
+The helper tried to ___ the two visitors that their bags were safe.|reassure~suspect~prevent~transport|To reassure is to reduce worry by offering confidence.
+The coach asked for a ___ description, without unnecessary detail.|concise~distant~scarce~flexible|Concise means brief but clear and complete enough.
+`),vclozeText:'Alya found a label lying [1] from its display. Without it, the meaning of the photograph was [2]. Rather than [3] a date, she checked the original notebook. One line of handwriting was too pale to [4], so she asked its author to confirm it. At last she could replace the label with [5].',
+ vcloze:elChoices(`
+[1] The label was lying ___ from its display.|apart~above all~hard~nearly|Apart from signals separation.
+[2] The meaning was ___.|unclear~broken~polished~smooth|Without the label the image was hard to interpret.
+[3] Rather than ___ a date ...|guess~fold~collect every~carry|She checks evidence instead of guessing.
+[4] The writing was too pale to ___.|decipher~announce~scatter~attach|Decipher means make out writing that is difficult to read.
+[5] She could replace it with ___.|confidence~silence alone~weight~speed alone|Confirmation gives her confidence in the new label.
+`),poster:'TOOL DESK • Saturday 6 June • 2–3 pm • Outside Hall B\nTry a measuring tool with a volunteer. Borrowers must leave a class card at the desk. Return the tool before 3 pm to collect the card. No charge. If it rains, use Room 6 instead.',
+ posterQs:elChoices(`
+What do volunteers offer?|Help in trying a measuring tool~Free class cards for everyone~A new hall~A rain forecast|The notice invites pupils to try tools with help.
+What is left at the desk while a tool is borrowed?|A class card~An umbrella~A pencil case~A measuring book|The card is held until the tool returns.
+Where is the desk in dry weather?|Outside Hall B~Inside Room 6~At the gate~Beside the lift|Room 6 is the wet-weather alternative.
+By when should the tool be back?|Before 3 pm~Before 2 pm~Next Monday~Before noon|The notice gives the return deadline.
+What does “No charge” mean here?|There is no fee.~The tool needs a battery.~No cards are required.~All tools are gifts.|The loan is free, but the card and return rules still apply.
+`),formText:'Siva Rai of Class 6H requests a place at the Tool Desk on 6 June. The desk is for trying measuring tools.',
+ formRows:[['Applicant’s full name','Siva Rai','Include given name and surname.'],['Class','6H~6 H','Copy the class code.'],['Requested activity','Tool Desk~the Tool Desk','Use the activity name, not the date.']],
+ grammarText:'Bank: whose, on, was, while, their, from, if, to, had, before, between, which, by, despite.\nThe pupil [1] name was on the slip arrived early. He put his card [2] the tray. A ruler [3] lying beside it. The helpers watched [4] the visitors tested the tools. They kept [5] notes in a folder. A lady took a tape measure [6] its box and asked [7] she could try it. The helper agreed [8] show her how. He [9] practised the demonstration the previous evening, long [10] the desk opened.',
+ grammarGaps:elGaps(`whose|The name belongs to the pupil.\non|The tray is a surface.\nwas|The subject is a singular ruler in the past.\nwhile|The two activities overlap.\ntheir|The notes belong to the helpers.\nfrom|The box is the source.\nif|She asks an indirect yes/no question.\nto|Agree to show is the verb pattern.\nhad|Practice took place before the later opening.\nbefore|“Long before” places one event earlier.`),
+ edit:elRows(`
+Yesterday we [take] a spare ruler.|took|The past tense of take is took.
+My two friends [is] waiting outside now.|are|A plural subject takes are.
+Every ticket [show] the date of the event.|shows|Every ticket is singular.
+She drew a [strait] line with a ruler.|straight|Straight is the adjective for an unbent line.
+We returned the [equipmant].|equipment|The ending is -ment.
+The helper gave a [frendly] smile.|friendly|Friendly keeps the spelling of friend.
+The visitor walked [slow] towards the table.|slowly|Use an adverb to describe walked.
+Last week we [carry] the stand upstairs.|carried|Change consonant + y to -ied.
+He wanted [an] clean sheet.|a|Clean starts with a consonant sound.
+I remember her [usefull] advice.|useful|The suffix -ful has one l.
+`),compText:'Before the talk began, I noticed an empty chair [1] the front row. A card was tied [2] its back. I could not read the name [3] the writing was facing the wall. Just as I reached for it, the guide [4] me to wait. The chair was not empty [5] accident. A guest would arrive [6] the first song.\nThe music began and the doors [7] quietly. A woman stepped inside, leaning [8] a walking stick. The guide showed [9] to the chair. She thanked him [10] a smile. I moved my bag [11] of her way. At the end of the talk she asked [12] I had enjoyed the song. We chatted [13] the other guests packed up. As I left, I [14] the card again. This time I understood [15] the chair had been kept free.',
+ compGaps:elGaps(`in|The chair is in a row.\nto|A card tied to a chair.\nbecause~as~since|The clause explains the difficulty.\nasked~told|The guide makes a request or gives a direction.\nby|The phrase is “by accident”.\nafter~during|Either timing fits the guest entering once music has begun.\nopened|A woman enters through them.\non~upon|She supports herself using the stick.\nher|Use the object pronoun for the woman.\nwith|A smile accompanies her thanks.\nout|Out of her way means no longer blocking her.\nif~whether|She asks an indirect yes/no question.\nwhile~as|The events happen at the same time.\nsaw~noticed|The narrator sees the card again.\nwhy|The reason for reserving the chair is now clear.`),keep:[5,9,11],
+ synthesis:elWritten(`
+Join with “when”: The bell rang. The visitors stood up.|When the bell rang, the visitors stood up.|Link the action to the time signal.
+Use “so”: The box was wet. We used a different box.|The box was wet, so we used a different box.|Keep the result after so.
+Use “before”: We checked the count. Then we closed the desk.|We checked the count before we closed the desk.|Keep the checking first.
+Begin “In spite of”: Although the writing was faint, Jia read it.|In spite of the faint writing, Jia read it.|Use a noun phrase after in spite of.
+Report this the next day: “I am returning the key now,” said May.|May said that she was returning the key then.|Backshift the verb and adjust person and time.
+`),readText:'The first cairn was only three stones high. On our class walk it hardly seemed worth a photograph. I stepped around it to capture the waterfall instead. Farther along the path the spray grew thick and the roar of the falls covered our voices. Our guide stopped where two muddy tracks separated.\n“Look behind you,” she said. From this side I could see a pale stripe on the middle stone. Beyond it was another striped stone beside the track on the left. A third stood near the wooden bridge. Seen one at a time, the little piles had seemed untidy. Seen together, they marked a route that could still be followed when the water was noisy and the air was misty.\nOn our return I raised my camera again. My friend thought I was waiting for the mist to clear so that I could photograph the waterfall. Instead, I asked her to stand by the first cairn while I walked back to the bend. In the picture her yellow jacket was a tiny dot, and the three pale stripes led straight towards her. I did not delete my first photograph. I placed the two beside each other in my album.',
+ readQs:elWritten(`
+How high was the first cairn?|Three stones high.|Do not guess a height in centimetres.
+What did the writer choose to photograph first?|The waterfall, rather than the cairn.|Identify the subject and initial preference.
+Give two conditions that made following the route harder.|Spray or mist reduced visibility, and the roar covered voices.|Use one visual and one sound detail.
+Where did the guide stop?|Where two muddy tracks separated.|It was a point where walkers needed to choose a direction.
+What became visible when the writer looked back?|A pale stripe on the middle stone, which linked it visually to other striped markers.|Explain the new clue.
+Why did the piles look different “seen together”?|Their repeated stripes and positions marked a usable route; an isolated pile had seemed untidy or unimportant.|Contrast the isolated detail with the pattern.
+Why was the guide’s instruction more effective than simply naming the left track?|It let pupils see the evidence that would guide them if they needed to find the route themselves.|Give a reason linked to independent navigation.
+What did the friend mistakenly think the writer wanted?|A clear view of the waterfall after the mist lifted.|Do not describe the actual aim as the mistaken one.
+Why ask the friend to stand by the first cairn?|Her jacket provided a visible destination that showed how the markers led a walker there.|Relate the person to the composition of the photograph.
+What do the two photographs together show about the writer?|The waterfall still matters as a sight, but the writer has learned to value the small markers and their purpose too.|Use the decision to keep both photographs, not just the second.
+`),fText:'Passage A: A guide put a striped stick at a fork in the path. During the walk, Finn followed a blue ribbon instead and ended up beside the store. The guide came back and pointed to the stripe.\nPassage B: Walking Club note — Follow the striped sticks to the garden. Blue ribbons mark the route to the store. If you lose sight of your group, stop at the next marked point and wait for a helper.',
+ fRead:[shortAnswer('A: What did the guide put at the fork?','a striped stick~striped stick','The opening sentence identifies the marker.'),written('A: Why did Finn reach the store rather than the garden?','He followed a blue ribbon instead of the striped stick that marked his route.','Give the marker chosen and the one he should have followed.'),shortAnswer('A: Who came back for Finn?','the guide~guide','The guide returns to the fork.'),written('A: What could Finn check at another fork?','He could look for the striped stick before choosing the path.','Use what the guide showed him.'),shortAnswer('B: Which place do blue ribbons lead to?','the store~store','The note distinguishes two destinations.'),written('B: If you lose the group, what should you do and why?','Wait at the next marked point for a helper so the helper knows where to look.','Give the instructed action and a sensible reason.'),shortAnswer('B: Which club wrote the note?','Walking Club~the Walking Club','The heading identifies the club.')],
+ listening:[
+ {title:'The display shelf',board:[['Position','Left · L','Centre · M','Right · N'],['Object','Clock','Vase','Bell']],script:'The clock must not be moved. The bell will be used first, so stand by the right end. To put a flower into the vase, move one place towards the clock. When the display closes, collect the flowers before returning the bell to its own spot.',items:elChoices(`Which spot should you stand by first?|N~M~L|The bell is on the right.\nWhere will the flowers go?|M~N~L|The centre vase receives them.\nWhich object stays in place throughout?|The clock at L~The bell at N~The flowers at M|The speaker says not to move the clock.\nWhere does the bell belong after use?|N~L~M|Return the bell to its own right-hand spot.`)},
+ {title:'Pick a route',board:[['Path','Length','Feature'],['A','60 m','Steps'],['B','90 m','Roof'],['C','75 m','Level, no roof']],script:'Ruth wants the shortest route and can use steps. Sam would like to stay dry, even if that is farther. Mo prefers a level path outdoors, without a roof.',items:elChoices(`Which path suits Ruth?|A~B~C|Sixty metres is shortest.\nWhich path suits Sam?|B~C~A|B is marked roofed.\nWhich path suits Mo?|C~A~B|C combines the required level and uncovered features.`)},
+ {title:'A lunchtime message',script:'The rehearsal will not start as soon as lunch ends. Meet in the music room ten minutes later so that the hall can be cleared. Bring your own script but leave your bags in class. We are practising the last scene first, since the final speaker must leave early for a match.',items:elChoices(`Where do pupils meet?|Music room~Hall stairs~Field|The meeting place is the music room.\nWhen should pupils meet?|Ten minutes after lunch ends~Ten minutes before lunch~At the start of lunch|Listen for the delay.\nWhat should pupils bring?|Their scripts~Their bags~A ball|The bags stay in class.\nWhich scene comes first in rehearsal?|The last scene~The opening scene~A new scene|The practice order differs from the performance order.\nWhy change the order?|One speaker has another commitment~Nobody knows the first scene~The hall has no stage|The final speaker must leave early.`)},
+ {title:'The card that travelled',script:'My postcard arrived on Tuesday, a week after I had posted it to my uncle. It was back in my own letter box. I had written my address in large letters and his in tiny letters. I crossed out the old stamp, got a new envelope and wrote his address clearly on the front. This time he sent me a message to say it had reached him.',items:elChoices(`Where did the card arrive first?|At the sender’s home~At school~At the uncle’s office|It came back to the narrator.\nWhen did it return?|Tuesday~Sunday~Monday|The day is stated at the start.\nWhat made the addresses confusing?|The sender’s was much larger.~There was no stamp at all.~Both were on a map.|The relative size drew attention to the wrong address.\nWhat was used for the next attempt?|A new envelope~The same label untouched~A paper cup|The narrator rewrote the destination on an envelope.\nWhat confirmed eventual delivery?|A message from the uncle~The old stamp~A neighbour’s guess|The recipient confirmed that it arrived.`)},
+ {title:'One more chair',script:'We expected twelve visitors, but thirteen came. Please bring one folding chair from the store, not the heavy chair beside the piano. Put it at the end of the second row. Leave the aisle clear.',items:elChoices(`How many visitors arrived?|Thirteen~Twelve~Eleven|Thirteen came although twelve were expected.\nWhich chair is wanted?|The folding chair~The piano chair~The first chair in row two|The speaker names the light folding chair.\nWhy not put it in the aisle?|The passage must stay clear.~The chair is wet.~There are no visitors.|The last instruction gives the reason.`)}
+ ],oral:{text:'You are giving instructions to visitors who have never made a print. Place the paper gently on the block. Press once, then lift from one corner. Do not worry if the first shape is faint: it is a chance to see where you need a little more ink.',easy:'The room was almost dark. A thin line of sunlight slipped under the door. When Jo opened it, the dust in the air shone like tiny stars.',model:'I paused between ideas, stressed important words and kept my voice clear rather than rushing through the last line.',picture:'bench',conversation:['Look at the bench. When might a shared public space feel welcoming? What would you change if two people needed it for different purposes?','A clear seat invites someone to rest. If a bag is taking up space, I would ask before moving it and suggest a safe place for it. That would keep the seat and the belongings usable.','Describe the visible situation without deciding a stranger’s motives; suggest a solution and explain who benefits.']}
+});
+
+function scRows(raw){return raw.trim().split('\n').map(line=>line.split('|'));}
+function scQuestions(raw){return scRows(raw).map(([prompt,key,why])=>written(prompt,key,why));}
+function scChoiceRows(raw){
+ return scRows(raw).map(([prompt,right,second,third,fourth,why])=>({prompt,options:[right,second,third,fourth],why}));
+}
+function scienceForm(form,core,standardOnly,structured,foundationShort,foundationLong){
+ const letter=form.toUpperCase();
+ for(const foundation of [false,true]){
+  const level=foundation?'foundation-exam':'exam',prefix=`${foundation?'fsc':'sc'}-${form}`;
+  const mc=(foundation?core:core.concat(standardOnly)).map((row,index)=>{
+   const options=row.options.slice(0,foundation?3:4);
+   const offset=(index*7+Math.floor(index/3)+(form==='b'?1:2))%options.length;
+   return choice(row.prompt,options.slice(offset).concat(options.slice(0,offset)).join('~'),(options.length-offset)%options.length,row.why);
+  });
+  sci(level,prefix+'-mc',`Form ${letter}: Booklet A¦模拟 ${letter}：甲册选择题`,'Knowledge and application¦知识与应用','Choose one answer. Each question carries 2 marks.¦每题选一个答案，每题2分。','Use the conditions in each question. For a timed attempt, record answers before checking the explanations.¦根据各题条件作答。若限时练习，先记下所有答案，最后再看解析。',mc,{form,marks:2});
+  sci(level,prefix+'-b',`Form ${letter}: Booklet B¦模拟 ${letter}：乙册书面作答`,'Evidence and reasoning¦证据与解释','Show what changes and why. Model responses and checkpoints are for self-assessment, not official marking instructions.¦写清什么改变了以及原因。参考作答与核对点用于自评，不是官方评分细则。',foundation?'Word bank: gravity, friction, roots, condensation, evaporation, gullet, heart, magnet, dispersal, freezing, light, air. Some questions need other words.¦词库：重力、摩擦力、根、凝结、蒸发、食道、心脏、磁铁、传播、凝固、光、空气。部分题目需用其他词。':'Read each case separately. For a prediction, give the direction of change and support it with evidence.¦每题是独立情境。作预测时指出变化方向，并以证据支持。',foundation?foundationShort.concat(foundationLong):structured,{form,itemMarks:foundation?[2,2,2,2,2,4,4,4,4,4]:Array(10).fill(4)});
+ }
+}
+scienceForm('b',scChoiceRows(`
+A seedling turns towards a window over several days. Which feature of living things does this most directly show?¦幼苗几天里朝窗户方向生长。这最直接体现生物哪项特征？|Response to light¦对光有反应|Reproduction by seeds¦以种子繁殖|Absorption of mineral salts¦吸收无机盐|Dispersal of fruits¦传播果实|Its direction of growth changes with the light source. The observation does not show the other processes.¦它的生长方向随光源改变；该现象不能直接说明其他过程。
+Which feature best supports classifying an animal as a bird?¦哪一项最能作为将动物归为鸟类的依据？|Feathers¦羽毛|Living in a tree¦住在树上|Laying an egg¦产卵|Moving through air¦在空中移动|Feathers distinguish birds; other kinds of animal can lay eggs or live in trees.¦羽毛是鸟类的特征；其他动物也可能产卵或栖树。
+A transparent cover lets labels be read. What other property is essential if it must keep rain off?¦透明罩可让人读到标签。若还要防雨，另需哪项性质？|Waterproof¦防水|Magnetic¦有磁性|Stretchy like rubber¦像橡胶一样可拉伸|Heavier than the table¦比桌子重|Passing light and resisting water are different requirements.¦透光与防水是两项不同要求。
+Which young animal has a body quite unlike the adult and does not pass through a pupa?¦哪种幼体与成体很不同，却不经过蛹期？|Tadpole¦蝌蚪|Butterfly caterpillar¦蝴蝶幼虫|Beetle larva¦甲虫幼虫|Mosquito larva¦蚊幼虫|A tadpole develops into a frog. The other three life cycles include a pupa.¦蝌蚪发育成蛙；其余三者都有蛹期。
+A magnet attracts both ends of a plain steel nail. Which conclusion is justified?¦磁铁能吸引一根普通钢钉的两端。哪项结论有依据？|The nail is made of magnetic material.¦钢钉由磁性材料制成。|Both ends are north poles.¦两端都是北极。|Both ends are south poles.¦两端都是南极。|All metals are magnets.¦所有金属都是磁铁。|Attraction shows the material responds to a magnet, not that the nail has two like poles.¦吸引说明材料能受磁铁吸引，并不说明钉子有两个同名磁极。
+What links roots with leaves and supports them above the ground?¦哪一部分连接根与叶，并支撑叶离开地面？|Stem¦茎|Petal¦花瓣|Seed coat¦种皮|Fruit skin¦果皮|The stem supports parts and provides transport routes.¦茎起支撑作用，也提供运输通道。
+After swallowing, food reaches the stomach through which part?¦吞咽后，食物经什么部位到达胃？|Gullet¦食道|Windpipe¦气管|Heart¦心脏|Lung¦肺|The gullet carries food; the windpipe carries air.¦食道运送食物，气管运送空气。
+Which object has a definite volume but takes the shape of the part of the container it occupies?¦哪一项体积固定，但形状随所占容器部分而变？|A spoonful of oil¦一匙油|A wooden cube¦一块正方体木块|Air in a room¦房内的空气|A metal pin¦一枚金属针|Oil is a liquid. It does not expand to fill the whole container like a gas.¦油是液体，不会像气体一样充满整个容器。
+Which object gives out its own light while in use?¦哪一个物体在使用时自身发光？|A lit lamp¦点亮的灯|A mirror¦镜子|A white wall¦白墙|A silver tray¦银盘|A lamp is a source. The others can be seen by reflected light.¦灯是光源；其余物体靠反射的光被看见。
+A thermometer reading in warm water falls from 54 °C to 48 °C. What has happened to the water?¦温水中的温度计从54°C降至48°C。水发生了什么变化？|It has lost heat overall.¦总体上放出了热。|Its temperature fell by 48 °C.¦温度下降了48°C。|It has frozen.¦已经结冰。|It has gained heat overall.¦总体上吸收了热。|The temperature fell by 6 °C; 48 °C is the final reading.¦温度下降6°C；48°C是末温。
+Which process comes before a seed starts to grow into a young plant but moves it to a different place?¦哪个过程可在种子开始长成幼株前将它带到别处？|Seed dispersal¦种子传播|Breathing¦呼吸动作|Digestion¦消化|Condensation¦凝结|Dispersal moves seeds; germination starts their growth.¦传播改变种子的位置；萌发使种子开始生长。
+What happens to water vapour as small liquid droplets form in a cloud?¦云中形成液态小水滴时，水蒸气发生什么变化？|It condenses.¦它凝结。|It melts.¦它熔化。|It evaporates.¦它蒸发。|It dissolves into stone.¦它溶入石头。|Cooling water vapour can change it from gas to liquid.¦水蒸气冷却可由气态变成液态。
+Water is supplied to leaves from soil. Which route is correct?¦土壤中的水到达叶，哪条路线正确？|Roots → stem → leaves¦根→茎→叶|Leaves → flower → soil¦叶→花→土|Fruits → soil → stem¦果实→土→茎|Leaves → roots only¦只能从叶到根|Roots absorb water and the stem carries it upwards.¦根吸收水，茎把水向上运送。
+Which pair correctly matches a place where a substance enters the blood with that substance?¦哪组正确配对了物质进入血液的地点与物质？|Lungs — oxygen taken from air¦肺——从空气中取得的氧气|Heart — digested food from a meal¦心脏——一餐消化后的养分|Gullet — oxygen taken from air¦食道——从空气中取得的氧气|Windpipe — digested food from a meal¦气管——一餐消化后的养分|Oxygen enters blood in the lungs. Digested nutrients enter blood mainly in the small intestine; the heart pumps blood.¦氧气在肺部进入血液，消化后的养分主要在小肠被吸收，心脏负责泵血。
+A good bulb has two contacts. One is connected to the positive terminal of a working cell. What should a second wire join to light the bulb?¦完好灯泡有两个接点，其中一个已连到正常电池的正极。第二根导线应连接哪里，灯泡才会亮？|The other bulb contact and the negative terminal¦灯泡另一接点与负极|The same bulb contact and the positive terminal again¦灯泡同一接点与正极|The other bulb contact and the positive terminal again¦灯泡另一接点与正极|The two bulb contacts only, leaving the negative terminal unused¦只连灯泡两接点，不用负极|The path must go through the bulb between two different cell terminals. Two wires returning to the same terminal do not do this.¦通路要经过灯泡并连到电池不同的两极；两根线都回到同一极不能点亮灯泡。
+During photosynthesis, which substance comes from the air and is used to make food?¦光合作用制造食物时，哪种原料来自空气？|Carbon dioxide¦二氧化碳|Sugar¦糖|Mineral salts¦无机盐|Soil¦土壤|Carbon dioxide and water are raw materials; light supplies the energy.¦二氧化碳和水是原料，光提供能量。
+A ball thrown straight up slows before falling. Which force still acts at its highest point?¦竖直上抛的球先减速再下落。到最高点时哪个力仍在？|Gravity¦重力|A continuing push from the hand¦手一直施加的推力|A push from the ground¦地面对球的推力|A pull towards the ceiling¦拉向天花板的力|Gravity acts downwards even at the instant when the ball is momentarily at rest.¦即使球瞬间静止，重力仍向下作用。
+Which organism breaks down dead material in a garden?¦花园里哪种生物可以分解死去的生物材料？|A fungus growing on fallen wood¦落木上生长的真菌|A sunlit leaf making sugar¦制造糖的绿叶|A bird swallowing a live insect¦吞食活虫的鸟|A flowering plant taking in light¦吸收光的开花植物|Decomposers break down dead matter and help return nutrients to the surroundings.¦分解者分解死去的生物材料，帮助养分回到环境中。
+Which behaviour helps an animal avoid being seen by a predator?¦哪种行为有助于动物避免被捕食者发现？|Remaining still among matching leaves¦在与体色相近的叶间保持不动|Growing wider feet within seconds¦几秒内长出宽脚|Producing sunlight¦产生阳光|Changing all its food into leaves¦把所有食物变成叶|Staying still is an action, whereas body colour is a structural feature.¦不动是行为，体色则是结构特征。
+Which comparison tests the effect of light on a shadow's size?¦哪种比较适合研究光源位置对影子大小的影响？|Move the small lamp only; keep card and screen fixed.¦只移动小灯，纸卡和屏固定。|Move all three objects different distances.¦三者都移动不同距离。|Change the card's shape and distance.¦同时改变卡片形状与距离。|Replace the lamp with a larger card.¦把灯换成更大的卡片。|Change one relevant variable and measure the same feature each time.¦只改变一个相关变量，每次测量同一特征。
+`),scChoiceRows(`
+Which event is fertilisation, not pollination?¦哪个是受精，而不是传粉？|Two reproductive cells fuse.¦两个生殖细胞结合。|Pollen reaches a stigma.¦花粉到达柱头。|A fruit splits open.¦果实裂开。|A seedling grows leaves.¦幼苗长叶。|Pollination transfers pollen; cell fusion defines fertilisation.¦传粉转移花粉；受精指生殖细胞结合。
+Why might winged fruits land farther from the parent in moving air?¦有翅的果实为何可能在风中落得较远？|They fall more slowly and can be carried sideways.¦它们下降较慢，可被风横向带走。|They produce their own wind.¦它们产生自己的风。|Gravity stops acting.¦重力停止作用。|The wings make sugar.¦翅能制造糖。|The feature changes how the fruit moves through air, not the presence of gravity.¦特征影响果实在空气中的运动，并不使重力消失。
+Water in an uncovered tray evaporates faster in moving air. What is a fair control?¦敞盘的水在流动空气中蒸发较快，哪项可作公平对照？|Identical tray and water temperature, still air¦相同盘子和水温，空气静止|A hotter narrow cup in still air¦较热的窄杯，空气静止|A closed bottle¦密封瓶|An empty tray¦空盘|Keep the exposed area and temperature fixed while altering air movement.¦改变空气流动，同时保持水面面积和温度不变。
+Food made in a leaf reaches a growing root mainly through…¦叶制造的食物主要怎样到达正在生长的根？|food-carrying tubes.¦经运送养分的管道。|air outside the pot.¦经盆外空气。|flower petals only.¦只经花瓣。|spaces between soil grains.¦经土粒间隙。|Do not confuse food transport with root uptake of water.¦不要把养分运输和根吸水混淆。
+Which change would usually brighten a suitable bulb in a simple circuit?¦在简单电路中，哪项改变通常使适用灯泡变亮？|Use two identical fresh cells in series instead of one.¦用两节同型号新电池串联代替一节。|Open the switch.¦断开开关。|Replace a wire with dry rubber.¦把导线换成干橡胶。|Add a gap.¦留一个缺口。|More cells correctly connected in series can increase current through the same suitable bulb.¦正确串联更多电池可使同一适用灯泡的电流增大。
+Which energy store increases when a book is lifted to a higher shelf?¦把书移到更高的架子，哪种储存的能量增加？|Potential energy¦势能|Sound energy at rest¦静止时的声能|Light energy in the paper¦纸里的光能|Electrical energy from the shelf¦架子产生的电能|Its height in Earth's gravitational field increases.¦书在地球重力场中的高度增加。
+A spring holds a hook at rest with a load hanging below. What is the upward force exerted by the spring on the hook?¦弹簧悬着一个带重物的挂钩，挂钩静止。弹簧对钩向上的力叫什么？|Elastic spring force¦弹簧弹力|Gravitational force¦重力|Magnetic attraction¦磁力吸引|Frictional force¦摩擦力|The stretched spring pulls upwards; gravity on the load acts downwards. Being at rest does not remove either force.¦被拉长的弹簧向上拉，重物所受重力向下。静止不表示这两个力消失。
+Which best describes the effect of increasing the number of predators, all else initially equal?¦其他条件起初不变时，捕食者数量增加最可能带来什么效果？|Prey numbers may fall.¦猎物数量可能下降。|Every prey individual dies immediately.¦所有猎物立即死亡。|Producers must disappear.¦生产者一定消失。|All food chains reverse.¦所有食物链倒转。|A prediction about a population is conditional, not a certainty about each individual.¦种群变化的预测有前提，不是针对每个个体的绝对结论。
+A motor lifts a weight. What is the useful energy change from the power supply to the raised weight?¦电动机举起重物，从电源到升高的重物，有用的能量转换是什么？|Electrical to potential, via movement¦电能经运动转为势能|Sound to matter¦声音转为物质|Mass to water¦质量转为水|Light to a new weight¦光变成新重物|Electrical energy drives motion; the raised weight gains potential energy.¦电能驱动运动，升高的重物势能增加。
+Why repeat a fair comparison several times?¦公平实验为何还要重复数次？|To check whether a pattern is consistent¦检查观察到的规律是否稳定|To guarantee the favoured idea is right¦保证预想一定正确|To change all variables¦改变全部变量|To replace measurement with guesses¦以猜测取代测量|Repeated measurements help reveal variation or an unusual result.¦重复测量有助于发现波动或异常读数。
+`),scQuestions(`
+(a) A cloth dries on a line in moving air. Name the change of state. (b) A dry, cold metal lid above the cloth gains drops. Explain their origin.¦（a）湿布在流动空气中晾干，写出状态变化。（b）布上方干燥的冷金属盖出现水珠，解释来源。|Water evaporates from the cloth. Water vapour in the surrounding air loses heat at the cold lid and condenses into liquid.¦布上的水蒸发，周围空气中的水蒸气遇冷盖放热，凝结成液态水。|Distinguish the two directions of change. The lid does not produce water from metal.¦分清两种变化的方向，水不是金属变出来的。
+(a) A plant has a narrow ring of food-carrying tissue removed while its water tubes remain intact. Which route still works? (b) Why might roots later grow poorly?¦（a）植物茎上一圈输送养分的组织被移除，但输水管完整，哪条运输路线仍可工作？（b）为何根以后可能生长不良？|Water can still move up from roots to leaves. Food made by the leaves cannot move normally past the break to the roots; their food supply falls.¦水仍可由根向上到叶。叶制造的食物无法正常通过断处到根，根的食物供应减少。|Do not infer that all transport stops. Identify which tubes were interrupted.¦不能推断所有运输都停止；指出哪种管道被截断。
+(a) Equal water samples at 70 °C cool to 58 °C and 49 °C in ten minutes. Find both drops. (b) Which wrapper better slowed heat loss if everything else was matched?¦（a）两份等量的水从70°C在十分钟内分别降至58°C和49°C。求降温幅度。（b）其他条件相同，哪种包裹更能减慢散热？|The drops are 12 °C and 21 °C. The first wrapper slowed cooling more because the temperature fell less in the same time.¦分别降12°C和21°C。相同时间内第一组温降较小，第一种包裹较能减慢散热。|State the comparison and a reason. Do not describe the wrapper as a heater.¦给出比较和理由，不要把包裹层说成热源。
+(a) Two lamps are on separate branches. One branch is opened. Trace the remaining path. (b) Predict the result if the same two lamps were in series instead.¦（a）两个灯泡在不同并联支路上，断开一支，追踪剩余通路。（b）若两灯串联，断开一个位置会怎样？|From one cell terminal through the other lamp and its wires back to the second terminal, the path is still complete. In series the only path breaks and both lamps go out.¦从电池一极经过另一支路的灯和导线回到另一极，仍是通路。串联时唯一通路断开，两灯均灭。|Explain both predictions using paths, not “the current prefers a lamp”.¦两项预测都用通路解释，不要说“电流喜欢某灯泡”。
+(a) A fish and a child both need oxygen. Where does each obtain it and with what organ? (b) Name the gas both release during respiration.¦（a）鱼和孩子都需要氧气，各从哪里取得、靠什么器官？（b）两者呼吸作用都释放哪种气体？|Fish obtain dissolved oxygen from water through gills. Humans obtain oxygen from air through lungs. Both release carbon dioxide.¦鱼靠鳃从水中取得溶解氧，人靠肺从空气中取得氧气。两者都释放二氧化碳。|Water itself is not split to produce oxygen in the fish.¦鱼不是把水分解来制造氧气。
+(a) The same spring is 10 cm unloaded, 13 cm with load X and 16 cm with load Y. Find the two extensions. (b) Which load exerts more downward force? Give evidence.¦（a）同一弹簧原长10 cm，挂甲长13 cm，挂乙长16 cm。求两次伸长量。（b）哪个负载向下的力较大？给证据。|Extensions are 3 cm and 6 cm. Within normal elastic behaviour, Y gives the greater extension of this same spring, indicating the greater downward force.¦伸长量为3 cm和6 cm。在正常弹性范围内，同一弹簧挂乙伸得更长，说明乙向下的力较大。|Subtract the original length; do not report the total lengths as extensions.¦须减去原长，不把总长当伸长量。
+(a) A seed with hooks was found on a dog's fur far from its parent plant. Explain the journey. (b) Suggest one advantage of landing farther away.¦（a）狗毛上发现一颗有钩的种子，离母株很远。解释过程。（b）落在较远地方有何可能好处？|Hooks caught on fur and the dog carried the seed. Farther from the parent, the young plant may face less competition with it for light, space or water.¦钩子挂住毛，狗移动时带走种子。离母株较远，幼株与母株争夺光、空间或水的情况可能减少。|A potential advantage is not a guarantee that the seed will germinate.¦可能的优势不保证种子一定萌发。
+(a) A flashlight shines on a ball in front of a fixed screen. Explain why there is a shadow. (b) Predict how to make a larger shadow while leaving lamp and screen fixed.¦（a）手电照到固定屏幕前的球，解释影子。（b）灯和屏不动，怎样让影子变大？|The opaque ball blocks some light, which travels in straight lines. Move the ball nearer the small source so it blocks a wider cone of rays reaching the screen.¦不透明球挡住沿直线传播的部分光。把球移近小光源，会挡住更宽范围射向屏的光。|Specify what moves and in which direction.¦说清移动哪个物体以及方向。
+(a) An insect population falls after its only food plant is removed. Explain why. (b) Predict a possible effect on birds that eat the insect and give a conservation action.¦（a）唯一食源植物被移除后，某昆虫种群减少。解释原因。（b）预测对以它为食的鸟有何影响，提出保护行动。|Less food can support fewer insects. Birds may have less prey and may leave. Retain or restore patches of the food plant.¦食物减少，能养活的昆虫减少；鸟的猎物可能减少，部分鸟可能离开。可保留或恢复成片的食源植物。|Give both feeding links and connect the action to the missing resource.¦说明两层取食联系，把行动与缺少的资源对应。
+(a) A child winds a toy, then releases it. Identify stored and motion energy. (b) It slows and stops. Explain why energy has not simply vanished.¦（a）给玩具上发条后松手，指出储存的能量与运动的能量。（b）玩具变慢停止，为什么能量并非消失？|A wound spring stores potential energy, partly changed to kinetic energy. Energy transfers to the surroundings, including as heat through friction and as sound.¦上紧的弹簧储存势能，部分转为动能；能量传向周围，例如摩擦产生的热及声音。|Name forms rather than calling the toy itself an energy source without explanation.¦写出能量形式，不笼统地说玩具是能源。
+`),[
+ shortAnswer('Gas changes to liquid on a cold window. Name the process.¦冷窗上气态水变液态，叫什么？','condensation¦凝结~condensation¦凝结作用','Water vapour loses heat and forms liquid drops.¦水蒸气放热形成水滴。'),
+ shortAnswer('Which organ pumps blood through vessels?¦哪一器官推动血液通过血管？','heart¦心脏','Blood carries oxygen and digested food.¦血液运输氧气和消化后的养分。'),
+ shortAnswer('Name the force that opposes a book sliding on a desk.¦书在桌面滑行时，什么力阻碍相对滑动？','friction¦摩擦力~frictional force¦摩擦','It acts between the touching surfaces.¦该力作用于相互接触的表面。'),
+ shortAnswer('Name the plant part supporting leaves and joining them to the roots.¦写出支撑叶并连接根与叶的部位。','stem¦茎','The stem also carries substances through tubes.¦茎也通过管道运输物质。'),
+ shortAnswer('A seed is carried away on fur. Name the process.¦种子随动物毛被带走，叫什么过程？','dispersal¦传播~seed dispersal¦种子传播','Dispersal changes location, not the growth stage.¦传播改变位置，并非生长阶段的改变。')
+],scQuestions(`
+A frog and a butterfly both start as eggs. (a) Name their next stages. (b) Which later has a pupa? What follows it?¦青蛙和蝴蝶都始于卵。（a）下一个阶段各是什么？（b）哪个后来有蛹期，蛹期后是什么？|Frog: tadpole; butterfly: caterpillar or larva. The caterpillar becomes a pupa, then an adult butterfly.¦青蛙：蝌蚪；蝴蝶：毛虫或幼虫。毛虫变成蛹，再变成蝴蝶成虫。|Compare the same part of each sequence.¦把两种动物相应的阶段进行比较。
+A metal spoon is cooler than soup. (a) In which direction does heat flow? (b) Explain why a wood handle is useful.¦金属勺比汤冷。（a）热朝哪个方向传？（b）木柄有什么作用？|Heat flows from the hotter soup into the cooler spoon. Wood is a poorer conductor than metal and slows transfer towards the hand.¦热从较热的汤传到较冷的勺；木材比金属导热差，能减慢热向手传递。|Do not say wood creates cold or is always safe to touch.¦不是木头产生冷，也不是木柄永远不烫。
+A lamp goes out when a wire is detached. (a) Why? (b) Name a suitable material to reconnect the gap and explain.¦一根导线脱落时灯灭了。（a）为什么？（b）用什么材料重新连接？说明理由。|The only path is broken. A copper wire conducts electricity and can restore a closed path through the cell and bulb.¦唯一通路断开。铜导线能导电，可使电池和灯泡重新形成闭合通路。|Connect the material property to the complete path.¦把材料性质与闭合通路联系起来。
+Leaves are eaten by a caterpillar, which a bird eats. (a) Name the producer and a consumer. (b) Explain what could happen to the bird if caterpillars become scarce.¦毛虫吃叶，鸟吃毛虫。（a）写出生产者和一个消费者。（b）毛虫稀少可能怎样影响鸟？|The plant is the producer; either caterpillar or bird is a consumer. Less prey means the bird may need another food source or feeding place.¦植物是生产者，毛虫或鸟是消费者。猎物减少，鸟可能要另觅食源或觅食地。|Use the chain; the bird does not obtain all its energy directly from sunlight.¦利用食物链；鸟不是直接从阳光取得所有能量。
+An object floats in a cup and another sinks. (a) Give a property you observed, not an inference about its colour. (b) A pupil now needs a cover for a notebook in rain. What property matters and why?¦杯中一个物体浮起，另一个沉下。（a）写观察到的性质，不按颜色推测。（b）若要做防雨书套，什么性质重要？为什么？|One sample can float on water while the other sinks. A rain cover should be waterproof so the paper stays dry. Floating alone does not establish that property.¦一个样品能浮在水面，另一个会下沉。雨罩要防水以保持纸干燥；能浮不等于防水。|Use a property relevant to each purpose.¦分别指出与各项用途相关的性质。
+`));
+
+scienceForm('c',scChoiceRows(`
+Mushrooms and ferns both stay in one place. Which classification is correct?¦蘑菇和蕨类都不四处走动，哪种分类正确？|Fungus and plant respectively¦分别是真菌和植物|Both flowering plants¦都是开花植物|Both animals¦都是动物|Both non-living¦都非生物|Being stationary is not a grouping feature that separates these two groups.¦不移动不能用来区分这两类生物。
+A pupil sorts samples by whether light passes through them. Which property is compared?¦按光能否透过来给样品分类，是比较什么性质？|Transparency¦透光性|Strength¦强度|Magnetism¦磁性|Elasticity¦弹性|Look through equal thicknesses under the same lighting for a fair comparison.¦公平比较时厚度和光照条件应相同。
+A hen lays an egg. Which sequence follows for a developing chick?¦母鸡产下一只有胚胎发育的蛋，接下来的顺序是什么？|Chick hatches, grows into an adult¦雏鸡孵出、长成成鸡|Pupa forms, adult emerges¦先化蛹再羽化|Nymph changes into seed¦若虫变种子|Egg becomes a fern¦蛋变成蕨|A chick resembles the adult in several visible features and has no pupal stage.¦雏鸡有多项特征像成鸡，没有蛹期。
+A freely suspended bar magnet settles repeatedly in roughly which direction?¦自由悬挂的条形磁铁多次静止后大致指向哪里？|North–south¦南北方向|Always towards the nearest lamp¦总是朝最近的灯|Straight upwards¦竖直向上|Any direction according to its colour¦依颜色决定|A freely turning magnet aligns roughly north–south away from nearby magnets or iron.¦远离其他磁铁或铁物时，可自由转动的磁铁大致指向南北。
+Which part anchors a young plant in the ground?¦幼株靠哪个部位固定在土中？|Roots¦根|Petals¦花瓣|Seeds on a fruit¦果实中的种子|Flower colour¦花的颜色|Roots help hold the plant as well as absorbing water.¦根除了吸水，也固定植株。
+Which function belongs to the large intestine?¦哪一项属于大肠的功能？|Absorbing water from remaining material¦吸收剩余物质中的水分|Pumping blood¦泵血|Exchanging gases with air¦与空气交换气体|Making all the body's bones¦制造全身骨骼|Do not confuse absorption of digested food mainly in the small intestine with water absorption from the residue.¦不要把小肠主要吸收消化后的养分与大肠吸收残余物的水分混淆。
+Air in an inverted cup prevents it from filling completely with water. This is evidence that air…¦倒扣杯中的空气阻止水装满杯子，说明空气怎样？|occupies space.¦占据空间。|has a fixed shape.¦形状固定。|is always visible.¦永远可见。|is a solid.¦是固体。|The trapped air already occupies some of the cup's volume.¦被困的空气已占据部分杯内空间。
+A cardboard screen casts a dark patch. Replace it with clear glass of the same shape. What would usually happen?¦硬纸片形成暗影，换成同形的透明玻璃，通常会怎样？|The patch becomes lighter.¦暗区变浅。|The patch becomes a lamp.¦暗区变成灯。|Glass stops every ray.¦玻璃挡住所有光。|The source turns off.¦光源熄灭。|More light passes through clear glass than through opaque card.¦透明玻璃比不透明纸片让更多光通过。
+Which reading states a temperature, not a length, volume or time?¦哪个读数表示温度，不是长度、体积或时间？|32 °C¦32摄氏度|32 ml¦32毫升|32 s¦32秒|32 cm¦32厘米|Temperature measures the degree of hotness; a thermometer reads it.¦温度表示冷热程度，可用温度计测量。
+Which change is the start of growth of a young plant from a seed?¦从种子开始长出新植株是哪种变化？|Germination¦萌发|Pollination¦传粉|Seed dispersal¦种子传播|Freezing¦凝固|A root may emerge during germination; pollen transfer is a different process.¦萌发时可长出幼根，与传粉不同。
+Water in a shallow pool becomes ice. What was the change of state?¦浅水池中的水变成冰，是什么状态变化？|Liquid to solid¦液态到固态|Gas to liquid¦气态到液态|Solid to gas¦固态到气态|Solid to liquid¦固态到液态|Freezing changes liquid water into solid ice.¦凝固使液态水变成固态冰。
+Which process in humans produces a fertilised egg?¦人的受精卵由什么过程产生？|Fusion of a sperm with an egg¦精子与卵子结合|Pumping food into a lung¦把食物泵进肺|An ovary changing into a womb¦卵巢变成子宫|Mixing water and air¦水与空气混合|The fertilised egg subsequently develops in the womb.¦受精卵随后在子宫中发育。
+Which substance is normally transported from a green leaf to a developing fruit?¦哪种物质通常从绿叶运往发育中的果实？|Food made by the leaf¦叶制造的食物|Soil absorbed whole¦整粒吸入的土|Pieces of root¦根的碎片|Breathed-out air from animals only¦仅动物呼出的整团空气|Food-carrying tubes link the producing leaf to other parts.¦输送养分的管道将制造食物的叶与其他部位相连。
+Which is a mixture, not just one gas?¦哪一项是混合物，而不是一种气体？|Air¦空气|Oxygen¦氧气|Nitrogen¦氮气|Carbon dioxide¦二氧化碳|Air includes nitrogen, oxygen, carbon dioxide and water vapour.¦空气中含氮气、氧气、二氧化碳和水蒸气等。
+A classroom bulb lights when two bare metal wire ends touch. Which single change will most likely put it out?¦课堂模型中，两根裸露金属线端相接时灯泡亮。只做哪项改变最可能使灯熄灭？|Separate the ends with a dry plastic sheet.¦把干塑料片隔在两线端之间。|Join the ends with a bare copper strip.¦用裸铜条接起两端。|Bend a connected wire without breaking it.¦弯曲仍完整连接的导线。|Wrap the outside of the joined ends without separating them.¦不分开接点，只包裹其外部。|The plastic breaks the conducting path only if placed between the ends. Covering an existing metal-to-metal contact does not open it.¦只有隔开接点时塑料才会切断导电通路；包在已接触金属的外面并不会断开电路。
+What is released by green plants during photosynthesis?¦绿色植物进行光合作用时释放什么？|Oxygen¦氧气|Soil¦土壤|Liquid metal¦液态金属|Sound as its food¦作为食物的声音|Sugar is the food product; oxygen is a gas released.¦糖是制造的食物，氧气是释放的气体。
+A hand presses modelling clay and leaves a dent. Which effect of force is shown?¦手按橡皮泥留下凹痕，体现力的哪种作用？|Change of shape¦改变形状|Production of water¦产水|Removal of gravity¦消除重力|Conversion of clay to air¦泥变成空气|A push can change shape even if an object does not travel across a table.¦即使物体未在桌上移动，推力也可使它变形。
+Which action is most likely to protect animals living in a pond?¦哪种做法最可能保护池塘中的动物？|Prevent rubbish entering the water.¦防止垃圾进入水中。|Remove all plants.¦移除全部水草。|Fill the pond with dry soil.¦以干土填池。|Empty waste into the pond.¦向池塘倾倒废物。|Reducing pollution protects the organisms' habitat.¦减少污染有助于保护生境。
+A stick insect resembles a twig. How can this help it survive?¦竹节虫外形像树枝，对生存有何帮助？|Predators may not notice it.¦捕食者可能不易发现它。|It becomes a producer.¦它变成生产者。|It no longer needs water.¦它不再需要水。|It can live without food.¦它不需要食物。|The resemblance is a structural adaptation that can reduce detection.¦相似的外形属于结构适应，可降低被发现的机会。
+Which question can be answered most directly by comparing measured shadow lengths?¦比较测得的影长，最能直接回答哪个问题？|How does the shadow length change as the lamp moves?¦移动灯时影长如何变化？|Which shadow is prettiest?¦哪个影子最美？|Who likes shadows most?¦谁最喜欢影子？|What is every object's mass?¦所有物体各重多少？|An investigation needs an observable or measurable outcome related to the question.¦探究须有与问题相关、可观察或可测量的结果。
+`),scChoiceRows(`
+The coloured water in a plant stem traces narrow lines. What does this support?¦有色水在植物茎中留下细线，支持什么解释？|Water follows transport tubes.¦水沿输水管运输。|Every plant cell is a vein.¦所有植物细胞都是血管。|Food enters only through roots.¦食物仅由根进入。|The plant contains human blood.¦植物含人血。|The pattern gives evidence of routes, not a requirement to recall their position.¦染色位置显示运输路线，不要求背诵管道的相对位置。
+Which is a similarity between human and flowering-plant sexual reproduction?¦哪一项是人与开花植物有性生殖的共同点？|Fusion of male and female reproductive cells¦雌雄生殖细胞结合|Both take place in flowers.¦两者都在花中进行。|Both produce seeds.¦两者都产生种子。|Both require a bird to carry pollen.¦两者都需鸟运花粉。|Their organs differ, but fertilisation involves reproductive cells in both.¦两者器官不同，但受精都涉及生殖细胞。
+Steam cools above a spout and a visible mist appears. The mist is mainly…¦壶嘴上方水蒸气冷却后出现可见白雾，白雾主要是什么？|tiny liquid water droplets.¦细小的液态水滴。|invisible water vapour only.¦只有不可见水蒸气。|small stones.¦小石子。|solid metal dust.¦固态金属粉。|Cooling causes condensation. Water vapour itself is invisible.¦冷却会凝结；水蒸气本身不可见。
+Why does the body need blood as well as lungs to supply oxygen to the foot?¦身体为何除了肺还需要血液来向脚供氧？|Blood carries oxygen from lungs to the foot.¦血液把氧气从肺运到脚。|The foot makes its own lungs.¦脚会长出肺。|The windpipe runs to each toe.¦气管通到每个脚趾。|The heart makes oxygen.¦心脏制造氧气。|The respiratory and circulatory systems work together.¦呼吸系统和循环系统配合工作。
+What happens to the other lamp if one of two working series lamps is removed?¦两个原本亮着的串联灯泡取下一个后，另一个怎样？|It goes out.¦熄灭。|It must glow permanently.¦一定永久发光。|It gets its own second path.¦自动得到第二条通路。|It turns into a cell.¦变成电池。|Removing one lamp opens the only path.¦取下一灯会断开唯一通路。
+A ball rolls faster down a ramp. Its kinetic energy…¦球沿斜面滚得更快，动能怎样？|increases.¦增加。|must be zero.¦一定为零。|turns into its mass.¦变成自身质量。|is unrelated to its motion.¦与运动无关。|Kinetic energy is associated with motion; the faster ball has more at the same mass.¦动能与运动有关，同一质量的球速度越大动能越大。
+A spring is longer under load Y than under X. Which measurement is needed to calculate each extension?¦同一弹簧挂乙时比挂甲时长，求各自伸长量还需哪个读数？|Unloaded spring length¦弹簧原长|Colour of the load¦重物颜色|Width of the ruler only¦仅尺的宽度|Number of pupils watching¦观察人数|Extension equals loaded length minus original length.¦伸长量等于挂重后的长度减原长。
+Which is a community in a mangrove habitat?¦哪一项是红树林生境中的群落？|All the different populations living there¦生活在那里的各种种群|One crab¦一只蟹|Only one kind of tree there¦当地一种树的全体|Mud and salt water only¦只有泥和咸水|A community consists of living populations, not only non-living surroundings.¦群落由生物种群组成，不只是非生物环境。
+Which device converts electrical energy mainly into light for its intended use?¦哪种装置的主要用途是把电能转为光能？|A reading lamp¦阅读灯|A door buzzer¦蜂鸣器|A lifting motor¦起重电动机|An electric kettle¦电热壶|The useful output of the lamp is light, although some heat is also produced.¦灯的有用输出是光，也会产生一些热。
+A hotter treatment produced more gas from the aquatic plant, but light also differed. What conclusion is justified?¦水生植物的较热组收集气体较多，但光照也不同。哪项结论有依据？|Temperature alone cannot be identified as the cause.¦不能确定仅由温度造成。|Temperature is proved to have no effect.¦证明温度毫无影响。|Light never matters.¦光照永远不重要。|All gas must be water vapour.¦气体必定都是水蒸气。|Two factors changed together; a controlled comparison is needed.¦两个因素同时改变，需要控制变量的比较。
+`),scQuestions(`
+Two equal masses of water are kept at the same temperature in moving air. Dish P exposes twice the water surface of Q. (a) Predict the likely difference after 20 minutes. (b) Explain why weighing only the dishes with water at the end may mislead.¦等质量的水在相同温度、风速下放置。P 暴露水面是 Q 的两倍。（a）预测20分钟后的差别。（b）为何只称最终连盘总质量可能误导？|P will usually lose more water by evaporation. The empty dishes may have different masses. Compare each setup’s change in mass, or subtract each empty dish's mass first.¦P 通常蒸发失水更多。空盘质量可能不同；应比较各自的质量变化，或先减去各自空盘质量。|A larger area does not imply exactly twice as much loss; distinguish mass of water from mass of setup.¦面积较大不表示失水量必定正好两倍；区分水与整套装置的质量。
+A learner says a plant does not need oxygen because it makes oxygen. (a) Explain the error. (b) State what happens to food-making and respiration in darkness.¦有人说植物能制造氧气，所以不需要氧气。（a）解释错误。（b）黑暗中制造食物和呼吸作用怎样？|Green plants release oxygen in photosynthesis but use oxygen in respiration to release energy from food. Without light photosynthesis stops; living tissues continue to respire.¦绿色植物在光合作用中释放氧气，但呼吸作用仍需用氧，从食物释放能量。无光时光合作用停止，活组织仍然呼吸。|Name both processes and distinguish their purposes.¦说出两个过程并区分目的。
+A circuit tester lights with copper but not with sample T. (a) Give a possible material explanation. (b) Why test copper again after T before drawing a conclusion?¦电路检测器接铜时灯亮，接样品 T 时不亮。（a）从材料性质提出解释。（b）得出结论前为何再接一次铜？|T may be an insulator. Retesting a known conductor checks the cell, bulb and connections still work. If copper no longer lights it, T alone cannot be blamed.¦T 可能是绝缘体。再用已知导体可检查电池、灯泡和接点是否仍正常。若接铜也不亮，就不能只归因于 T。|No light is an observation; the material explanation needs a functioning tester.¦不亮是观察结果；要解释成材料问题，须先确认检测器正常。
+An adult bird feeds on seeds. (a) Trace the energy pathway from the Sun. (b) Explain how cutting a seed supply can affect another animal that eats this bird.¦成鸟以种子为食。（a）从太阳写能量传递路线。（b）种子减少如何影响以此鸟为食的另一动物？|Sun → seed-producing plant → bird. Fewer seeds may support fewer birds or cause them to move; a predator may then find less prey.¦太阳→产生种子的植物→鸟。种子少可能使鸟变少或迁走，捕食者就较难找到猎物。|Use a conditional prediction and include the intermediate organism.¦预测有前提，要交代中间生物。
+In a fair test an identical load slides on two mats. At steady speed it needs 6 N on A and 4 N on B. (a) Compare friction. (b) Explain why measuring once while the load is speeding up on B would weaken the comparison.¦同一重物在两块垫子上匀速滑动，A 需6牛顿，B 需4牛顿。（a）比较摩擦力。（b）若在 B 上加速时才读数，为什么比较会变差？|A produces the larger opposing friction under these conditions; it needs 2 N more pull. While speeding up, the pull need not balance friction, so the reading is not comparable to the steady-speed reading.¦这些条件下 A 的反向摩擦力较大，多需2牛顿拉力。加速时拉力不必等于摩擦力，无法与匀速读数直接比较。|Keep motion conditions as well as mass the same.¦除了质量，也要使运动条件相同。
+A toy car presses a spring against a wall. The spring then pushes the car away. (a) State the initial energy store and the main energy gained by the moving car. (b) Why might it travel a shorter distance on a rougher surface?¦玩具车把弹簧压在墙上，释放后弹簧推车离开。（a）初始储存的能量及车主要增加的能量是什么？（b）为什么较粗糙的表面上可能走得较短？|The compressed spring stores potential energy. The car gains kinetic energy. Greater opposing friction transfers kinetic energy to the surroundings more quickly, so the car stops sooner.¦压缩弹簧储存势能，车获得动能。较大的阻碍摩擦可使动能更快转移到周围，车较早停下。|Do not say the spring makes energy from nothing.¦不要说弹簧凭空制造能量。
+A group plants a flowering plant near an adult fern. (a) Compare how their offspring may start. (b) How is seed dispersal different from pollination in the flowering plant?¦一组同学把开花植物放在成株蕨类旁。（a）比较两者繁殖后代的方式。（b）开花植物的种子传播与传粉有什么区别？|A flowering plant can reproduce by seeds; a fern by spores. Pollination transfers pollen to a stigma before seed formation. Dispersal moves seeds or fruits away after they have formed.¦开花植物可用种子繁殖，蕨类用孢子。传粉在种子形成前把花粉带到柱头；传播在种子或果实形成后把它们带到别处。|Compare the material that moves and the stage when it moves.¦比较移动的物质和发生的阶段。
+A food sample is swallowed. (a) Name the tube it passes through on the way to the stomach, and where digested food is mainly absorbed. (b) What does the blood do next?¦吞下食物后，（a）通往胃的管道叫什么，消化后的养分主要在哪里被吸收？（b）血液接下来有什么作用？|The food passes along the gullet; digested nutrients are absorbed in the small intestine. Blood carries absorbed nutrients to other parts of the body, where they can be used for life processes.¦食物经食道到胃，消化后的养分在小肠被吸收；血液把养分带到身体其他部位供生命活动使用。|Do not describe whole pieces of food travelling through blood vessels.¦不是整块食物在血管里移动。
+A clear pane and a frosted pane of equal size cover a torch in turn. (a) What should be kept the same in comparing the patches on a screen? (b) Why is brightness alone not evidence of the pane's strength?¦相同大小的透明片和磨砂片先后挡在手电前。（a）比较屏上光斑时要保持什么相同？（b）为何亮度不能说明片材强度？|Use the same light, distances, screen and pane thickness. Brightness tests passage of light, not the load a material can bear without breaking. Strength needs a different test.¦光源、距离、屏和片材厚度相同。亮度测试透光情况，不是材料不破裂所能承受的负载，强度需另测。|Identify a control and distinguish two material properties.¦指出控制条件并区分两种材料性质。
+Two similar birds have different beak shapes. One can reach deep inside a long flower. (a) Link the feature to food supply. (b) Why would observing it at one flower alone not prove that it never eats other food?¦两只相似的鸟喙形不同，一只能伸进长花内。（a）联系特征说明取食优势。（b）只观察它在一朵花取食为何不能证明它从不吃其他食物？|A long beak can reach food that a short beak cannot reach there. A single observation shows only one feeding event. Observe repeatedly across places and times to learn its wider diet.¦长喙能接触短喙在该处够不到的食物。一次观察只说明该次取食，应在不同时地重复观察才较了解食性。|Separate a plausible advantage from an unsupported absolute claim.¦区分合理的优势推断与没有证据的绝对结论。
+`),[
+ shortAnswer('What pulls a falling leaf towards Earth?¦什么力把落叶拉向地球？','gravity¦重力~gravitational force¦地球引力','It acts without contact.¦这是非接触力。'),
+ shortAnswer('Name the tube that carries swallowed food towards the stomach.¦吞下的食物经什么管道到胃？','gullet¦食道~oesophagus¦食管~esophagus¦食道','Air travels in another tube, the windpipe.¦空气经过另一条管道，即气管。'),
+ shortAnswer('Name the change when liquid water turns into ice.¦液态水变成冰的状态变化叫什么？','freezing¦凝固~freezing¦结冰','Water loses heat and changes from liquid to solid.¦水放热，由液态变为固态。'),
+ shortAnswer('Name the gas taken from the air to make sugar in photosynthesis.¦光合作用制造糖时从空气中吸收什么气体？','carbon dioxide¦二氧化碳~CO2¦CO₂','Light provides energy; carbon dioxide is a raw material.¦光供能，二氧化碳是原料。'),
+ shortAnswer('Which living plant parts absorb water and anchor the plant?¦哪个植物部位既吸水又固定植株？','roots¦根~root¦根部','The stem transports the water after uptake.¦吸水后由茎运输。')
+],scQuestions(`
+A magnet attracts a steel pin but not a wooden stick. (a) Classify the two samples by this test. (b) Can you conclude that every shiny object is magnetic? Explain.¦磁铁吸引钢针却不吸引木棍。（a）按此测试分类。（b）能否断言所有有光泽物体都有磁性？说明理由。|The steel pin is magnetic material and the wood is non-magnetic. No: the test concerns these samples and attraction, not shine. Other shiny materials need testing.¦钢针是磁性材料，木棍不是。不能；测的是这两件样品是否受吸引，而非光泽，其他有光泽材料要另测。|Keep the conclusion within the evidence.¦结论不可超出证据范围。
+Two bulbs share one series loop. (a) What happens if the switch opens? (b) With it closed, how could you compare one bulb with two fairly?¦两个灯泡在同一串联回路。（a）断开开关后怎样？（b）开关闭合时，怎样公平比较一灯与两灯？|Both go out because the path is broken. Keep the same cell, connections and bulb type; change only the number of identical bulbs in series and compare brightness.¦通路断开，两灯都熄灭。用同一电池、相同连接和灯泡型号，只改串联的相同灯泡个数并比较亮度。|Name what changes, what stays constant and what is observed.¦分别写出改变、控制与观察的量。
+A metal pan warms on a hotplate. (a) State the direction of heat flow. (b) A cup of hot water is then left in cooler air. What happens to its temperature and why?¦金属锅在较热的电热板上变暖。（a）指出热传递方向。（b）热水杯放在较冷空气中，水温如何变化？为什么？|Heat flows from the hotter plate to the pan. The hot water cools as heat flows from it to cooler surroundings, tending towards the surroundings' temperature.¦热从较热的电热板传向锅。热水向较冷环境放热，水温下降并趋向周围温度。|For each case identify which is hotter, not just what is metal.¦每个情境都应先判断哪处较热。
+A seed lands away from a parent plant and later a root emerges. (a) Name the two different processes. (b) Name two things the new plant needs to survive.¦种子落到母株以外，后来长出根。（a）分别说出两个过程。（b）举出新植株生存需要的两项条件。|Dispersal moves the seed; germination begins growth. A growing green plant needs water and air, and light to make food.¦传播移动种子，萌发开始生长。绿色植株需要水和空气，也需要光来制造食物。|Keep the needs of the growing plant distinct from the movement of the seed.¦区分植株的生存需求与种子移动。
+A rubbish heap blocks light from reaching plants near a pond. (a) Explain one possible effect on plants. (b) Explain one possible effect on animals and suggest a remedy.¦垃圾堆挡住池边植物的光。（a）解释对植物的一种影响。（b）说明对动物的一种可能影响和一个补救办法。|With less light plants may make less food and grow less well. Animals feeding on them may find less food. Remove the obstruction responsibly and prevent further dumping.¦光少可能使植物制造的食物减少，生长变差；吃这些植物的动物可能较难觅食。妥善清除阻挡物并防止再倾倒。|Connect the plant and animal effects rather than predicting that everything dies at once.¦把对植物和动物的影响连起来，不要断言所有生物立即死亡。
+`));
+
+const mockForms=['a','b','c'];
+function mockRouteKey(foundation,form){
+ return (foundation?'foundation':'standard')+(form==='a'?'':'-'+form);
+}
+function readMockKey(key){
+ const match=/^(standard|foundation)(?:-([abc]))?$/.exec(key||'standard');
+ return match?{foundation:match[1]==='foundation',form:match[2]||'a'}:null;
+}
+function mockPicker(subject,form,foundation=false){
+ const chinese=subject==='hcl',maths=subject==='math';
+ const label=value=>chinese?value.split('¦')[1]:maths?mathPhrase(value.split('¦')[1],value.split('¦')[0]):studioText(subject,value);
+ return `<section class="mock-picker"><div><span class="over">PSLE</span><h2>${label('Choose a practice form¦选择模拟套卷')}</h2></div><nav class="tabs" aria-label="${chinese||maths?'模拟套卷':'Practice forms'}">${mockForms.map(letter=>{
+  const url=chinese?hclPath('exam',letter):maths?'#/exam/'+mockRouteKey(foundation,letter):studioUrl(subject,'exam',mockRouteKey(foundation,letter));
+  const upper=letter.toUpperCase();
+  return `<a class="${form===letter?'active':''}" ${form===letter?'aria-current="page"':''} href="${url}">${label(`Form ${upper}¦${upper} 套`)}</a>`;
+ }).join('')}</nav></section><details class="mock-book" id="mock-book" data-subj="${subject}" data-set="${form}" data-track="${foundation?'foundation':'standard'}"><summary>${label('Whole form · preview and print¦整套试卷 · 预览与打印')}</summary><div class="book-tools"><button type="button" class="btn" id="book-switch">${label('View answer key¦查看整套答案')}</button><button type="button" class="btn" id="book-print">${label('Print current version¦打印当前版本')}</button></div><div id="book-pages"></div></details>`;
+}
+function mathExamReturn(item){
+ if(item.form)return '#/exam/'+mockRouteKey(item.track==='foundation',item.form);
+ return '#/exam/'+(['exam-3','exam-4'].includes(item.id)?'foundation':'standard');
+}
+function bindMockBook(){
+ const book=document.querySelector('#mock-book');
+ if(!book)return;
+ const {subj:subject,set:form,track}=book.dataset;
+ const maths=subject==='math',chinese=subject==='hcl',foundation=track==='foundation';
+ let answers=false;
+ const text=(en,zh)=>chinese?html(zh):maths?html(mathPhrase(zh,en)):studioText(subject,en+'¦'+zh);
+ const markup=value=>maths||chinese?html(value):studioText(subject,value);
+ function render(){
+  const label=form.toUpperCase(),level=foundation?'foundation-exam':'exam';
+  let groups=maths?units.filter(unit=>unit.form===form&&unit.track===track):chinese?hclGroup(0).filter(unit=>(unit.form||'a')===form):studioGroup(subject,level).filter(unit=>(unit.form||'a')===form);
+  if(subject==='english')groups=groups.slice().sort((a,b)=>a.paper-b.paper||(a.order||0)-(b.order||0));
+  const title=subject==='english'?'English Language':subject==='science'?text('Science','科学'):chinese?'高级华文':text('Mathematics','数学');
+  const heading=`<h2>${title} · ${chinese?'':text(foundation?'Foundation':'Standard',foundation?'基础':'标准')+' · '}${text('Form '+label,label+' 套')}</h2><p>${answers?text('Answer key and self-check notes. Not an official mark scheme.','参考答案与自核要点，非官方评分标准。'):text('Learner copy. Work on separate paper. No answers are shown.','作答版：请另备答题纸。此版不显示答案。')}</p>`;
+  const body=groups.map(unit=>{
+   const tasks=maths?unit.questions:unit.tasks;
+   const source=maths?unit.method:chinese?unit.passage:unit.material;
+   const guide=unit.listen&&!answers?text('Have a partner read the transcript from the answer-key version twice.','请同伴使用答案版的读稿朗读两遍。'):source.split('\n').map(line=>`<p>${markup(line)}</p>`).join('');
+   const note=chinese?unit.lesson:maths?'':unit.guide;
+   return `<section class="book-group"><h3>${markup(unit.title)}</h3>${note?`<p>${markup(note)}</p>`:''}<div class="book-material">${guide}${maths||chinese?'':studioDiagram(unit)}</div><ol>${tasks.map((task,index)=>{
+    const choices=maths?opts(task):chinese&&task.type==='选'?(task.options?.length?task.options:unit.bank):task.options;
+    const response=maths||chinese?task.key:task.kind==='choice'?task.options[task.index]:task.kind==='short'?task.answers[0]:task.model;
+    const marks=task.marks??unit.itemMarks?.[index]??unit.marks;
+    return `<li><div>${markup(task.prompt??task.text)}${marks?` <small>[${marks}]</small>`:''}</div>${!maths&&!chinese?studioPicture(unit.figures?.[index]):''}${choices?.length?`<div class="book-options">${choices.map((option,pos)=>`<span>(${pos+1}) ${markup(option)}</span>`).join('')}</div>`:''}${answers?`<div class="book-solution"><b>${text('Answer','参考答案')}</b>${String(response).split('\n').map(line=>`<p>${markup(line)}</p>`).join('')}<p>${markup(task.why)}</p></div>`:''}</li>`;
+   }).join('')}</ol></section>`;
+  }).join('');
+  const pages=book.querySelector('#book-pages'),toggle=book.querySelector('#book-switch');
+  toggle.innerHTML=answers?text('Back to learner copy','返回作答版'):text('View answer key','查看整套答案');
+  pages.innerHTML=heading+body;
+  if(maths&&activeStudioLanguage()==='en'){switchText(pages);switchText(toggle);}
+ }
+ book.ontoggle=()=>{if(book.open&&!book.querySelector('#book-pages').childElementCount)render();};
+ book.querySelector('#book-switch').onclick=()=>{answers=!answers;render();};
+ book.querySelector('#book-print').onclick=()=>{render();window.print();};
+}
+
 const languageKey='sg-math-atlas-language';
 let language='zh-Hans';
 try{if(localStorage.getItem(languageKey)==='en')language='en';}catch{}
@@ -2479,17 +3340,17 @@ function hclYearPage(year){
  const [label,title,desc,aims]=hclYears[year-1],group=hclGroup(year);
  return hclTrail([label])+head(`${label}　／　${year<=4?'奠基阶段':'定向阶段'}`,title,desc)+
  `<section class="pane"><h2>本年级怎样练</h2><p>${aims}</p><p class="notice">这是本站的分年级练习安排，不是逐课必考清单。课标按阶段递进：${year<=4?'小一至小四着重聆听、说话、口语互动、识字与写字，并发展基础阅读与写话、写段。':'小五至小六综合各项语言技能，着重阅读、写作与书面互动。'}低年级留言属有支架的写话或延伸活动。</p><p class="notice">以 2026 学年为例，本年级参照${year<=3?'2024':'2015'}版；2024 版在${2023+year}年实施到${label}。${link('#/hcl/sources','核对课标与字量')}</p></section>
- <section class="collection"><div class="sect-head"><h2>四组专题</h2><span class="meta">学、练、核对</span></div>${hclRows(group)}</section>
+ <section class="collection"><div class="sect-head"><h2>本年级专题</h2><span class="meta">学、练、核对</span></div>${hclRows(group)}</section>
  <aside class="strip"><div><strong>识读字和识写字分别查</strong><p>先在字表找到本学期的课次，再看属于识读栏还是识写栏。下列链接按2026学年选用相应版本。</p></div><div>${outer(hclSources[year<=3?'chars24':'chars15']+'#page='+(year*2-1),label+'上册字表')}<br>${outer(hclSources[year<=3?'chars24':'chars15']+'#page='+(year*2),label+'下册字表')}</div></aside>`;
 }
-function hclExam(){
+function hclExam(form='a'){
  return hclTrail(['模拟试卷'])+head('小六离校考试　／　高级华文 0015','原创模拟试卷','对应考试局列入 2026 年考试目录的高级华文说明（文件注明自 2017 年起考试）。练习材料全部原创，不是历年全国试卷。',['两份笔试','总分100分','合计130分钟'])+
- `<section class="pane"><h2>考什么，怎样练</h2><p>考查对词语（包括成语、习用语）和句子结构的认识与运用，以及阅读理解、写作。不要把普通华文的口试、听力试卷或看图作文套到高华 0015 上。</p>
+ mockPicker('hcl',form)+`<section class="collection"><div class="sect-head"><h2>${form.toUpperCase()} 套 · 按卷练习</h2></div><p>卷一二选一；卷二完成四组后核对。每套的阅读篇章和作文选题不同，草稿按题保存。网页不计时，也不换算正式成绩。</p>${hclRows(hclGroup(0).filter(unit=>(unit.form||'a')===form))}</section>
+ <section class="pane"><h2>考什么，怎样练</h2><p>考查对词语（包括成语、习用语）和句子结构的认识与运用，以及阅读理解、写作。不要把普通华文的口试、听力试卷或看图作文套到高华 0015 上。</p>
  <div class="tablewrap"><table class="spec"><tr><th>试卷及时间</th><th>项目</th><th>题数／方式</th><th>分值</th></tr>
  <tr><td>卷一 · 50分钟</td><td>命题作文／完成文章</td><td>二选一，记叙文，字数须在200以上</td><td>40分</td></tr>
  <tr><td rowspan="4">卷二 · 80分钟</td><td>综合填空</td><td>5题，多项选择</td><td>10分</td></tr><tr><td>字词改正</td><td>5题，客观式</td><td>10分</td></tr><tr><td>阅读理解（一）</td><td>6题，开放式</td><td>16分</td></tr><tr><td>阅读理解（二）</td><td>7题，开放式</td><td>24分</td></tr></table></div>
  <p class="notice">卷二共23题、60分。两卷分别占总分的40%和60%。官方说明容许按需要调整蓝图；本站阅读分问的配分与自评提示不代表官方评分细则。${outer(hclSources.exam,'核对考试局原文')}</p></section>
- <section class="collection"><div class="sect-head"><h2>按卷练习</h2></div><p>可逐题学习；想按考时演练，可先在纸上作答，卷一二选一，卷二完成四组后才核对。网页不计时、不换算正式成绩。</p>${hclRows(hclGroup(0))}</section>
  <section class="pane"><h3>预考卷里值得学什么？</h3><p>参考 2024 年英华小学小六高华预考卷二：综合填空要读上下文；阅读（一）需要从事件的前后变化辨析主题，阅读（二）有归纳与限字概括。本站分别以“食堂意见角”“还书木箱”和“校园地图”重写情境，训练同类能力，没有移录原文或答案。</p>${outer(hclSources.prelim,'参考：2024 年校内预考卷（第三方收录）')}</section>`;
 }
 function hclSourcesPage(){
@@ -2506,7 +3367,7 @@ function hclSourcesPage(){
  ['写作','规范书写与拼音输入；从写句、写段到选材、组篇及修改。','5-write','从提纲到片段'],
  ['书面互动','考虑对象、目的和媒介，针对来信传意、回应感受或看法。','6-write','回复组员的疑问']
  ].map(([skill,descr,id,label])=>`<tr><td>${skill}</td><td>${descr}</td><td><a href="${hclPath('unit',id)}">${label}</a></td></tr>`).join('')}</table></div>
- <p>课程还培养人文素养（价值观、华族文化、本土文化与跨文化理解）和通用能力（思维、学习、社交与情绪管理、资讯科技运用）。本站通过中秋灯笼、社区修补摊、照片发布等具体任务练习，不把它们另算作会考卷别。</p><p class="notice">课程的核心单元是共同基础；校本或深广单元用来回应不同需要。这里的四组专题、六个年级学习标题和自核清单均是本站编排，不是教育部规定的单元名或年度字表。各校开课和进度以学校安排为准。本册是练习选编，不替代教材及完整字词表。</p></section>`;
+ <p>课程还培养人文素养（价值观、华族文化、本土文化与跨文化理解）和通用能力（思维、学习、社交与情绪管理、资讯科技运用能力）。本站通过中秋灯笼、社区修补摊、照片发布等具体任务练习，不把它们另算作会考卷别。</p><p class="notice">课程的核心单元是共同基础；校本或深广单元用来回应不同需要。这里的分年级专题、学习标题和自核清单均是本站编排，不是教育部规定的单元名或年度字表。各校开课和进度以学校安排为准。本册是练习选编，不替代教材及完整字词表。</p></section>`;
 }
 function hclPassage(unit){
  const content=`<div class="hcl-text">${hclParagraphs(unit.passage)}</div>`;
@@ -2514,7 +3375,7 @@ function hclPassage(unit){
  return `<section class="pane hcl-material"><div class="over">原创材料</div><h2>${unit.writingChoice?'作答要求':'先读材料'}</h2>${content}</section>`;
 }
 function hclUnitPage(unit){
- const year=unit.year,place=year?[hclYears[year-1][0],hclPath('year',String(year))]:['模拟试卷',hclPath('exam')];
+ const year=unit.year,place=year?[hclYears[year-1][0],hclPath('year',String(year))]:['模拟试卷',hclPath('exam',unit.form||'a')];
  return hclTrail(place,[unit.title])+head(year?`${place[0]}　／　专题学习`:`小六模拟　／　${unit.range}`,unit.title,unit.lesson,[unit.skills])+
  hclPassage(unit)+`<section class="collection"><div class="sect-head"><h2>${unit.writingChoice?'选择一道作文题':'本组任务'}</h2><span class="meta">${unit.tasks.length} 项</span></div><div class="units">${unit.tasks.map((task,index)=>`<a class="unit-row" href="${hclPath('task',task.id)}"><span class="serial">${String(index+1).padStart(2,'0')}</span><div><strong>${html(task.prompt)}</strong><span class="hcl-sub">${hclTaskType[task.type]}${task.marks?' · '+task.marks+'分':''} · ${hclStatus(task)}</span></div><span class="right">${icon('right')}</span></a>`).join('')}</div></section>`;
 }
@@ -2524,7 +3385,7 @@ function hclTaskPage(unit,task){
  const answerBox=task.type==='选'?`<fieldset class="hcl-choices"><legend>选一个答案</legend>${options.map((v,i)=>`<label class="option"><input name="response" type="radio" value="${html(v)}" ${state.draft===v?'checked':''} required><b>${i+1}</b> ${html(v)}</label>`).join('')}</fieldset>`:task.type==='填'?`<label for="hcl-entry" class="fieldlabel">你的答案</label><input id="hcl-entry" class="entry" name="response" value="${html(state.draft||'')}" required autocomplete="off">`:
  `<label for="hcl-entry" class="fieldlabel">${task.type==='说'||task.type==='做'?'练习记录：写下你说过的要点或完成情况':'你的作答'}</label><textarea id="hcl-entry" class="hcl-entry" name="response" rows="${task.type==='作文'?11:4}" placeholder="${task.type==='作文'?'先构思，再分段写作……':'写下自己的想法……'}">${html(state.draft||'')}</textarea>${task.type==='作文'?'<div id="hcl-count" class="helper"></div>':''}`;
  return hclTrail([unit.title,hclPath('unit',unit.id)],[label])+`<div class="quizwrap"><div class="quizhead"><strong>${html(unit.title)}</strong><span class="meta">${index+1} / ${unit.tasks.length}</span></div><p class="notice">${html(unit.lesson)}</p>${hclPassage(unit)}<article class="answerbox"><div class="chips">${tag(label)}${task.marks?tag(`模拟配分 ${task.marks} 分`):''}</div><h2>${html(task.prompt)}</h2><form id="hcl-form">${answerBox}<div class="actions">${open?'':`<button type="submit" class="btn primary">核对答案</button>`}<button id="hcl-show" type="button" class="btn ${open?'primary':''}">${open?'查看参考与自核要点':'查看解析'}</button></div></form><div id="hcl-feedback" aria-live="polite"></div></article>
- <div class="quizfoot">${index?link(hclPath('task',unit.tasks[index-1].id),'上一题'):link(hclPath('unit',unit.id),'本组目录')}${index+1<unit.tasks.length?link(hclPath('task',unit.tasks[index+1].id),unit.writingChoice?'看另一道选题':'下一题','','arrow'):link(unit.year?hclPath('year',String(unit.year)):hclPath('exam'),'返回专题目录','','arrow')}</div></div>`;
+ <div class="quizfoot">${index?link(hclPath('task',unit.tasks[index-1].id),'上一题'):link(hclPath('unit',unit.id),'本组目录')}${index+1<unit.tasks.length?link(hclPath('task',unit.tasks[index+1].id),unit.writingChoice?'看另一道选题':'下一题','','arrow'):link(unit.year?hclPath('year',String(unit.year)):hclPath('exam',unit.form||'a'),'返回专题目录','','arrow')}</div></div>`;
 }
 function bindHclAudio(unit){
  const start=document.getElementById('hcl-listen');if(!start||!unit?.listening)return;
@@ -2572,7 +3433,7 @@ function hclRoute(area,key){
  if(area==='year'&&/^[1-6]$/.test(key||''))return {view:hclYearPage(Number(key)),title:hclYears[Number(key)-1][0]+'高级华文'};
  if(area==='unit'&&hclByUnit.has(key)){const unit=hclByUnit.get(key);return {view:hclUnitPage(unit),title:unit.title,unit};}
  if(area==='task'&&hclByTask.has(key)){const {unit,task}=hclByTask.get(key);return {view:hclTaskPage(unit,task),title:unit.title,task,unit};}
- if(!key&&area==='exam')return {view:hclExam(),title:'高华模拟试卷'};
+ if(area==='exam'&&(!key||mockForms.includes(key)))return {view:hclExam(key||'a'),title:'高华模拟试卷'};
  if(!key&&area==='record')return {view:hclRecordPage(),title:'华文记录'};
  if(!key&&area==='sources')return {view:hclSourcesPage(),title:'高华课标与资料'};
  return bad();
@@ -2580,6 +3441,7 @@ function hclRoute(area,key){
 
 function studioDiagram(unit){
  const text=value=>studioText(unit.subject,value);
+ if(unit.board)return `<div class="tablewrap"><table class="spec"><caption>Listening guide</caption><thead><tr>${unit.board[0].map(cell=>`<th>${html(cell)}</th>`).join('')}</tr></thead><tbody>${unit.board.slice(1).map(row=>`<tr>${row.map(cell=>`<td>${html(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  const frame=(content,caption)=>`<figure class="field-diagram"><svg viewBox="0 0 360 170" aria-hidden="true">${content}</svg><figcaption>${text(caption)}</figcaption></figure>`;
  if(unit.graphic==='map')return frame(`<rect x="9" y="8" width="342" height="154" rx="9" fill="#f2f2de"/><g fill="none" stroke="#c1b28f" stroke-width="12"><path d="M180 31v113M63 88h236"/></g><g fill="#446554"><circle cx="180" cy="88" r="4"/><rect x="20" y="64" width="70" height="45" rx="6"/><rect x="143" y="11" width="74" height="36" rx="6"/><rect x="265" y="64" width="74" height="45" rx="6"/></g><g fill="white" text-anchor="middle" font-size="13"><text x="55" y="90">P · Stall</text><text x="180" y="34">Q · Hall</text><text x="302" y="90">R · Shelter</text></g><text x="180" y="156" text-anchor="middle">Gate ↑</text>`,'Courtyard plan: enter from the bottom. At the crossing the stall P is left, hall Q ahead and shelter R right.');
  if(unit.graphic==='sessions')return `<table class="spec"><caption>Session board</caption><tr><th>Row</th><th>Time</th><th>Activity</th><th>Tool symbol</th></tr><tr><td>1</td><td>09:30–10:00</td><td>Drawing</td><td>○ Circle</td></tr><tr><td>2</td><td>10:15–10:45</td><td>Folding</td><td>△ Triangle</td></tr><tr><td>3</td><td>11:00–11:30</td><td>Drawing</td><td>△ Triangle</td></tr></table>`;
@@ -2680,13 +3542,34 @@ function studioYear(subject,level){
  const desc=english?'This is the atlas’s suggested lesson sequence, not a prescribed annual word list. Listening, viewing, speaking, reading, writing, grammar and vocabulary develop together.':'The unit list follows the year-by-year overview in MOE Table 2. Open a unit for a learning note, its syllabus page, evidence and practice.¦单元按教育部表2的年级主题编排。进入各单元可查看学习要点、大纲原页、情境资料与练习。';
  return studioTrail(subject,[[studioLevel(level)]])+studioIntro(subject,studioName(subject),studioLevel(level),desc)+(year>=5?studioTrackTabs(subject,'year',year,foundation):'')+`<section class="collection"><div class="sect-head"><h2>${studioText(subject,'Study units¦学习单元')}</h2></div>${studioRows(subject,group)}</section>${studioLink(subject,'sources','','Check the scope¦查阅课程范围')}`;
 }
-function studioExam(subject,foundation){
+function studioExam(subject,foundation,form='a'){
  const english=subject==='english',level=foundation?'foundation-exam':'exam',text=value=>studioText(subject,value);
- return studioTrail(subject,[['Exam guide¦备考指南']])+studioIntro(subject,'PSLE','Exam guide and practice¦考试指南与练习','Choose the specification for the subject you are taking. The official format and the atlas activities are identified separately.¦先选自己的报考路线。官方卷型与本站练习分别标明。')+studioTrackTabs(subject,'exam','',foundation)+studioGuide(subject,foundation)+
- (english?[1,2,3,4].map(paper=>`<section class="collection"><div class="sect-head"><h2>Paper ${paper}</h2></div>${studioRows(subject,studioGroup(subject,level).filter(unit=>unit.paper===paper).sort((first,second)=>(first.order||0)-(second.order||0)))}</section>`).join(''):`<section class="collection"><h2>${text('Original booklets¦原创模拟题册')}</h2>${studioRows(subject,studioGroup(subject,level))}</section>`);
+ const selected=studioGroup(subject,level).filter(unit=>(unit.form||'a')===form);
+ return studioTrail(subject,[['Exam guide¦备考指南']])+studioIntro(subject,'PSLE','Exam guide and practice¦考试指南与练习','Choose the specification for the subject you are taking. The official format and the atlas activities are identified separately.¦先选自己的报考路线。官方卷型与本站练习分别标明。')+studioTrackTabs(subject,'exam','',foundation)+mockPicker(subject,form,foundation)+
+ (english?[1,2,3,4].map(paper=>`<section class="collection"><div class="sect-head"><h2>Form ${form.toUpperCase()} · Paper ${paper}</h2></div>${studioRows(subject,selected.filter(unit=>unit.paper===paper).sort((first,second)=>(first.order||0)-(second.order||0)))}</section>`).join(''):`<section class="collection"><h2>${text(`Form ${form.toUpperCase()} · Original booklets¦${form.toUpperCase()} 套 · 原创模拟题册`)}</h2>${studioRows(subject,selected)}</section>`)+studioGuide(subject,foundation);
 }
 function studioPicture(id){
  const tiles={
+  'repair-cues':[
+   ['A peg','<path d="m17 49 47-25 3 5-47 27zm2 7 50-20 2 6-50 20z" fill="#d4ac72" stroke="#73583f"/><circle cx="40" cy="43" r="4" fill="#666"/>'],
+   ['A clock','<circle cx="42" cy="40" r="24" fill="#faf5e5" stroke="#586659" stroke-width="3"/><path d="M42 22v18l11 7" fill="none" stroke="#455d50" stroke-width="3"/>'],
+   ['A folding screen','<path d="m11 23 20-6 21 7 19-7v40l-19 7-21-8-20 7z" fill="#a0b9a6" stroke="#466752"/><path d="M31 17v39m21-32v40" stroke="#466752"/>']
+  ],
+  'signal-cues':[
+   ['A flag','<path d="M23 65V14" stroke="#685e48" stroke-width="4"/><path d="M25 15q10-5 19 1t16 0v24q-11 5-19-2t-16 0z" fill="#dab85e"/>'],
+   ['A torch','<path d="m17 54 27-27 10 10-27 27z" fill="#627b70"/><path d="m41 26 7-9 17 17-10 8z" fill="#b7ab78"/>'],
+   ['A noticeboard','<rect x="10" y="19" width="64" height="43" fill="#bfa786" stroke="#72583c"/><path d="M16 24h22v18H16zm29 7h18v21H45z" fill="#fff8df"/>']
+  ],
+  'lost-story':[
+   ['Cap on a hook','<path d="M18 43q2-22 24-16 11 3 13 15l12 4-47 2z" fill="#7d9e8a"/><path d="M40 21v-8" stroke="#715940" stroke-width="4"/>'],
+   ['Empty hook','<path d="M31 18v24q0 15 13 13 11-1 11-13" fill="none" stroke="#715940" stroke-width="5"/>'],
+   ['A child with a cap','<circle cx="26" cy="30" r="9" fill="#bb8d65"/><path d="m25 40 9 12 20-10m-27-3v25" fill="none" stroke="#5c7b6a" stroke-width="4"/><path d="M42 41q3-17 16-12l6 10 8 3z" fill="#7d9e8a"/>']
+  ],
+  'spilled-story':[
+   ['Cup near an edge','<path d="M8 53h62v14M49 31h20l-4 20H53z" stroke="#6a6659" fill="none" stroke-width="3"/>'],
+   ['Water by the drawing','<path d="m9 48 27-18 27 14-25 19z" fill="#fff5da" stroke="#9f885f"/><ellipse cx="58" cy="52" rx="16" ry="6" fill="#99c3ca"/>'],
+   ['A cloth and fresh paper','<rect x="36" y="22" width="34" height="32" fill="#fff9e7" stroke="#ab9776"/><path d="m12 51 15-21 14 16 11 12-32 3z" fill="#a5b8a3"/>']
+  ],
   cues:[
    ['A ribbon','<path d="M14 51q9-41 30-22t-6 24q-17-4-8-19t26-6l17 22" fill="none" stroke="#ae6656" stroke-width="5"/>'],
    ['A key','<circle cx="29" cy="37" r="12" fill="none" stroke="#a28242" stroke-width="5"/><path d="m39 41 30 13 2-7m-9 4 2-7" fill="none" stroke="#a28242" stroke-width="5"/>'],
@@ -2710,7 +3593,7 @@ function studioEvidence(unit,task=null){
 }
 function studioUnitPage(unit){
  const {subject}=unit,text=value=>studioText(subject,value),exam=unit.level.includes('exam');
- return studioTrail(subject,[[studioLevel(unit.level),studioUrl(subject,exam?'exam':'year',exam?(unit.level==='exam'?'standard':'foundation'):unit.level)],[unit.title]])+
+ return studioTrail(subject,[[studioLevel(unit.level),studioUrl(subject,exam?'exam':'year',exam?mockRouteKey(unit.level==='foundation-exam',unit.form||'a'):unit.level)],[unit.title]])+
  studioIntro(subject,unit.skill,unit.title,unit.guide)+studioEvidence(unit)+
  `<section class="collection"><div class="sect-head"><h2>${text('Practice tasks¦练习任务')}</h2></div><div class="units">${unit.tasks.map((task,pos)=>`<a class="unit-row" href="${studioUrl(subject,'task',task.id)}"><span class="serial">${String(pos+1).padStart(2,'0')}</span><div><strong>${text(task.prompt)}</strong><small class="hcl-sub">${text(studioState(studioRecord(subject,task.id)))}</small></div><span class="right">${icon('right')}</span></a>`).join('')}</div></section>
  ${unit.page?studioOuter(subject,studioSources.science+'#page='+unit.page,'See this topic in the MOE syllabus (PDF)¦查看教育部大纲对应主题原页'):' '}`;
@@ -2768,7 +3651,7 @@ function studioRoute(subject,area,key){
  const group=area==='year'&&studioGroup(subject,key);
  if(!area&&!key){title=studioName(subject);view=studioHome(subject);}
  else if(group?.length){title=studioLevel(key);view=studioYear(subject,key);}
- else if(area==='exam'&&(!key||['standard','foundation'].includes(key))){title='Exam guide¦备考指南';view=studioExam(subject,key==='foundation');nav='exam';}
+ else if(area==='exam'&&readMockKey(key)){const {foundation,form}=readMockKey(key);title='Exam guide¦备考指南';view=studioExam(subject,foundation,form);nav='exam';}
  else if((area==='unit'&&studioByUnit.get(key)?.subject===subject)||(area==='task'&&studioByTask.get(key)?.unit.subject===subject)){
   if(area==='unit')unit=studioByUnit.get(key);else ({unit,task}=studioByTask.get(key));
   title=unit.title;nav=unit.level.includes('exam')?'exam':'years';view=task?studioTaskPage(unit,task):studioUnitPage(unit);
@@ -2875,20 +3758,22 @@ function coverage(key){
  return crumb([gradeName(key),'#/grade/'+key],['逐项对照表'])+head('SYLLABUS CROSSWALK',gradeName(key)+' · 逐项对照',`本路线有 ${count} 个编号条目。编号随主题重新起算；同一题可以练多个目标，同一目标也可以有多道题。`)+
  group.map((item,index)=>`<section class="pane"><div class="over">${strands[item.strand]} ／ ${outer(moe+'#page='+item.page,'MOE p.'+item.page)}</div><h2>${html(item.title)}</h2><table class="spec"><thead><tr><th>编号</th><th>相关练习 · 点击作答</th></tr></thead><tbody>${expandCodes(scopeIndex[key][index]).map(code=>`<tr><td>${html(code)}</td><td>${item.questions.map((q,pos)=>expandCodes(q.code).includes(code)?`<a href="${quizPath(item.id,pos)}">${html(q.goal)}</a>`:'').filter(Boolean).join(' ／ ')}</td></tr>`).join('')}</tbody></table></section>`).join('');
 }
-function sourceLine(item){return item.grade==='exam'?'原创模拟短练 · 标签指本册对应的主要考核目标':`MOE 大纲第 ${item.page} 页 · ${strands[item.strand]} · 编号须连同主题阅读`;}
+function sourceLine(item){return item.form?mathPhrase('原创整套模拟卷 · 分值供练习参考','Original full-length practice form · practice marks only'):item.grade==='exam'?'原创模拟短练 · 标签指本册对应的主要考核目标':`MOE 大纲第 ${item.page} 页 · ${strands[item.strand]} · 编号须连同主题阅读`;}
 function lesson(item){
  const isExam=item.grade==='exam';
- return crumb([gradeName(item.grade),isExam?'#/exam/'+(item.id.endsWith('3')||item.id.endsWith('4')?'foundation':'standard'):'#/grade/'+item.grade],[item.title])+
+ return crumb([gradeName(item.grade),isExam?mathExamReturn(item):'#/grade/'+item.grade],[item.title])+
  head(item.english.toUpperCase(),item.title,sourceLine(item),[`${item.questions.length} 道任务`,`已通过 ${countDone(item.questions)} 道`])+
  `<div class="pane"><div class="over">${isExam?'PRACTICE NOTES':'FIELD GUIDE'}</div><h2>${isExam?'答题说明':'先理解，再计算'}</h2><p>${html(item.method)}</p><div class="example"><strong>${isExam?'练习提醒':'例子'}　</strong>${html(item.example)}</div><div class="actions">${link(quizPath(item.id),'开始本组练习','primary','arrow')}</div></div>
  <section><div class="sect-head"><h2>${isExam?'题目导航':'掌握清单'}</h2><span class="meta">${isExam?'原创 · 非历年试题':outer(moe+'#page='+item.page,'核对官方原页')}</span></div>
  ${item.questions.map((question,index)=>`<details class="lesson-row"><summary>${html(question.goal)}　<span class="meta">${html(question.code)}</span></summary><div class="detail-body"><p>${html(question.text)}</p>${dig(question)}${link(quizPath(item.id,index),'练这一题','','pencil')}</div></details>`).join('')}</section>`;
 }
 const examTab=foundation=>`<nav class="tabs" aria-label="考试路线"><a class="${!foundation?'active':''}" href="#/exam/standard">标准数学 0008</a><a class="${foundation?'active':''}" href="#/exam/foundation">基础数学 0038</a></nav>`;
-function examPage(foundation){
+function examPage(foundation,form='a'){
  const rows=foundation?[['卷一 A','选择','10×1 分＋10×2 分','30'],['卷一 B','简答','8×2 分','16'],['卷二','简答','10×2 分','20'],['卷二','结构题','4 题，每题 3 或 4 分','14']]:
  [['卷一 A','选择','10×1 分＋8×2 分','26'],['卷一 B','简答','12×2 分','24'],['卷二','简答','5×2 分','10'],['卷二','结构／长答','10 题，每题 3、4 或 5 分','40']];
- return crumb(['PSLE 专区'])+head('EXAM FIELD GUIDE　/　2026','小六离校考试 · 数学','考的不只是算对，还包括读懂资料、选择方法和解释推理。先确认自己的课程路线，再按卷别练习。')+examTab(foundation)+
+ const full=tracks('exam').filter(item=>item.form===form&&item.track===(foundation?'foundation':'standard'));
+ return crumb(['PSLE 专区'])+head('EXAM FIELD GUIDE　/　2026','小六离校考试 · 数学','考的不只是算对，还包括读懂资料、选择方法和解释推理。先确认自己的课程路线，再按卷别练习。')+examTab(foundation)+mockPicker('math',form,foundation)+
+ `<section class="collection"><div class="sect-head"><h2>${mathPhrase(`模拟 ${form.toUpperCase()} 套`,`Practice form ${form.toUpperCase()}`)}</h2><span class="meta">${full.reduce((sum,item)=>sum+item.questions.length,0)} Q · ${foundation?80:100} pts</span></div><div class="units">${full.map(unitRow).join('')}</div><p class="notice">${mathPhrase('按卷一、卷二的顺序练习；A、B、C 为固定平行卷，部分同型但数据不同。原有短练仍在下方。','Work through Papers 1 and 2 in order. Forms A, B and C are fixed parallel forms; some task designs recur with different data. The original short sets remain below.')}</p></section>`+
  `<div class="pane"><div class="over">01　/　ASSESSMENT OBJECTIVES</div><h2>三类考核目标</h2><p><strong>AO1　回忆与计算：</strong>回忆事实、概念、规则和公式；完成直接计算${foundation?'。':'及基本代数步骤。'}</p><p><strong>AO2　理解与应用：</strong>解读资料，在${foundation?'多种简单情境':'不同情境'}中应用概念和技能。</p><p><strong>AO3　分析与推理：</strong>${foundation?'在简单情境中分析资料、推断并说明理由。':'作数学推理，分析资料、作出推断，并选择合适策略解决问题。'}</p></div>
  <section class="pane"><div class="over">02　/　PAPER FORMAT</div><h2>${foundation?'基础数学':'标准数学'}考试格式</h2><p>同日两份笔试，中间休息，共三本题册。<strong>${foundation?'42 题 · 80 分 · 共 1 小时 45 分':'45 题 · 100 分 · 共 2 小时 30 分'}</strong>。</p><div class="tablewrap"><table class="spec"><thead><tr><th>卷别</th><th>题型</th><th>题量与配分</th><th>分数</th></tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(cell=>`<td>${cell}</td>`).join('')+'</tr>').join('')}</tbody></table></div><p><strong>卷一：</strong>${foundation?'60 分钟，46 分':'70 分钟，50 分'}，不可使用计算器。<strong>卷二：</strong>${foundation?'45 分钟，34 分':'80 分钟，50 分'}，可用准许的计算器。</p><p class="notice">正式选择题四选一；两分简答若分两问，各 1 分；单问若答案错而方法正确可得 1 分。结构／长答须写清步骤，按题给单位作答。${outer(spec(foundation?'0038':'0008'),'SEAB 原文')}</p></section>
  <section class="pane"><div class="over">03　/　PAST-PAPER LENS</div><h2>读一道真题：水为什么会溢出？</h2><p>教育部在 2026 年讲话中解释了 2022 年 PSLE 的一道结构题：先求容器 X 的水量（2 分），再处理从 Y 倒回 X 时的溢水（3 分）。第一问提供第二问所需的中间量。</p><div class="example"><strong>可迁移的方法　</strong>画出水位 → 算剩余容量 → 与倒入量比较。如果倒入量不超过剩余容量，溢出量就是零。不能假设两次倾倒后总水量仍不变。</div><p class="notice">${outer(speech,'教育部讲话第 45 段及题图')}。两条路线的卷二均有同思路的新题；并非两种考试均出过原题。</p></section>
@@ -2976,7 +3861,7 @@ function router(){
  else if(route==='coverage'&&Object.hasOwn(grades,key)){view=coverage(key);title='大纲逐项对照';}
  else if(route==='lesson'&&byId.has(key)){const item=byId.get(key);view=lesson(item);title=item.title;if(item.grade==='exam')nav='exam';}
  else if(route==='practice'&&(key==='review'||byId.has(key))){view=practice(key,Number(step||1)-1);title='练习';nav=key==='review'?'progress':byId.get(key)?.grade==='exam'?'exam':'home';}
- else if(route==='exam'){view=examPage(key==='foundation');title='PSLE 备考指南';nav='exam';}
+ else if(route==='exam'&&readMockKey(key)){const {foundation,form}=readMockKey(key);view=examPage(foundation,form);title='PSLE 备考指南';nav='exam';}
  else if(route==='challenge'&&(!key||challengesBySlug.has(key))){const problem=challengesBySlug.get(key);view=problem?challengeExercise(problem):challengeList();title=problem?problem.title[0]:'小六压轴挑战';nav='challenge';}
  else if(route==='sources'){view=sources();title='资料依据';nav='';}
  else if(route==='progress'){view=progress();title='练习记录';nav='progress';}
@@ -2988,6 +3873,7 @@ function router(){
  if(route==='challenge'&&challengesBySlug.has(key))bindChallenge(challengesBySlug.get(key));
  if(chinesePage){bindHclAudio(chinesePage.unit);if(chinesePage.task)bindHclTask(chinesePage.task);}
  if(studioPage)bindStudio(studioPage);
+ bindMockBook();
  document.querySelector('#review')?.addEventListener('click',()=>{reviewIds=allQuestions.filter(q=>['wrong','seen'].includes(record(q.id).status)).map(q=>q.id);try{sessionStorage.setItem('atlas-review',JSON.stringify(reviewIds));}catch{}location.hash=quizPath('review');});
  window.scrollTo(0,0);main.focus({preventScroll:true});
 }

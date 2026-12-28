@@ -48,13 +48,34 @@ function studioYear(subject,level){
  const desc=english?'This is the atlas’s suggested lesson sequence, not a prescribed annual word list. Listening, viewing, speaking, reading, writing, grammar and vocabulary develop together.':'The unit list follows the year-by-year overview in MOE Table 2. Open a unit for a learning note, its syllabus page, evidence and practice.¦单元按教育部表2的年级主题编排。进入各单元可查看学习要点、大纲原页、情境资料与练习。';
  return studioTrail(subject,[[studioLevel(level)]])+studioIntro(subject,studioName(subject),studioLevel(level),desc)+(year>=5?studioTrackTabs(subject,'year',year,foundation):'')+`<section class="collection"><div class="sect-head"><h2>${studioText(subject,'Study units¦学习单元')}</h2></div>${studioRows(subject,group)}</section>${studioLink(subject,'sources','','Check the scope¦查阅课程范围')}`;
 }
-function studioExam(subject,foundation){
+function studioExam(subject,foundation,form='a'){
  const english=subject==='english',level=foundation?'foundation-exam':'exam',text=value=>studioText(subject,value);
- return studioTrail(subject,[['Exam guide¦备考指南']])+studioIntro(subject,'PSLE','Exam guide and practice¦考试指南与练习','Choose the specification for the subject you are taking. The official format and the atlas activities are identified separately.¦先选自己的报考路线。官方卷型与本站练习分别标明。')+studioTrackTabs(subject,'exam','',foundation)+studioGuide(subject,foundation)+
- (english?[1,2,3,4].map(paper=>`<section class="collection"><div class="sect-head"><h2>Paper ${paper}</h2></div>${studioRows(subject,studioGroup(subject,level).filter(unit=>unit.paper===paper).sort((first,second)=>(first.order||0)-(second.order||0)))}</section>`).join(''):`<section class="collection"><h2>${text('Original booklets¦原创模拟题册')}</h2>${studioRows(subject,studioGroup(subject,level))}</section>`);
+ const selected=studioGroup(subject,level).filter(unit=>(unit.form||'a')===form);
+ return studioTrail(subject,[['Exam guide¦备考指南']])+studioIntro(subject,'PSLE','Exam guide and practice¦考试指南与练习','Choose the specification for the subject you are taking. The official format and the atlas activities are identified separately.¦先选自己的报考路线。官方卷型与本站练习分别标明。')+studioTrackTabs(subject,'exam','',foundation)+mockPicker(subject,form,foundation)+
+ (english?[1,2,3,4].map(paper=>`<section class="collection"><div class="sect-head"><h2>Form ${form.toUpperCase()} · Paper ${paper}</h2></div>${studioRows(subject,selected.filter(unit=>unit.paper===paper).sort((first,second)=>(first.order||0)-(second.order||0)))}</section>`).join(''):`<section class="collection"><h2>${text(`Form ${form.toUpperCase()} · Original booklets¦${form.toUpperCase()} 套 · 原创模拟题册`)}</h2>${studioRows(subject,selected)}</section>`)+studioGuide(subject,foundation);
 }
 function studioPicture(id){
  const tiles={
+  'repair-cues':[
+   ['A peg','<path d="m17 49 47-25 3 5-47 27zm2 7 50-20 2 6-50 20z" fill="#d4ac72" stroke="#73583f"/><circle cx="40" cy="43" r="4" fill="#666"/>'],
+   ['A clock','<circle cx="42" cy="40" r="24" fill="#faf5e5" stroke="#586659" stroke-width="3"/><path d="M42 22v18l11 7" fill="none" stroke="#455d50" stroke-width="3"/>'],
+   ['A folding screen','<path d="m11 23 20-6 21 7 19-7v40l-19 7-21-8-20 7z" fill="#a0b9a6" stroke="#466752"/><path d="M31 17v39m21-32v40" stroke="#466752"/>']
+  ],
+  'signal-cues':[
+   ['A flag','<path d="M23 65V14" stroke="#685e48" stroke-width="4"/><path d="M25 15q10-5 19 1t16 0v24q-11 5-19-2t-16 0z" fill="#dab85e"/>'],
+   ['A torch','<path d="m17 54 27-27 10 10-27 27z" fill="#627b70"/><path d="m41 26 7-9 17 17-10 8z" fill="#b7ab78"/>'],
+   ['A noticeboard','<rect x="10" y="19" width="64" height="43" fill="#bfa786" stroke="#72583c"/><path d="M16 24h22v18H16zm29 7h18v21H45z" fill="#fff8df"/>']
+  ],
+  'lost-story':[
+   ['Cap on a hook','<path d="M18 43q2-22 24-16 11 3 13 15l12 4-47 2z" fill="#7d9e8a"/><path d="M40 21v-8" stroke="#715940" stroke-width="4"/>'],
+   ['Empty hook','<path d="M31 18v24q0 15 13 13 11-1 11-13" fill="none" stroke="#715940" stroke-width="5"/>'],
+   ['A child with a cap','<circle cx="26" cy="30" r="9" fill="#bb8d65"/><path d="m25 40 9 12 20-10m-27-3v25" fill="none" stroke="#5c7b6a" stroke-width="4"/><path d="M42 41q3-17 16-12l6 10 8 3z" fill="#7d9e8a"/>']
+  ],
+  'spilled-story':[
+   ['Cup near an edge','<path d="M8 53h62v14M49 31h20l-4 20H53z" stroke="#6a6659" fill="none" stroke-width="3"/>'],
+   ['Water by the drawing','<path d="m9 48 27-18 27 14-25 19z" fill="#fff5da" stroke="#9f885f"/><ellipse cx="58" cy="52" rx="16" ry="6" fill="#99c3ca"/>'],
+   ['A cloth and fresh paper','<rect x="36" y="22" width="34" height="32" fill="#fff9e7" stroke="#ab9776"/><path d="m12 51 15-21 14 16 11 12-32 3z" fill="#a5b8a3"/>']
+  ],
   cues:[
    ['A ribbon','<path d="M14 51q9-41 30-22t-6 24q-17-4-8-19t26-6l17 22" fill="none" stroke="#ae6656" stroke-width="5"/>'],
    ['A key','<circle cx="29" cy="37" r="12" fill="none" stroke="#a28242" stroke-width="5"/><path d="m39 41 30 13 2-7m-9 4 2-7" fill="none" stroke="#a28242" stroke-width="5"/>'],
@@ -78,7 +99,7 @@ function studioEvidence(unit,task=null){
 }
 function studioUnitPage(unit){
  const {subject}=unit,text=value=>studioText(subject,value),exam=unit.level.includes('exam');
- return studioTrail(subject,[[studioLevel(unit.level),studioUrl(subject,exam?'exam':'year',exam?(unit.level==='exam'?'standard':'foundation'):unit.level)],[unit.title]])+
+ return studioTrail(subject,[[studioLevel(unit.level),studioUrl(subject,exam?'exam':'year',exam?mockRouteKey(unit.level==='foundation-exam',unit.form||'a'):unit.level)],[unit.title]])+
  studioIntro(subject,unit.skill,unit.title,unit.guide)+studioEvidence(unit)+
  `<section class="collection"><div class="sect-head"><h2>${text('Practice tasks¦练习任务')}</h2></div><div class="units">${unit.tasks.map((task,pos)=>`<a class="unit-row" href="${studioUrl(subject,'task',task.id)}"><span class="serial">${String(pos+1).padStart(2,'0')}</span><div><strong>${text(task.prompt)}</strong><small class="hcl-sub">${text(studioState(studioRecord(subject,task.id)))}</small></div><span class="right">${icon('right')}</span></a>`).join('')}</div></section>
  ${unit.page?studioOuter(subject,studioSources.science+'#page='+unit.page,'See this topic in the MOE syllabus (PDF)¦查看教育部大纲对应主题原页'):' '}`;
@@ -136,7 +157,7 @@ function studioRoute(subject,area,key){
  const group=area==='year'&&studioGroup(subject,key);
  if(!area&&!key){title=studioName(subject);view=studioHome(subject);}
  else if(group?.length){title=studioLevel(key);view=studioYear(subject,key);}
- else if(area==='exam'&&(!key||['standard','foundation'].includes(key))){title='Exam guide¦备考指南';view=studioExam(subject,key==='foundation');nav='exam';}
+ else if(area==='exam'&&readMockKey(key)){const {foundation,form}=readMockKey(key);title='Exam guide¦备考指南';view=studioExam(subject,foundation,form);nav='exam';}
  else if((area==='unit'&&studioByUnit.get(key)?.subject===subject)||(area==='task'&&studioByTask.get(key)?.unit.subject===subject)){
   if(area==='unit')unit=studioByUnit.get(key);else ({unit,task}=studioByTask.get(key));
   title=unit.title;nav=unit.level.includes('exam')?'exam':'years';view=task?studioTaskPage(unit,task):studioUnitPage(unit);

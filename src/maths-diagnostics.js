@@ -1,0 +1,79 @@
+const reasoningChecks=`
+p1-1|1.7|从左数小敏第4，她左边有几人？|Min is fourth from the left. How many people are to her left?|3|第一到第三这三个位置在她左边，不把她自己算入。|Positions one, two and three are to her left. Do not count Min.
+p1-2|2.5|两盒共有41支笔。白盒16支，黑盒比白盒多几支？|Two boxes hold 41 pens. The white box has 16. How many more are in the black box than in the white box?|9|黑盒有41−16=25支，再用25−16求相差。|The black box has 41−16=25. Subtract 16 again to find the difference.
+p1-3|3.4|有15颗珠子，每3颗穿一串；拿走一整串后还有几串？|Thread 15 beads into strings of 3. Remove one complete string. How many strings remain?|4|先按3颗一组得5串，再减去1串。|15 divided into groups of 3 gives 5 strings. Take away one string.
+p1-4|1.1|一枚50分硬币换成两枚20分和若干枚5分。要几枚5分？|Change a 50-cent coin into two 20-cent coins and some 5-cent coins. How many 5-cent coins?|2|先扣40分，剩10分，是两个5分。|After 40 cents, 10 cents remains. Two fives make ten.
+p1-5|1.4|一条线段从尺的3 cm到11 cm。要画一条短2 cm的线，从0画到哪个cm刻度？|A line runs from 3 cm to 11 cm on a ruler. Draw a line 2 cm shorter starting from 0. At which cm mark should it end?|6|原长11−3=8 cm，短2 cm便是6 cm。|The first length is 8 cm, not 11. Shorten it by 2 cm.
+p1-6|2.4|上午10:40开始玩，半小时后收拾。收拾时是几点？用h:mm。|Play starts at 10:40 am. Tidy up half an hour later. Give the time as h:mm.|11:10|先走20分钟到11:00，再走10分钟。|Move 20 minutes to 11:00, then 10 minutes more.
+p1-7|1.2|两块大小相同的半圆纸片，沿两条直边恰好拼成整圆。原来有几条直边，拼成的整圆外边有几条直边？|Two matching semicircles join along their straight edges to form a circle. How many straight edges were there separately, and how many on the new outside boundary?|2;0|每个半圆有一条直边。接缝在里面，不是外边。|Each semicircle had one straight edge. The join is inside, not on the boundary.
+p1-8|1.1|象形图每个星号代表一个人：甲 ★★★★，乙 ★★。从甲移一人去乙后，两组各有几人？|Each star represents one pupil: A ★★★★, B ★★. One pupil moves from A to B. How many are in each group now, A first?|3;3|甲由4减到3，乙由2加到3。|Reduce A by one and increase B by one.
+p2-1|1.2|小文写下一个三位数：4个百，十位是0，个位比百位大2。这个数是什么？|A number has 4 hundreds, no tens, and an ones digit 2 greater than its hundreds digit. What is it?|406|个位4+2=6；十位仍要写0。|The ones digit is 6; keep the zero in the tens place.
+p2-2|2.1|仓库原有430本，运出185本，又运入96本。现在共几本？|There are 430 books. Send out 185 and receive another 96. How many now?|341|430−185=245，再加96=341。|After the delivery out there are 245. Add 96 to get 341.
+p2-3|3.1|3盒彩笔，每盒4支；另有2盒每盒5支。共几支？|Three boxes have 4 pens each; two more have 5 each. How many pens altogether?|22|两种盒子分开乘：12+10=22。|The groups are not all the same size. Add 3×4 and 2×5.
+p2-4|2.1|同样大的两张纸，甲涂3/8，乙涂5/8。乙比甲多涂整张纸的几分之几？|Two equal sheets have 3/8 and 5/8 shaded. What fraction of a sheet is the difference?|1/4|同样大的八分之一相差2份，2/8=1/4。|The difference is two eighths of the same whole, or one quarter.
+p2-5|1.4|收银机显示$7.05。小可写成75分。他少写了多少分？|A till shows $7.05. Kai records 75 cents instead. By how many cents is his entry too small?|630|正确金额705分，705−75=630分。|The correct amount is 705 cents. Subtract 75.
+p2-6|1.3|三袋米分别重6 kg、9 kg和4 kg。最轻两袋合起来比最重的一袋多几kg？|Bags of rice weigh 6, 9 and 4 kg. How many kilograms heavier are the two lightest together than the heaviest?|1|先选4和6，合计10，比9多1。|Choose 4 and 6 first. Their 10 kg total exceeds 9 kg by 1 kg.
+p2-7|2.2|一次活动从上午8:55到上午10:05。经过几小时几分钟？分别填两数。|An event runs from 8:55 am to 10:05 am. Give whole hours and remaining minutes separately.|1;10|到9:55是一小时，再到10:05是10分钟。|Count one hour to 9:55, then ten minutes more.
+p2-8|1.1|小圆、大方、大方、小圆、大方、大方……第9个图形是一循环内的第几个？|Small circle, large square, large square, repeated. Which position within a block is occupied by shape 9?|3|每3项重复，第9项在第3组末尾。|There are three terms per block; term nine ends the third block.
+p2-9|1.1|回收图每个图标表示4罐，甲有5个图标，乙有3个。甲给乙4罐后，乙相当于几个图标？|In a recycling graph one icon means 4 cans. A has 5 icons and B has 3. If A gives B 4 cans, how many icons represent B now?|4|4罐是一整幅图标，乙从3个图标变为4个。|Four cans equal one icon. Add it to B’s three.
+p3-1|1.4|把5060、5600、5006由小到大排。|Order 5060, 5600 and 5006 from smallest to largest.|5006;5060;5600|千位相同，看百位，再看十位。|The thousands match. Compare hundreds, then tens.
+p3-2|3.4|一本相册每页放6张，132张照片正好放满几页？若拿走2页照片，还剩几张？|An album holds 6 photos per page. How many full pages fit 132 photos? If two full pages are removed, how many photos remain?|22;120|132÷6=22；拿走2×6=12张，余120张。|Divide by six, then subtract the twelve photos on the two pages.
+p3-3|1.4|3/4=9/□，又等于□/8。依次填空。|3/4 = 9/□ = □/8. Fill the denominator and then the numerator.|12;6|第一式同乘3，第二式同乘2。|Scale both terms by 3 for the first blank and by 2 for the second.
+p3-4|1.1|两件物品共$8.40，其中一本书$5.65。另一件几元？若用$10付两件，找回几元？|Two items total $8.40. One book costs $5.65. What is the other price, then the change from $10 for both, in dollars?|2.75;1.60|分别算8.40−5.65和10−8.40。|Subtract the known price from the total, then the total from the amount paid.
+p3-5|1.3|2 km 4 m 与 2 km 40 m 相差几米？|How many metres apart are 2 km 4 m and 2 km 40 m?|36|千米数相同，直接比较40与4。|The kilometres match; subtract 4 m from 40 m.
+p3-6|2.2|手工课12:08结束，已上了49分钟，几点开始？用24小时制。|A craft lesson ends at 12:08 after 49 minutes. At what time did it start? Use 24-hour time.|11:19|退8分钟到12:00，再退41分钟到11:19。|Go back 8 minutes to noon, then another 41 minutes.
+p3-7|1.3|长6 m宽4 m的长方形与边长5 m的正方形，哪个周长较大？若一样大填0，否则填周长差（m）。|Compare the perimeters of a 6 m by 4 m rectangle and a 5 m square. Enter the difference in metres, or 0 if equal.|0|两者周长都是20 m；面积不同不能推出周长不同。|Both perimeters are 20 m, despite different areas.
+p3-8|2.1|一个非正方形的长方形有几对平行边？每条边与几条其他边垂直？|How many pairs of parallel sides does a non-square rectangle have? To how many other sides is each side perpendicular?|2;2|两对对边平行，每条边与两条邻边成直角。|Opposite sides give two parallel pairs. Each side meets two neighbours at right angles.
+p3-9|1.2|一幅条形图每大格3票，甲柱高4格。把纵轴改成每大格2票，同样票数的柱高应是几格？|A bar is 4 intervals high on a scale of 3 votes per interval. On a scale of 2 votes per interval, how many intervals show the same votes?|6|票数不变：4×3=12票，12÷2=6格。|Keep the count of 12 votes fixed; divide by the new interval size.
+p4-1|1.5|49 951取至最接近的百和千，分别是多少？|Round 49 951 to the nearest hundred and then the nearest thousand.|50000;50000|看十位5及百位9，两次都向上进位。|The tens digit is 5 and the hundreds digit is 9. Both roundings carry upwards.
+p4-2|2.3|24与40的全部公因数是什么？由小到大写。|List all common factors of 24 and 40 in increasing order.|1;2;4;8|两数都能被8整除；8的因数1、2、4、8全都适合。列因数表可排除其他项。|Compare the full factor lists. The shared entries are precisely the factors of 8.
+p4-3|3.2|8104÷8。为什么商的中间有一个0？填商即可。|Find 8104 ÷ 8. Keep any zero needed inside the quotient.|1013|8000÷8=1000，104÷8=13，合计1013。|Split into 8000 and 104: 1000 plus 13 is 1013.
+p4-4|2.1|24颗珠子的3/4是红色，红珠中的1/3有斑点。有斑点的红珠几颗？|Three quarters of 24 beads are red. One third of the red beads have spots. How many spotted red beads are there?|6|先求18颗红珠，18÷3=6。第二个整体是红珠，不是全部珠子。|First find 18 red beads, then take one third of that group.
+p4-5|1.2|把2.005、2.05、2.5由小到大排。|Order 2.005, 2.05 and 2.5 from smallest to largest.|2.005;2.05;2.5|补到千分位分别为2.005、2.050、2.500。|Pad with trailing zeros to compare thousandths.
+p4-6|3.2|5条丝带平分22 m，每条多少米？用小数。|Share 22 m equally among five ribbons. Give the length of each in metres as a decimal.|4.4|20÷5=4，余下2÷5=0.4。|Share 20 first, then the remaining 2; each gets another 0.4 m.
+p4-7|1.3|8×5 cm长方形外沿一条长边接一个2×2 cm正方形，共边长2 cm。总面积与外周长各是多少？|A 2 cm square is joined outside an 8 cm by 5 cm rectangle along 2 cm of a long side. Find total area in cm² and outer perimeter in cm.|44;30|面积40+4=44；周长26+8−2×2=30，共边在两图中各出现一次。|Add the areas. Add the perimeters and remove the shared length twice.
+p4-8|1.1|点A、B、C构成角ABC。若把两边倒过来写成CBA，角度变了多少度？|The angle named ABC is renamed CBA using the same two rays. By how many degrees has it changed?|0|顶点仍是B，两边没有移动，角度不变。|B is still the vertex and the rays have not moved.
+p4-9|3.3|方格上的一点在竖直对称轴左侧4格。它和镜像点之间横向相隔几格？|A grid point is four squares left of a vertical mirror line. How many squares horizontally separate it from its reflection?|8|左边4格到轴，再向右4格。|Travel four squares to the line and four more on the other side.
+p4-10|4.3|一个四棱锥的展开图有1个正方形底面，侧面全是三角形。侧面有几个？总面数多少？|A square-based pyramid net has a square base and triangular side faces. How many side faces and how many faces altogether?|4;5|底面四边各连一片三角形，加底面共5面。|One triangle attaches to each of four base edges. Include the base for the total.
+p4-11|1.2|折线图三天的人数依次为16、10、19。哪两天之间变化量较大？只填变化量的人数。|A line graph shows 16, 10 and 19 people on successive days. Give the size of the larger day-to-day change.|9|先降6，后升9。比较变化大小而非符号。|The changes are a fall of 6 and a rise of 9. Compare sizes.
+p5-1|2.2|72÷6×3−4 与 72÷(6×3)−4 的结果分别是什么？|Evaluate 72 ÷ 6 × 3 − 4 and 72 ÷ (6 × 3) − 4.|32;0|同级从左向右，第一式12×3−4；第二式先得括号18。|Work left to right without brackets. With brackets, divide 72 by 18 first.
+p5-2|2.1|2又1/8减去3/4是多少？|What is 2 1/8 minus 3/4?|1 3/8|借1个整数，写成1又9/8，再减6/8。|Regroup as 1 9/8 and subtract 6/8.
+p5-3|2.5|4个水罐各有1又3/8 ℓ水，一共多少升？|Four jugs each hold 1 3/8 litres. How many litres altogether?|5 1/2|1又3/8=11/8，乘4得44/8。|Convert to 11/8, then multiply by four and simplify.
+p5-4|1.2|0.048 kg与480 g，哪个较重？两者相差几克？只填差值。|Compare 0.048 kg and 480 g. Enter the difference in grams.|432|0.048 kg是48 g；480−48=432。|Convert to 48 g first, then subtract from 480.
+p5-5|1.4|本金$750，年利率2%，存满一年后利息及本息合计各几元？|A deposit of $750 earns 2% annual interest for one year. Find the interest and the final amount in dollars.|15;765|利息750×0.02=15；再加回750。|Interest is 750 × 0.02 = 15. Add the principal for the final amount.
+p5-6|1.2|甲机4分钟装52盒，乙机6分钟装72盒。两机同时工作10分钟，共装几盒？|A packs 52 boxes in 4 minutes; B packs 72 in 6. Working together at these rates for 10 minutes, how many do they pack?|250|甲每分钟13，乙12，合计每分钟25。|Add the rates 13 and 12 before multiplying by ten.
+p5-7|1.1|三角形面积30 cm²，底12 cm，另有一条斜边长8 cm。对应垂直高几cm？|A triangle has area 30 cm², base 12 cm and a sloping side 8 cm. Find the perpendicular height to that base in cm.|5|高=2×30÷12。斜边不是自动对应的高。|Height = twice the area divided by the base; do not use the sloping side as height.
+p5-8|2.5|水箱内底25×12 cm，高20 cm，里面只有1.8 ℓ水。水深多少cm？|A tank has internal base 25 cm by 12 cm and height 20 cm. It holds 1.8 litres of water. How deep is the water in cm?|6|1800 cm³÷300 cm²=6 cm，不要用总高20 cm当水深。|Convert 1.8 litres to 1800 cm³ and divide by the 300 cm² base.
+p5-9|1.3|两条直线相交，一个角为126°。它的对顶角和邻补角分别多少度？|Two straight lines cross. One angle measures 126°. Give its vertically opposite angle and its adjacent supplementary angle in degrees.|126;54|对顶角相等；在直线上的邻角和为180°。|Opposite angles are equal; adjacent angles on a straight line sum to 180°.
+p5-10|3.2|平行四边形一个内角比直角大17°，它的邻角多少度？|One angle of a parallelogram is 17° more than a right angle. Find its adjacent angle.|73|该角107°，邻角180−107=73°。|The given angle is 107°. Subtract from 180°.
+p6-1|1.1|3/4千克茶叶平分给6人，每人多少千克？|Share 3/4 kg of tea equally among six people. How many kg each?|1/8|3/4÷6=3/24=1/8。|Divide by 6, or multiply by 1/6, then simplify.
+p6-2|1.1|一件物品降价15%后售$68，减价额是多少元？|An item sells for $68 after a 15% discount. Find the discount in dollars.|12|68对应85%，原价68÷0.85=80；80−68=12。|The sale price is 85% of $80. Subtract the sale price from the original.
+p6-3|1.7|绿珠占全部的2/7，其余为黄珠。黄珠:绿珠是多少？|Green beads make up 2/7 of a collection and the rest are yellow. Find yellow : green.|5:2|7份中黄占5份、绿占2份。注意题目先问黄。|Of seven equal shares, five are yellow and two green. Keep the order requested.
+p6-4|1.5|5x−6与29相等，x是多少？|5x − 6 equals 29. Find x.|7|两边先加6，得5x=35，再除以5。|Add 6 to both sides, then divide by 5.
+p6-5|1.2|半径7 cm的四分之一圆，两条直边都在外周上。若π=22/7，它的周长多少cm？|A quarter circle of radius 7 cm has both radii on the outside boundary. With π=22/7, find the perimeter in cm.|25|整圆周长44，弧长11；加两条半径14得25。|A quarter of 44 is 11. Add two radii, totalling 14.
+p6-6|2.4|长方体体积360 cm³，垂直于某面的边长15 cm。该面面积几cm²？|A cuboid has volume 360 cm³. The edge perpendicular to one face is 15 cm. What is that face’s area in cm²?|24|以该面为底，底面积=360÷15。|Use that face as the base and divide volume by perpendicular height.
+p6-7|1.1|正方形的一条边作等腰三角形的底，三角形位于正方形内，顶角为76°。底边某一端，三角形的腰与正方形相邻边夹角多少度？|An isosceles triangle lies inside a square, sharing one square side as its base. Its vertex angle is 76°. At one end of the base, find the angle between the sloping side and the adjacent square side.|38|底角=(180−76)÷2=52°，直角内还剩90−52=38°。|Each base angle is 52°. Subtract it from the square’s 90° corner.
+p6-8|1.2|甲组2人平均9分，乙组6人平均13分。两组合并后平均几分？|Two pupils average 9 marks and another six average 13. Find the average of all eight.|12|总分2×9+6×13=96，再除以8，不能直接平均9和13。|Combine 18 and 78 marks, then divide the 96 marks by eight.
+f5-1|1.3|67 482取至最接近的百后，比原数大多少？|Round 67 482 to the nearest hundred. By how much does the rounded value exceed the original?|18|取至百是67 500，减67 482得18。|67 500 minus 67 482 is 18.
+f5-2|2.2|84个饼，按每袋7个分装。已经装好5袋，还要装几袋？|Pack 84 buns seven per bag. Five bags are ready. How many bags remain to be packed?|7|总共84÷7=12袋，扣去5袋。|There are twelve bags in all. Subtract the five already packed.
+f5-3|3.5|6和8的第一个正公倍数与第二个正公倍数分别是什么？|Give the first and second positive common multiples of 6 and 8.|24;48|8、16、24、32、40、48中，24和48也是6的倍数。|List multiples of 8 and keep the ones divisible by 6.
+f5-4|3.1|把3又2/5写成假分数，再把19/6写成带分数。|Convert 3 2/5 to an improper fraction and 19/6 to a mixed number.|17/5;3 1/6|3×5＋2=17；19÷6=3余1。|Three wholes are 15 fifths. For the second, 19 divided by 6 is 3 remainder 1.
+f5-5|1.2|0.7、0.077和0.707，从小到大排。|Put 0.7, 0.077 and 0.707 in increasing order.|0.077;0.7;0.707|把0.7看作0.700，再比较各位。|Think of 0.7 as 0.700 and compare the place values.
+f5-6|1.1|“每分钟12张”是打印率。3台这样的打印机同时运行，每分钟共印几张？|Each printer produces 12 sheets per minute. What is the total rate for three such printers in sheets per minute?|36|三台同时工作，要把三个每分钟12张相加。|Add three equal rates because the printers work at the same time.
+f5-7|1.4|晚上11:08用24小时制怎么写？|Write 11:08 pm using the 24-hour clock.|23:08|晚上11点加12得23，分钟不变。|Add 12 to the hour; keep 08 minutes.
+f5-8|1.5|正方形面积100 cm²，周长多少cm？|A square has area 100 cm². Find its perimeter in cm.|40|10×10=100，边长10，周长4×10=40。|Find the side first: 10 × 10 = 100. Four sides measure 40 cm.
+f5-9|2.5|一个点周围有三个角，分别为85°、140°和未知角。未知角多少度？|Three angles around one point are 85°, 140° and an unknown angle. Find the unknown angle in degrees.|135|点周总和360°，减85及140。|Subtract both known angles from 360°.
+f5-10|1.2|表里有红12盆、黄9盆、白色未知，总共34盆。白色几盆？|A table shows 12 red pots and 9 yellow pots. The rest of the 34 pots are white. Fill the white entry.|13|总数减已知两类：34−12−9。|Subtract the two known categories from 34.
+f6-1|2.2|2升水装成每瓶1/4升，可装几瓶？|Pour 2 litres into bottles holding 1/4 litre each. How many bottles?|8|每升能装4瓶，两升装8瓶。|There are four quarter-litres in one litre, so eight in two.
+f6-2|1.3|算13÷8并取至小数点后两位。|Calculate 13 ÷ 8 and round to two decimal places.|1.63|商1.625，千分位5，百分位进一。|The quotient is 1.625. Round the hundredths digit up.
+f6-3|1.4|两件各$25的衣服，一件减价20%，另一件原价。共付几元？|Two shirts are marked $25 each. One has a 20% discount; the other is full price. How much is paid in dollars?|45|折扣仅作用于一件：25×0.8+25=45。|Only one shirt costs $20. Add $25 for the other.
+f6-4|1.3|6×6 cm的正方形旁接底6 cm、高3 cm的三角形，图形没有重叠。总面积几cm²？|A square of side 6 cm and a triangle of base 6 cm and perpendicular height 3 cm meet without overlap. Find the total area in cm².|45|36＋6×3÷2=45。|Add the square’s 36 to the triangle’s 9.
+f6-5|2.3|水箱中有2400 cm³的水。倒出0.9升后还剩几毫升？|A tank holds 2400 cm³ of water. After pouring out 0.9 litre, how many millilitres remain?|1500|1 cm³=1 ml；0.9升=900 ml。2400−900=1500。|Use the same unit: 2400 ml minus 900 ml.
+f6-6|1.2|一个三角形已有两角47°和65°。第三角比直角小多少度？|Two angles of a triangle are 47° and 65°. How many degrees smaller than a right angle is the third?|22|第三角180−47−65=68°，90−68=22°。|First find the third angle, 68°, then its difference from 90°.
+f6-7|1.2 平均|三次平均14分，头两次为10和17分。第三次几分？|The average of three scores is 14. The first two are 10 and 17. Find the third.|15|总分42，减去头两次共27分。|The total is 42. Subtract the first two scores, totalling 27.
+`.trim().split('\n');
+for(const row of reasoningChecks){
+ const [id,code,zh,en,key,why,reason]=row.split('|');
+ moreMath(id,code,'易错点复练','Check a common misconception',zh,en,key,why,reason);
+ if(id==='f5-4')units.find(unit=>unit.id===id).questions.at(-1).extra='exact';
+}

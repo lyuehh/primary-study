@@ -28,17 +28,17 @@ function hclYearPage(year){
  const [label,title,desc,aims]=hclYears[year-1],group=hclGroup(year);
  return hclTrail([label])+head(`${label}　／　${year<=4?'奠基阶段':'定向阶段'}`,title,desc)+
  `<section class="pane"><h2>本年级怎样练</h2><p>${aims}</p><p class="notice">这是本站的分年级练习安排，不是逐课必考清单。课标按阶段递进：${year<=4?'小一至小四着重聆听、说话、口语互动、识字与写字，并发展基础阅读与写话、写段。':'小五至小六综合各项语言技能，着重阅读、写作与书面互动。'}低年级留言属有支架的写话或延伸活动。</p><p class="notice">以 2026 学年为例，本年级参照${year<=3?'2024':'2015'}版；2024 版在${2023+year}年实施到${label}。${link('#/hcl/sources','核对课标与字量')}</p></section>
- <section class="collection"><div class="sect-head"><h2>四组专题</h2><span class="meta">学、练、核对</span></div>${hclRows(group)}</section>
+ <section class="collection"><div class="sect-head"><h2>本年级专题</h2><span class="meta">学、练、核对</span></div>${hclRows(group)}</section>
  <aside class="strip"><div><strong>识读字和识写字分别查</strong><p>先在字表找到本学期的课次，再看属于识读栏还是识写栏。下列链接按2026学年选用相应版本。</p></div><div>${outer(hclSources[year<=3?'chars24':'chars15']+'#page='+(year*2-1),label+'上册字表')}<br>${outer(hclSources[year<=3?'chars24':'chars15']+'#page='+(year*2),label+'下册字表')}</div></aside>`;
 }
-function hclExam(){
+function hclExam(form='a'){
  return hclTrail(['模拟试卷'])+head('小六离校考试　／　高级华文 0015','原创模拟试卷','对应考试局列入 2026 年考试目录的高级华文说明（文件注明自 2017 年起考试）。练习材料全部原创，不是历年全国试卷。',['两份笔试','总分100分','合计130分钟'])+
- `<section class="pane"><h2>考什么，怎样练</h2><p>考查对词语（包括成语、习用语）和句子结构的认识与运用，以及阅读理解、写作。不要把普通华文的口试、听力试卷或看图作文套到高华 0015 上。</p>
+ mockPicker('hcl',form)+`<section class="collection"><div class="sect-head"><h2>${form.toUpperCase()} 套 · 按卷练习</h2></div><p>卷一二选一；卷二完成四组后核对。每套的阅读篇章和作文选题不同，草稿按题保存。网页不计时，也不换算正式成绩。</p>${hclRows(hclGroup(0).filter(unit=>(unit.form||'a')===form))}</section>
+ <section class="pane"><h2>考什么，怎样练</h2><p>考查对词语（包括成语、习用语）和句子结构的认识与运用，以及阅读理解、写作。不要把普通华文的口试、听力试卷或看图作文套到高华 0015 上。</p>
  <div class="tablewrap"><table class="spec"><tr><th>试卷及时间</th><th>项目</th><th>题数／方式</th><th>分值</th></tr>
  <tr><td>卷一 · 50分钟</td><td>命题作文／完成文章</td><td>二选一，记叙文，字数须在200以上</td><td>40分</td></tr>
  <tr><td rowspan="4">卷二 · 80分钟</td><td>综合填空</td><td>5题，多项选择</td><td>10分</td></tr><tr><td>字词改正</td><td>5题，客观式</td><td>10分</td></tr><tr><td>阅读理解（一）</td><td>6题，开放式</td><td>16分</td></tr><tr><td>阅读理解（二）</td><td>7题，开放式</td><td>24分</td></tr></table></div>
  <p class="notice">卷二共23题、60分。两卷分别占总分的40%和60%。官方说明容许按需要调整蓝图；本站阅读分问的配分与自评提示不代表官方评分细则。${outer(hclSources.exam,'核对考试局原文')}</p></section>
- <section class="collection"><div class="sect-head"><h2>按卷练习</h2></div><p>可逐题学习；想按考时演练，可先在纸上作答，卷一二选一，卷二完成四组后才核对。网页不计时、不换算正式成绩。</p>${hclRows(hclGroup(0))}</section>
  <section class="pane"><h3>预考卷里值得学什么？</h3><p>参考 2024 年英华小学小六高华预考卷二：综合填空要读上下文；阅读（一）需要从事件的前后变化辨析主题，阅读（二）有归纳与限字概括。本站分别以“食堂意见角”“还书木箱”和“校园地图”重写情境，训练同类能力，没有移录原文或答案。</p>${outer(hclSources.prelim,'参考：2024 年校内预考卷（第三方收录）')}</section>`;
 }
 function hclSourcesPage(){
@@ -55,7 +55,7 @@ function hclSourcesPage(){
  ['写作','规范书写与拼音输入；从写句、写段到选材、组篇及修改。','5-write','从提纲到片段'],
  ['书面互动','考虑对象、目的和媒介，针对来信传意、回应感受或看法。','6-write','回复组员的疑问']
  ].map(([skill,descr,id,label])=>`<tr><td>${skill}</td><td>${descr}</td><td><a href="${hclPath('unit',id)}">${label}</a></td></tr>`).join('')}</table></div>
- <p>课程还培养人文素养（价值观、华族文化、本土文化与跨文化理解）和通用能力（思维、学习、社交与情绪管理、资讯科技运用）。本站通过中秋灯笼、社区修补摊、照片发布等具体任务练习，不把它们另算作会考卷别。</p><p class="notice">课程的核心单元是共同基础；校本或深广单元用来回应不同需要。这里的四组专题、六个年级学习标题和自核清单均是本站编排，不是教育部规定的单元名或年度字表。各校开课和进度以学校安排为准。本册是练习选编，不替代教材及完整字词表。</p></section>`;
+ <p>课程还培养人文素养（价值观、华族文化、本土文化与跨文化理解）和通用能力（思维、学习、社交与情绪管理、资讯科技运用能力）。本站通过中秋灯笼、社区修补摊、照片发布等具体任务练习，不把它们另算作会考卷别。</p><p class="notice">课程的核心单元是共同基础；校本或深广单元用来回应不同需要。这里的分年级专题、学习标题和自核清单均是本站编排，不是教育部规定的单元名或年度字表。各校开课和进度以学校安排为准。本册是练习选编，不替代教材及完整字词表。</p></section>`;
 }
 function hclPassage(unit){
  const content=`<div class="hcl-text">${hclParagraphs(unit.passage)}</div>`;
@@ -63,7 +63,7 @@ function hclPassage(unit){
  return `<section class="pane hcl-material"><div class="over">原创材料</div><h2>${unit.writingChoice?'作答要求':'先读材料'}</h2>${content}</section>`;
 }
 function hclUnitPage(unit){
- const year=unit.year,place=year?[hclYears[year-1][0],hclPath('year',String(year))]:['模拟试卷',hclPath('exam')];
+ const year=unit.year,place=year?[hclYears[year-1][0],hclPath('year',String(year))]:['模拟试卷',hclPath('exam',unit.form||'a')];
  return hclTrail(place,[unit.title])+head(year?`${place[0]}　／　专题学习`:`小六模拟　／　${unit.range}`,unit.title,unit.lesson,[unit.skills])+
  hclPassage(unit)+`<section class="collection"><div class="sect-head"><h2>${unit.writingChoice?'选择一道作文题':'本组任务'}</h2><span class="meta">${unit.tasks.length} 项</span></div><div class="units">${unit.tasks.map((task,index)=>`<a class="unit-row" href="${hclPath('task',task.id)}"><span class="serial">${String(index+1).padStart(2,'0')}</span><div><strong>${html(task.prompt)}</strong><span class="hcl-sub">${hclTaskType[task.type]}${task.marks?' · '+task.marks+'分':''} · ${hclStatus(task)}</span></div><span class="right">${icon('right')}</span></a>`).join('')}</div></section>`;
 }
@@ -73,7 +73,7 @@ function hclTaskPage(unit,task){
  const answerBox=task.type==='选'?`<fieldset class="hcl-choices"><legend>选一个答案</legend>${options.map((v,i)=>`<label class="option"><input name="response" type="radio" value="${html(v)}" ${state.draft===v?'checked':''} required><b>${i+1}</b> ${html(v)}</label>`).join('')}</fieldset>`:task.type==='填'?`<label for="hcl-entry" class="fieldlabel">你的答案</label><input id="hcl-entry" class="entry" name="response" value="${html(state.draft||'')}" required autocomplete="off">`:
  `<label for="hcl-entry" class="fieldlabel">${task.type==='说'||task.type==='做'?'练习记录：写下你说过的要点或完成情况':'你的作答'}</label><textarea id="hcl-entry" class="hcl-entry" name="response" rows="${task.type==='作文'?11:4}" placeholder="${task.type==='作文'?'先构思，再分段写作……':'写下自己的想法……'}">${html(state.draft||'')}</textarea>${task.type==='作文'?'<div id="hcl-count" class="helper"></div>':''}`;
  return hclTrail([unit.title,hclPath('unit',unit.id)],[label])+`<div class="quizwrap"><div class="quizhead"><strong>${html(unit.title)}</strong><span class="meta">${index+1} / ${unit.tasks.length}</span></div><p class="notice">${html(unit.lesson)}</p>${hclPassage(unit)}<article class="answerbox"><div class="chips">${tag(label)}${task.marks?tag(`模拟配分 ${task.marks} 分`):''}</div><h2>${html(task.prompt)}</h2><form id="hcl-form">${answerBox}<div class="actions">${open?'':`<button type="submit" class="btn primary">核对答案</button>`}<button id="hcl-show" type="button" class="btn ${open?'primary':''}">${open?'查看参考与自核要点':'查看解析'}</button></div></form><div id="hcl-feedback" aria-live="polite"></div></article>
- <div class="quizfoot">${index?link(hclPath('task',unit.tasks[index-1].id),'上一题'):link(hclPath('unit',unit.id),'本组目录')}${index+1<unit.tasks.length?link(hclPath('task',unit.tasks[index+1].id),unit.writingChoice?'看另一道选题':'下一题','','arrow'):link(unit.year?hclPath('year',String(unit.year)):hclPath('exam'),'返回专题目录','','arrow')}</div></div>`;
+ <div class="quizfoot">${index?link(hclPath('task',unit.tasks[index-1].id),'上一题'):link(hclPath('unit',unit.id),'本组目录')}${index+1<unit.tasks.length?link(hclPath('task',unit.tasks[index+1].id),unit.writingChoice?'看另一道选题':'下一题','','arrow'):link(unit.year?hclPath('year',String(unit.year)):hclPath('exam',unit.form||'a'),'返回专题目录','','arrow')}</div></div>`;
 }
 function bindHclAudio(unit){
  const start=document.getElementById('hcl-listen');if(!start||!unit?.listening)return;
@@ -121,7 +121,7 @@ function hclRoute(area,key){
  if(area==='year'&&/^[1-6]$/.test(key||''))return {view:hclYearPage(Number(key)),title:hclYears[Number(key)-1][0]+'高级华文'};
  if(area==='unit'&&hclByUnit.has(key)){const unit=hclByUnit.get(key);return {view:hclUnitPage(unit),title:unit.title,unit};}
  if(area==='task'&&hclByTask.has(key)){const {unit,task}=hclByTask.get(key);return {view:hclTaskPage(unit,task),title:unit.title,task,unit};}
- if(!key&&area==='exam')return {view:hclExam(),title:'高华模拟试卷'};
+ if(area==='exam'&&(!key||mockForms.includes(key)))return {view:hclExam(key||'a'),title:'高华模拟试卷'};
  if(!key&&area==='record')return {view:hclRecordPage(),title:'华文记录'};
  if(!key&&area==='sources')return {view:hclSourcesPage(),title:'高华课标与资料'};
  return bad();

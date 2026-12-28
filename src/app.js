@@ -95,20 +95,22 @@ function coverage(key){
  return crumb([gradeName(key),'#/grade/'+key],['逐项对照表'])+head('SYLLABUS CROSSWALK',gradeName(key)+' · 逐项对照',`本路线有 ${count} 个编号条目。编号随主题重新起算；同一题可以练多个目标，同一目标也可以有多道题。`)+
  group.map((item,index)=>`<section class="pane"><div class="over">${strands[item.strand]} ／ ${outer(moe+'#page='+item.page,'MOE p.'+item.page)}</div><h2>${html(item.title)}</h2><table class="spec"><thead><tr><th>编号</th><th>相关练习 · 点击作答</th></tr></thead><tbody>${expandCodes(scopeIndex[key][index]).map(code=>`<tr><td>${html(code)}</td><td>${item.questions.map((q,pos)=>expandCodes(q.code).includes(code)?`<a href="${quizPath(item.id,pos)}">${html(q.goal)}</a>`:'').filter(Boolean).join(' ／ ')}</td></tr>`).join('')}</tbody></table></section>`).join('');
 }
-function sourceLine(item){return item.grade==='exam'?'原创模拟短练 · 标签指本册对应的主要考核目标':`MOE 大纲第 ${item.page} 页 · ${strands[item.strand]} · 编号须连同主题阅读`;}
+function sourceLine(item){return item.form?mathPhrase('原创整套模拟卷 · 分值供练习参考','Original full-length practice form · practice marks only'):item.grade==='exam'?'原创模拟短练 · 标签指本册对应的主要考核目标':`MOE 大纲第 ${item.page} 页 · ${strands[item.strand]} · 编号须连同主题阅读`;}
 function lesson(item){
  const isExam=item.grade==='exam';
- return crumb([gradeName(item.grade),isExam?'#/exam/'+(item.id.endsWith('3')||item.id.endsWith('4')?'foundation':'standard'):'#/grade/'+item.grade],[item.title])+
+ return crumb([gradeName(item.grade),isExam?mathExamReturn(item):'#/grade/'+item.grade],[item.title])+
  head(item.english.toUpperCase(),item.title,sourceLine(item),[`${item.questions.length} 道任务`,`已通过 ${countDone(item.questions)} 道`])+
  `<div class="pane"><div class="over">${isExam?'PRACTICE NOTES':'FIELD GUIDE'}</div><h2>${isExam?'答题说明':'先理解，再计算'}</h2><p>${html(item.method)}</p><div class="example"><strong>${isExam?'练习提醒':'例子'}　</strong>${html(item.example)}</div><div class="actions">${link(quizPath(item.id),'开始本组练习','primary','arrow')}</div></div>
  <section><div class="sect-head"><h2>${isExam?'题目导航':'掌握清单'}</h2><span class="meta">${isExam?'原创 · 非历年试题':outer(moe+'#page='+item.page,'核对官方原页')}</span></div>
  ${item.questions.map((question,index)=>`<details class="lesson-row"><summary>${html(question.goal)}　<span class="meta">${html(question.code)}</span></summary><div class="detail-body"><p>${html(question.text)}</p>${dig(question)}${link(quizPath(item.id,index),'练这一题','','pencil')}</div></details>`).join('')}</section>`;
 }
 const examTab=foundation=>`<nav class="tabs" aria-label="考试路线"><a class="${!foundation?'active':''}" href="#/exam/standard">标准数学 0008</a><a class="${foundation?'active':''}" href="#/exam/foundation">基础数学 0038</a></nav>`;
-function examPage(foundation){
+function examPage(foundation,form='a'){
  const rows=foundation?[['卷一 A','选择','10×1 分＋10×2 分','30'],['卷一 B','简答','8×2 分','16'],['卷二','简答','10×2 分','20'],['卷二','结构题','4 题，每题 3 或 4 分','14']]:
  [['卷一 A','选择','10×1 分＋8×2 分','26'],['卷一 B','简答','12×2 分','24'],['卷二','简答','5×2 分','10'],['卷二','结构／长答','10 题，每题 3、4 或 5 分','40']];
- return crumb(['PSLE 专区'])+head('EXAM FIELD GUIDE　/　2026','小六离校考试 · 数学','考的不只是算对，还包括读懂资料、选择方法和解释推理。先确认自己的课程路线，再按卷别练习。')+examTab(foundation)+
+ const full=tracks('exam').filter(item=>item.form===form&&item.track===(foundation?'foundation':'standard'));
+ return crumb(['PSLE 专区'])+head('EXAM FIELD GUIDE　/　2026','小六离校考试 · 数学','考的不只是算对，还包括读懂资料、选择方法和解释推理。先确认自己的课程路线，再按卷别练习。')+examTab(foundation)+mockPicker('math',form,foundation)+
+ `<section class="collection"><div class="sect-head"><h2>${mathPhrase(`模拟 ${form.toUpperCase()} 套`,`Practice form ${form.toUpperCase()}`)}</h2><span class="meta">${full.reduce((sum,item)=>sum+item.questions.length,0)} Q · ${foundation?80:100} pts</span></div><div class="units">${full.map(unitRow).join('')}</div><p class="notice">${mathPhrase('按卷一、卷二的顺序练习；A、B、C 为固定平行卷，部分同型但数据不同。原有短练仍在下方。','Work through Papers 1 and 2 in order. Forms A, B and C are fixed parallel forms; some task designs recur with different data. The original short sets remain below.')}</p></section>`+
  `<div class="pane"><div class="over">01　/　ASSESSMENT OBJECTIVES</div><h2>三类考核目标</h2><p><strong>AO1　回忆与计算：</strong>回忆事实、概念、规则和公式；完成直接计算${foundation?'。':'及基本代数步骤。'}</p><p><strong>AO2　理解与应用：</strong>解读资料，在${foundation?'多种简单情境':'不同情境'}中应用概念和技能。</p><p><strong>AO3　分析与推理：</strong>${foundation?'在简单情境中分析资料、推断并说明理由。':'作数学推理，分析资料、作出推断，并选择合适策略解决问题。'}</p></div>
  <section class="pane"><div class="over">02　/　PAPER FORMAT</div><h2>${foundation?'基础数学':'标准数学'}考试格式</h2><p>同日两份笔试，中间休息，共三本题册。<strong>${foundation?'42 题 · 80 分 · 共 1 小时 45 分':'45 题 · 100 分 · 共 2 小时 30 分'}</strong>。</p><div class="tablewrap"><table class="spec"><thead><tr><th>卷别</th><th>题型</th><th>题量与配分</th><th>分数</th></tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(cell=>`<td>${cell}</td>`).join('')+'</tr>').join('')}</tbody></table></div><p><strong>卷一：</strong>${foundation?'60 分钟，46 分':'70 分钟，50 分'}，不可使用计算器。<strong>卷二：</strong>${foundation?'45 分钟，34 分':'80 分钟，50 分'}，可用准许的计算器。</p><p class="notice">正式选择题四选一；两分简答若分两问，各 1 分；单问若答案错而方法正确可得 1 分。结构／长答须写清步骤，按题给单位作答。${outer(spec(foundation?'0038':'0008'),'SEAB 原文')}</p></section>
  <section class="pane"><div class="over">03　/　PAST-PAPER LENS</div><h2>读一道真题：水为什么会溢出？</h2><p>教育部在 2026 年讲话中解释了 2022 年 PSLE 的一道结构题：先求容器 X 的水量（2 分），再处理从 Y 倒回 X 时的溢水（3 分）。第一问提供第二问所需的中间量。</p><div class="example"><strong>可迁移的方法　</strong>画出水位 → 算剩余容量 → 与倒入量比较。如果倒入量不超过剩余容量，溢出量就是零。不能假设两次倾倒后总水量仍不变。</div><p class="notice">${outer(speech,'教育部讲话第 45 段及题图')}。两条路线的卷二均有同思路的新题；并非两种考试均出过原题。</p></section>
@@ -196,7 +198,7 @@ function router(){
  else if(route==='coverage'&&Object.hasOwn(grades,key)){view=coverage(key);title='大纲逐项对照';}
  else if(route==='lesson'&&byId.has(key)){const item=byId.get(key);view=lesson(item);title=item.title;if(item.grade==='exam')nav='exam';}
  else if(route==='practice'&&(key==='review'||byId.has(key))){view=practice(key,Number(step||1)-1);title='练习';nav=key==='review'?'progress':byId.get(key)?.grade==='exam'?'exam':'home';}
- else if(route==='exam'){view=examPage(key==='foundation');title='PSLE 备考指南';nav='exam';}
+ else if(route==='exam'&&readMockKey(key)){const {foundation,form}=readMockKey(key);view=examPage(foundation,form);title='PSLE 备考指南';nav='exam';}
  else if(route==='challenge'&&(!key||challengesBySlug.has(key))){const problem=challengesBySlug.get(key);view=problem?challengeExercise(problem):challengeList();title=problem?problem.title[0]:'小六压轴挑战';nav='challenge';}
  else if(route==='sources'){view=sources();title='资料依据';nav='';}
  else if(route==='progress'){view=progress();title='练习记录';nav='progress';}
@@ -208,6 +210,7 @@ function router(){
  if(route==='challenge'&&challengesBySlug.has(key))bindChallenge(challengesBySlug.get(key));
  if(chinesePage){bindHclAudio(chinesePage.unit);if(chinesePage.task)bindHclTask(chinesePage.task);}
  if(studioPage)bindStudio(studioPage);
+ bindMockBook();
  document.querySelector('#review')?.addEventListener('click',()=>{reviewIds=allQuestions.filter(q=>['wrong','seen'].includes(record(q.id).status)).map(q=>q.id);try{sessionStorage.setItem('atlas-review',JSON.stringify(reviewIds));}catch{}location.hash=quizPath('review');});
  window.scrollTo(0,0);main.focus({preventScroll:true});
 }
