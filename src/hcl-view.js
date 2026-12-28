@@ -29,7 +29,7 @@ function hclYearPage(year){
  const [label,title,desc,aims]=hclYears[year-1],group=hclGroup(year);
  return hclTrail([label])+head(`${label}　／　${year<=4?'奠基阶段':'定向阶段'}`,title,desc)+
  `<section class="pane"><h2>本年级怎样练</h2><p>${aims}</p><p class="notice">这是本站的分年级练习安排，不是逐课必考清单。课标按阶段递进：${year<=4?'小一至小四着重聆听、说话、口语互动、识字与写字，并发展基础阅读与写话、写段。':'小五至小六综合各项语言技能，着重阅读、写作与书面互动。'}低年级留言属有支架的写话或延伸活动。</p><p class="notice">以 2026 学年为例，本年级参照${year<=3?'2024':'2015'}版；2024 版在${2023+year}年实施到${label}。${link('#/hcl/sources','核对课标与字量')}</p></section>
- <aside class="strip"><div><strong>${label}识读字与识写字</strong><p>两册生字逐课列出，可查字或打印练写纸。入口按 2026 学年选版；也可按课本自行切换。</p></div>${link(hclCharUrl(year<=3?'2024':'2015',year),'打开'+label+'生字表','primary','arrow')}</aside>
+ <aside class="strip"><div><strong>${label}识读字与识写字</strong><p>${year===2?'本入口使用 2024 版《小学华文生字表》，按课本上下册练字；本页的高华专题不变。':'两册生字逐课列出，可查字或打印练写纸。入口按 2026 学年选版；也可按课本自行切换。'}</p></div>${link(hclCharUrl(year<=3?'2024':'2015',year),'打开'+label+'生字表','primary','arrow')}</aside>
  <section class="collection"><div class="sect-head"><h2>本年级专题</h2><span class="meta">学、练、核对</span></div>${hclRows(group)}</section>`;
 }
 function hclExam(form='a'){
@@ -47,7 +47,7 @@ function hclSourcesPage(){
  `<section class="pane"><h2>先按入学届别选课标</h2><p>2024 版从 2024 年小一开始，每年推高一个年级：小一 2024、小二 2025、小三 2026、小四 2027、小五 2028、小六 2029。因此，以 2026 年为例，小一至小三对照新版，小四至小六仍对照 2015 版。不能把 2024 版当作 2026 年小六已经全面实行的版本。</p>
  <ul class="linklist"><li>${outer(hclSources.old,'教育部《小学华文课程标准》2015')}：印刷页11–14看课程架构，15–26看分项目标；第20和22页分别列识字、写字要求。</li><li>${outer(hclSources.current,'教育部《小学华文课程标准》2024')}：印刷页14–19看架构，20–32看分项目标，34看实施时间。文件阅读器页码比这几页的印刷页码大2。</li><li>${outer(hclSources.exam,'考试局：高级华文 0015')}：2026 年目录文件，第1页为考试目标，第2–3页为卷别和蓝图。未来考生应核对报考年度的考试说明。</li><li>${outer(hclSources.prelim,'2024 年英华小学小六高华预考卷二')}：校内模拟／预考材料，非全国真题；第三方收录，不作为课标依据。</li></ul></section>
  <section class="pane"><h2>高级华文字量：认得与会写不是同一件事</h2><p>下表按两个版本表格中“高级华文”的着色栏读取，列的是阶段水平，不能相加，也不是本网站收录的字数。认读要联系形、音、义；能打字不等于能按笔顺手写。</p><div class="tablewrap"><table class="spec"><tr><th>阶段</th><th>2015版辨识</th><th>2024版辨识</th><th>两版书写</th></tr><tr><td>小一、小二</td><td>600–650字</td><td>700–750字</td><td>400–450字</td></tr><tr><td>小三、小四</td><td>1200–1300字</td><td>1300–1350字</td><td>950–1000字</td></tr><tr><td>小五、小六</td><td>1800–1900字</td><td>1800–1900字</td><td>1400–1500字</td></tr></table></div>
- <p class="notice">直接对照：${outer(hclSources.old+'#page=20','2015 阅读表')}、${outer(hclSources.old+'#page=22','2015 写作表')}、${outer(hclSources.current+'#page=28','2024 阅读表')}、${outer(hclSources.current+'#page=30','2024 写作表')}。</p><p>打开<a href="#/hcl/characters">本站分级生字表</a>，可以离线查到原表每一课的两栏。来源：${outer(hclSources.chars15,'《欢乐伙伴》高级华文生字表（小一至小六）')}；${outer(hclSources.chars24,'《欢乐伙伴2.0》高级华文生字表（小一至小三）')}。收录字表不等于每个字都是单独的计分题。</p></section>
+ <p class="notice">直接对照：${outer(hclSources.old+'#page=20','2015 阅读表')}、${outer(hclSources.old+'#page=22','2015 写作表')}、${outer(hclSources.current+'#page=28','2024 阅读表')}、${outer(hclSources.current+'#page=30','2024 写作表')}。</p><p>打开<a href="#/hcl/characters">本站分级生字表</a>，可以离线查各课的两栏。2015 版按${outer(hclSources.chars15,'《欢乐伙伴》高级华文生字表（小一至小六）')}；2024 版小一、小三按${outer(hclSources.chars24,'《欢乐伙伴2.0》小学高级华文生字表')}，小二上下册按${outer(hclSources.chars24Chinese+'#page=3','《欢乐伙伴2.0》小学华文生字表（二上、二下）')}。收录字表不等于每个字都是单独的计分题。</p></section>
  <section class="pane"><h2>把六项能力放回学习情境</h2><div class="tablewrap"><table class="spec"><tr><th>能力</th><th>观察什么</th><th>练习示例</th></tr>${[
  ['聆听','听取、辨别、推断信息；听清指示及改变。','2-ears','变更集合地点'],
  ['说话','发音与语气合适，有条理地叙述、说明或发表看法。','3-ears','转述访谈'],

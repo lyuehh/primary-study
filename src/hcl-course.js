@@ -3,6 +3,7 @@ const hclSources={
  current:'https://www.moe.gov.sg/media/files/primary/f41062a6-3a90-4ed1-bf93-2f1aaabeec43.pdf',
  chars15:'https://www.moe.gov.sg/media/files/primary/e055a4ab-c7f4-42b2-96a1-e2b96a370477.pdf',
  chars24:'https://www.moe.gov.sg/media/files/primary/syllabus/701b25fd-b254-4821-b384-e011bfe191af.pdf',
+ chars24Chinese:'https://www.moe.gov.sg/media/files/primary/syllabus/99b31d48-7f90-420a-a748-f64167c45746.pdf',
  exam:'https://raw.githubusercontent.com/isomerpages/seab-corp/master/files/PSLE%20Syllabus%20documents/2026%20PSLE/0015_y26_sy.pdf',
  prelim:'https://seriousaboutschool.com/uploads/wysiwyg/2024-P6-HChinese-Prelim%20Exam-ACSP_1734674540.pdf'
 };

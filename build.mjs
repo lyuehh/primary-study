@@ -4,7 +4,7 @@ const read=name=>readFileSync(new URL('./src/'+name,import.meta.url),'utf8');
 const hclBooks=JSON.parse(read('hcl-characters.json'));
 for(const [edition,inventory] of Object.entries({
  2015:[[19,306,187],[19,324,243],[17,282,270],[16,307,260],[17,346,286],[12,250,179]],
- 2024:[[19,364,202],[19,382,233],[17,285,269]]
+ 2024:[[19,364,202],[19,382,183],[17,285,269]]
 })){
  const pages=hclBooks[edition];
  if(pages.length!==inventory.length*2)throw Error('Incomplete character list: '+edition);
@@ -14,12 +14,15 @@ for(const [edition,inventory] of Object.entries({
   if(rows.length!==lessons||rows.some(([label,read,write],position)=>label!==`第${expected[position]}课`||![read,write].every(text=>typeof text==='string'&&/^[\u3400-\u9fff]+$/u.test(text))))throw Error(`Invalid character lesson: ${edition} P${index+1}`);
   for(const [column,required,seen] of [[1,readCount,reading],[2,writeCount,writing]]){
    const characters=rows.map(row=>row[column]).join('');
-   if(characters.length!==required||new Set(characters).size!==required||[...characters].some(char=>seen.has(char)))throw Error(`Wrong character inventory: ${edition} P${index+1}, column ${column}`);
+   if(characters.length!==required||new Set(characters).size!==required)throw Error(`Wrong character inventory: ${edition} P${index+1}, column ${column}`);
    for(const char of characters)seen.add(char);
   }
  });
+ const [uniqueRead,uniqueWrite]=edition==='2015'?[1815,1425]:[1031,627];
+ if(reading.size!==uniqueRead||writing.size!==uniqueWrite)throw Error('Wrong distinct character count: '+edition);
  if([...writing].some(char=>!reading.has(char)))throw Error('Writing outside recognition inventory: '+edition);
 }
+if(hclBooks['2024'][2][0][2]!=='外亲兄合很出对年专听')throw Error('Wrong Primary Chinese P2 writing list');
 const content=['course.js','middle.js','upper.js','foundation.js','coverage.js','exam.js','art.js','locale.js','en-lower.js','en-middle.js','en-upper.js','en-foundation.js','en-exam.js','en-ui.js','maths-expansion.js','maths-topups.js','maths-diagnostics.js','challenges.js','challenge-view.js','subjects.js','hcl-course.js','hcl-upper.js','hcl-mock.js','hcl-more.js','studio-bank.js','english-course.js','english-papers.js','english-foundation-paper.js','english-listening.js','science-course.js','science-upper.js','science-papers.js','studio-topups.js','science-topups.js','english-forms.js','english-form-c.js','science-more.js','science-form-c.js','mock-catalog.js'].map(read).join('\n');
 const stats=vm.runInNewContext(content+`
 const seenIds=new Set();
