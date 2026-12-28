@@ -52,7 +52,7 @@ function isCorrect(input,question){
 const link=(href,text,kind='',glyph='')=>`<a class="btn ${kind}" href="${href}">${text}${glyph?icon(glyph):''}</a>`;
 const outer=(url,label)=>`<a href="${html(url)}" target="_blank" rel="noopener noreferrer">${html(label)} ↗</a>`;
 const tag=text=>`<span class="tag">${html(text)}</span>`;
-const crumb=(...links)=>`<div class="trail" aria-label="当前位置"><a href="#/">学习地图</a>${links.map(([text,path])=>`<b>/</b>${path?`<a href="${path}">${html(text)}</a>`:`<span>${html(text)}</span>`}`).join('')}</div>`;
+const crumb=(...links)=>`<div class="trail" aria-label="当前位置"><a href="#/math">学习地图</a>${links.map(([text,path])=>`<b>/</b>${path?`<a href="${path}">${html(text)}</a>`:`<span>${html(text)}</span>`}`).join('')}</div>`;
 const head=(caption,title,desc,labels=[])=>`<section class="page-hero"><div class="eyebrow">${html(caption)}</div><h1>${html(title)}</h1><p>${html(desc)}</p>${labels.length?`<div class="chips">${labels.map(tag).join('')}</div>`:''}</section>`;
 const unitPath=item=>`#/lesson/${item.id}`;
 const quizPath=(id,index=0)=>`#/practice/${id}/${index+1}`;
@@ -132,7 +132,7 @@ function progress(){
  }).join('');
  return crumb(['练习记录'])+head('MY FIELD NOTES　/　本机记录','我的练习记录','每题显示最近一次状态；「已通过」含答对和动手自核通过。只看了解析而未独立完成，会进入待复习。')+
  `<div class="stats"><div><strong>${attempted.length}</strong>已做或已看</div><div><strong>${countDone(attempted)}</strong>已通过</div><div><strong>${retry.length}</strong>待复习</div></div>
- <section class="pane"><h2>待复习题单</h2>${retry.length?`<p>从最近有困难的题目重新开始，先独立作答再对照方法。</p><button id="review" class="btn primary">重练这 ${retry.length} 题 ${icon('arrow')}</button>`:`<p>目前没有待复习题。${attempted.length?'可以继续下一个单元。':'提交过的答案和看过解析的题会记录在这里。'}</p>${link('#/','选择年级','','arrow')}`}</section>
+ <section class="pane"><h2>待复习题单</h2>${retry.length?`<p>从最近有困难的题目重新开始，先独立作答再对照方法。</p><button id="review" class="btn primary">重练这 ${retry.length} 题 ${icon('arrow')}</button>`:`<p>目前没有待复习题。${attempted.length?'可以继续下一个单元。':'提交过的答案和看过解析的题会记录在这里。'}</p>${link('#/math','选择年级','','arrow')}`}</section>
  <section class="pane"><h2>按路线查看</h2><table class="spec"><tr><th>路线</th><th>通过 / 全部</th><th>待复习</th></tr>${groups}</table><p class="notice">${persistent?'记录仅存于本机浏览器。':'浏览器阻止了本地保存，当前记录只在本次打开期间有效。'}</p></section>`;
 }
 function practice(id,index){
@@ -179,12 +179,17 @@ function bindPractice(id,index){
  document.querySelector('#show').onclick=()=>{save(q.id,{status:'seen'});feedback('seen');};
  if(old.status&&id!=='review')feedback(old.status,old.status!=='wrong');
 }
-function notFound(){return head('FIELD GUIDE','没有找到这一页','请从学习地图重新选择年级或课程。')+link('#/','返回学习地图','primary');}
+function notFound(){return head('FIELD GUIDE','没有找到这一页','请从学习地图重新选择年级或课程。')+link('#/math','返回学习地图','primary');}
 function router(){
  const [route,key,step]=location.hash.replace(/^#\/?/,'').split('/');
  const main=document.querySelector('main');
- let view='',nav='home',title='学习地图';
- if(!route||route==='main')view=home();
+ const zone=route==='hcl'?'hcl':!route||route==='main'?'portal':'math';
+ if(document.getElementById('hcl-stop')?.hidden===false)window.speechSynthesis?.cancel();
+ subjectShell(zone);
+ let view='',nav='home',title='学习地图',chinesePage;
+ if(zone==='portal'){view=subjectHome();title='新加坡小学学习题库';nav='shelf';}
+ else if(zone==='hcl'){chinesePage=hclRoute(key,step);view=chinesePage.view;title=chinesePage.title;nav=key==='exam'||chinesePage.unit?.year===0?'hcl-exam':key==='record'?'hcl-record':key==='sources'?'':'hcl';}
+ else if(route==='math')view=home();
  else if(route==='grade'&&Object.hasOwn(grades,key)){view=gradePage(key);title=gradeName(key);}
  else if(route==='coverage'&&Object.hasOwn(grades,key)){view=coverage(key);title='大纲逐项对照';}
  else if(route==='lesson'&&byId.has(key)){const item=byId.get(key);view=lesson(item);title=item.title;if(item.grade==='exam')nav='exam';}
@@ -195,16 +200,16 @@ function router(){
  else if(route==='progress'){view=progress();title='练习记录';nav='progress';}
  else view=notFound();
  main.innerHTML=view;pageTitle=title;languageChrome();
- if(language==='en')switchText(main);
+ if(language==='en')switchText(document.body,zone==='hcl'?'zh-Hans':'en');
  document.querySelectorAll('[data-nav]').forEach(anchor=>{if(anchor.dataset.nav===nav)anchor.setAttribute('aria-current','page');else anchor.removeAttribute('aria-current');});
  if(route==='practice')bindPractice(key,Number(step||1)-1);
  if(route==='challenge'&&challengesBySlug.has(key))bindChallenge(challengesBySlug.get(key));
+ if(chinesePage){bindHclAudio(chinesePage.unit);if(chinesePage.task)bindHclTask(chinesePage.task);}
  document.querySelector('#review')?.addEventListener('click',()=>{reviewIds=allQuestions.filter(q=>['wrong','seen'].includes(record(q.id).status)).map(q=>q.id);try{sessionStorage.setItem('atlas-review',JSON.stringify(reviewIds));}catch{}location.hash=quizPath('review');});
  window.scrollTo(0,0);main.focus({preventScroll:true});
 }
 try{const cached=JSON.parse(sessionStorage.getItem('atlas-review')||'[]');if(Array.isArray(cached))reviewIds=cached.filter(key=>questionsById.has(key));}catch{}
 document.getElementById('logo').innerHTML=wordmark();
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.language)));
-if(language==='en')switchText(document.body);
 document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();document.querySelector('main').focus();});
 window.addEventListener('hashchange',router);router();

@@ -34,13 +34,13 @@ function englishMessage(source){
  if(text.includes('；'))return text.split('；').map(englishMessage).join('; ');
  return text.replaceAll('＋','+').replaceAll('－','−').replaceAll('、',', ').replaceAll('？','?').replaceAll('。','.');
 }
-function switchText(root){
+function switchText(root,locale=language){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
   acceptNode:node=>node.parentElement?.closest('script,style,textarea,noscript,[data-language-picker],[data-bilingual]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT
  });
  while(walker.nextNode()){
   const node=walker.currentNode;
-  if(language==='en'){
+  if(locale==='en'){
    const source=originalText.get(node)??node.data;
    if(!source.trim())continue;
    const translated=source.replace(/^(\s*)(.*?)(\s*)$/s,(_,before,text,after)=>before+englishMessage(text)+after);
@@ -49,21 +49,22 @@ function switchText(root){
  }
  for(const node of root.querySelectorAll('[aria-label]')){
   if(node.closest('[data-language-picker],[data-bilingual]'))continue;
-  if(language==='en'){
+  if(locale==='en'){
    const source=originalLabels.get(node)??node.getAttribute('aria-label');
    originalLabels.set(node,source);node.setAttribute('aria-label',englishMessage(source));
   }else if(originalLabels.has(node)){node.setAttribute('aria-label',originalLabels.get(node));originalLabels.delete(node);}
  }
 }
 function languageChrome(){
- document.documentElement.lang=language;
- document.title=language==='en'?englishMessage(pageTitle)+' · Math Atlas':pageTitle+' · 狮城数册';
+ const active=document.body.dataset.subject==='hcl'?'zh-Hans':language;
+ document.documentElement.lang=active;
+ document.title=active==='en'?englishMessage(pageTitle)+' · Singapore Study Atlas':pageTitle+' · 狮城学册';
  document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
  document.querySelector('[data-language-picker]').setAttribute('aria-label',language==='en'?'Choose language':'选择语言');
- document.querySelector('meta[name=description]').content=language==='en'?'Singapore primary mathematics by year: syllabus outcomes, original practice, PSLE assessment and worked solutions.':'按年级学习新加坡小学数学：课程目标、原创练习、PSLE 考核说明与解题方法。';
+ document.querySelector('meta[name=description]').content=active==='en'?'Singapore primary study library: Higher Chinese, bilingual mathematics, grade-level practice and PSLE preparation.':'新加坡小学学习题库：纯中文高级华文、双语数学、分年级练习与小六备考。';
 }
 function setLanguage(next){
- if(next!=='en'&&next!=='zh-Hans')return;
+ if(document.body.dataset.subject==='hcl'||(next!=='en'&&next!=='zh-Hans'))return;
  language=next;
  try{localStorage.setItem(languageKey,next);}catch{}
  switchText(document.body);languageChrome();
