@@ -1,0 +1,161 @@
+el('p1','p1-tray','The red tray','Listening and viewing · Speaking and representing','Listen for the action word and the order. Repeat a direction to check that you heard it correctly.','Put the blue cup on the red tray. Leave the small spoon beside the tray. When the bell rings, carry only the tray to the counter.',[
+ choice('What goes on the tray?','The bell~The blue cup~The small spoon',1,'The instruction says to put the cup on the tray. The spoon stays beside it.'),
+ choice('When should you carry the tray?','As soon as you see it~Before putting down the cup~When the bell rings',2,'The word “when” tells you to wait for the sound.'),
+ written('Tell a partner the first two instructions in your own words.','Place the cup on the tray. Put the spoon next to the tray.','Check that you name both objects and distinguish “on” from “beside”.')
+],{listen:true});
+el('p1','p1-cat','Where is Pip?','Reading and viewing · Vocabulary','Look for who did the action. Track a repeated name or pronoun from one sentence to the next.','Pip sat by the mat. A red ball rolled past him. Pip ran after it. The ball stopped under a chair. Pip poked a paw under the chair and pulled the ball out.',[
+ shortAnswer('Copy the word that rhymes with “sat”.','mat','Both words end in the sound /æt/. Look at how the first sound changes.'),
+ written('Say “sat” slowly, one sound at a time. Change just the first sound to make “mat”. Then read the first sentence aloud.','The sounds are /s/ /æ/ /t/. Replace /s/ with /m/ to make mat. Read “Pip sat by the mat” as a sentence.','Listen for three sounds, not the names of three letters. Blend them together, then pause at the full stop.'),
+ choice('In “Pip ran after it”, what does “it” mean?','The ball~The mat~The chair',0,'The red ball rolled past him in the sentence just before this one.'),
+ written('Which action suggests that Pip is an animal?','He poked a paw under the chair.','Use a clue from the text. A paw is an animal’s foot; simply saying that Pip ran is less clear evidence.')
+]);
+el('p1','p1-basket','One basket, two baskets','Grammar · Vocabulary','Use a naming word for a thing and an action word for what it does. Read your finished sentence aloud.','One basket is by the door. Two baskets are on the shelf. A chick sits in the small basket.',[
+ shortAnswer('One chick, two ___. Write the plural.','chicks','For this noun, add -s to show more than one.'),
+ choice('Choose a complete sentence.','On the shelf.~The chick sits in a basket.~A small yellow.',1,'It names who (the chick) and tells what it does (sits).'),
+ shortAnswer('Complete the question with the correct end mark: Where is my basket___','?','The writer asks for information, so the sentence needs a question mark.')
+]);
+el('p1','p1-label','A label for a lost cap','Writing and representing · Speaking','Begin a sentence with a capital letter and finish it with an end mark. Add one detail that helps a reader identify the object.','Ben has lost his cap. It is green, with a yellow star on the front.',[
+ written('Write one sentence describing Ben’s cap.','Ben’s cap is green and has a yellow star.','Name the object and include a detail that would help someone find it.'),
+ written('Copy “ben lost his cap” neatly on paper. Add the missing capital and punctuation.','Ben lost his cap.','Check the tall B, the spaces between words and the full stop. Typing is not a substitute for handwriting.'),
+ written('Ask the class politely if anyone has seen it. Say your question to a partner.','Has anyone seen Ben’s green cap, please?','The listener should know what to look for. Leave time for a reply.')
+]);
+el('p2','p2-stop','A change of bus stop','Listening and viewing · Speaking and representing','Separate a changed instruction from one that stays the same. When repeating news, give the final arrangement.','We are still leaving at nine. The bus cannot stop at the front gate today. Please meet at the side gate, next to the tall tree. Bring your water bottle as usual.',[
+ choice('What has changed?','The departure time~The meeting place~What to bring',1,'The speaker says “still” about the time and “as usual” about the bottle.'),
+ shortAnswer('Which gate should pupils use? Give the two-word name.','side gate','The front gate is mentioned to explain where not to meet.'),
+ written('Your friend says, “See you at the front gate at nine!” Reply helpfully.','Nine is right, but meet at the side gate beside the tall tree.','Keep the correct time, correct the location and use a friendly tone.')
+],{listen:true});
+el('p2','p2-market','A sign at the market','Reading and viewing · Vocabulary','Read headings as well as the small print. A sign can tell you what to do without using full sentences.','SATURDAY FRUIT STALL\nBring a bag. Choose any three mangoes for $4.\nSmall fruit boxes are for display only. Ask Mei at the counter if you need help.',[
+ choice('Why was the sign written?','To tell a story about a farm~To invite pupils to plant trees~To give shoppers information',2,'The price, instructions and help point are useful to shoppers.'),
+ shortAnswer('Copy the one word meaning “to show items for people to see”: for ___ only.','display','The boxes show the fruit; the sign does not offer them for sale.'),
+ written('A shopper takes a display box as a bag. What would you say?','Please leave that box here; it is for display. You can ask Mei at the counter for help.','Use the notice, and speak to the shopper politely rather than accusing them.')
+]);
+el('p2','p2-rain','After the rain','Grammar · Vocabulary','Use the past tense for a finished event. Choose a verb that shows the movement, not just that something moved.','Yesterday, rain fell on the path. A small stream rushed past the gate. After lunch the path was dry again.',[
+ shortAnswer('The rain falls today. Yesterday it ___ on the path.','fell','The past tense of fall is fell, not falled.'),
+ choice('Which word suggests that the water moved quickly?','small~rushed~dry',1,'“Rushed” describes the speed of movement; “small” describes size.'),
+ written('Join these ideas using “because”: We stayed inside. The path was wet.','We stayed inside because the path was wet.','The words after “because” must explain why the class stayed in.')
+]);
+el('p2','p2-invite','An invitation with a missing detail','Writing and representing','Imagine receiving your own invitation. Could you tell where to go, when to arrive and what to bring?','Class craft corner • Friday • 2 pm • Room 2 • Bring one clean cardboard tube. You want your friend Asha to join you.',[
+ written('Invite Asha in two or three sentences.','Hi Asha, would you like to join me at the craft corner this Friday at 2 pm in Room 2? Please bring one clean cardboard tube.','Check your greeting, place, time and item. Make it an invitation, not just a list.'),
+ choice('Which ending lets Asha respond?','Room 2 has a door.~It is Friday.~Can you come?',2,'A question gives the reader a natural turn to reply.'),
+ written('Asha replies, “I have a tube, but where do we meet?” Answer just what she needs.','Meet me in Room 2. See you there!','Respond to the missing place rather than sending the whole invitation again.')
+]);
+el('p3','p3-interview','A small repair','Listening and viewing · Speaking and representing','In an interview, distinguish the speaker’s reason from an event that happened later. Ask a follow-up that has not already been answered.','Pupil: Why did you keep this stool?\nCaretaker: My father made it. One leg came loose, but the wood was still strong. I repaired the leg last Saturday. Now the children use it when they tie their shoes.',[
+ choice('Why did the caretaker keep this particular stool?','It was new.~His father had made it.~The children had painted it.',1,'Its connection with his father mattered to him; the children’s use came later.'),
+ written('Retell the caretaker’s experience in the third person.','His father had made the stool. When a leg came loose, he repaired it because the wood was still strong.','Change “my” and “I” to “his” and “he”; keep the reason and sequence.'),
+ written('Ask one new, relevant interview question and listen to a partner’s imagined reply.','How did you find out which leg was loose?','It should invite new information about the repair, not ask again who made the stool.')
+],{listen:true});
+el('p3','p3-paper','The paper boat','Reading and viewing · Inference','Separate what the writer tells us from what we infer. Pair a claim about a feeling with an action that supports it.','Hari folded a boat for his little sister. At the pond the boat leaned over and sank. She stared at the empty patch of water. Hari opened the last sheet in his bag. “Shall we fold this one together?” he asked. This time she pressed every crease herself.',[
+ choice('Who pressed the creases on the second boat?','Hari’s sister~Hari~Both children’s father',0,'“She” refers to the sister in this part of the story.'),
+ written('Why might the sister stare at the water after the first boat sinks?','She is likely disappointed because the boat has disappeared just as they tried it.','Connect the action with what just happened; do not claim the author tells us exactly what she felt.'),
+ written('How does Hari’s second offer differ from his first action?','He first made a boat for her. Next, he invites her to make one with him, so she gets to take part.','Compare both events rather than simply saying they made another boat.')
+]);
+el('p3','p3-words','Words that travel together','Grammar · Vocabulary','Read around a gap before choosing a word. Check which words usually go together, then check the subject and verb.','Every Wednesday the art club meets after school. The pupils take turns to set out the brushes. Yesterday a new pupil joined them.',[
+ choice('Each of the pupils ___ a brush.','carry~carrying~carries',2,'The subject is “each”; use the singular verb “carries”.'),
+ shortAnswer('Complete the expression from the text: The pupils take ___ to set out the brushes.','turns','To take turns is to do something one after another.'),
+ written('Combine the sentences using “when”: The new pupil arrived. The others were setting out the brushes.','When the new pupil arrived, the others were setting out the brushes.','Use the past continuous for the action already in progress. Keep both events.')
+]);
+el('p3','p3-report','Tell the next shift','Writing and representing · Editing','A short report records useful facts for its reader. Report what is known; do not turn a guess into a fact.','At 1 pm, three paintbrushes were damp. You placed them on the drying rack. You did not see anyone leave them in the sink. The next art monitor starts at 2 pm.',[
+ written('Leave the next monitor a short note with two facts and one request.','At 1 pm I found three damp brushes and put them on the drying rack. Please check that they are dry before you store them.','Include the number, the new location and a useful request. Do not name an unknown culprit.'),
+ choice('Which sentence is an unsupported claim?','The brushes were damp.~Tom left the brushes in the sink.~The rack holds the brushes now.',1,'No one saw who used the sink. Do not present blame as a fact.'),
+ shortAnswer('Correct the spelling in “three bruhses”. Write just the corrected word.','brushes','Start with brush and add -es; the sh stays together.')
+]);
+el('p4','p4-meeting','Two ideas for the reading corner','Listening and viewing · Discussion','Listen for each speaker’s priority. In a discussion, acknowledge it before proposing a workable next step.','Jo: A thick rug would make the corner more comfortable.\nAli: That sounds good, but the door opens into this space. A curled edge might catch underneath it.\nJo: Let us mark out the door’s path first. We could put a smaller rug outside that area.',[
+ choice('What does Ali actually object to?','Reading in groups~Having any rug at all~A rug interfering with the door',2,'He accepts the idea of comfort but raises a practical concern.'),
+ written('Explain how Jo changes the plan after hearing Ali.','She suggests checking where the door swings and placing a smaller rug outside that path.','Mention both the check and the change; do not say the rug is cancelled.'),
+ written('With a partner, propose another solution and answer one objection.','We could put cushions on the bench. If storage is a concern, we could collect them in one basket after reading.','Respond to an actual concern, take turns and give a reason for your suggestion.')
+],{listen:true});
+el('p4','p4-seed','The envelope in the drawer','Reading and viewing · Vocabulary','To infer a change of attitude, compare details from different paragraphs. Quote only the words that support your point.','Lin frowned at the torn envelope of seeds. “Another mess,” she muttered. Grandad tipped the seeds into a jar. On the back of the envelope were dates in three different hands.\n“Your aunt planted the first batch. Your mother saved some of her seeds for me,” he said. Lin smoothed the paper with both palms. “Is there room for one more date?”',[
+ shortAnswer('Copy one verb from the first paragraph that shows Lin spoke quietly and crossly.','muttered','“Frowned” is a facial expression; “muttered” tells us how she spoke.'),
+ written('Explain why Lin smooths the torn paper instead of throwing it away.','She now sees the dates as a record of her family growing and saving the seeds, not just writing on a damaged packet.','Link the action to what Grandad has explained.'),
+ written('What does “one more date” suggest Lin wants to do?','She wants to grow or save seeds herself and add her part to the family record.','The question follows the family planting history; she is not merely asking about an empty space.')
+]);
+el('p4','p4-connect','Choosing a precise connection','Grammar · Vocabulary','A connector tells the reader how ideas are related: cause, time, contrast or condition. Keep that relationship when rewriting.','The hall was full. Some pupils watched the show from the doorway. The actors spoke loudly so that everyone could hear.',[
+ choice('___ the hall was full, the teacher found a space for the last visitor.','Although~Unless~Before',0,'The unexpected result contrasts with the lack of space.'),
+ shortAnswer('Use the correct form of “speak”: Yesterday the actors ___ clearly.','spoke','A finished event yesterday needs the past tense.'),
+ written('Rewrite using “in order to”: The actors raised their voices so that they could reach the back row.','The actors raised their voices in order to reach the back row.','Keep the same doer and purpose; do not say the back row raised its voice.')
+]);
+el('p4','p4-letter','A request with a reason','Writing and representing','A request to a teacher should be courteous and specific. Explain the need without promising something you cannot guarantee.','Class 4C is preparing a puppet show for Friday. The group needs the hall for a 20-minute rehearsal on Thursday at 2 pm. The teacher holds the booking list.',[
+ written('Write a short email to the teacher asking for a rehearsal slot.','Dear Ms Lim, may our group use the hall on Thursday at 2 pm for twenty minutes? We would like to practise moving the puppets before Friday’s show. Please let us know if the hall is free. Thank you, Inez','Check audience, reason, day, time and length. Ask rather than assuming the booking is approved.'),
+ choice('Which subject line would help the teacher find the email again?','Hello!~Thursday hall rehearsal request~You must read this now',1,'It identifies both the event and the purpose without sounding demanding.'),
+ written('The teacher offers 2:30 pm instead. Reply to confirm the new slot.','Thank you, Ms Lim. We can use the hall from 2:30 to 2:50 pm on Thursday. I will tell the group.','Keep the agreed duration and acknowledge the change.')
+]);
+el('p5','p5-audit','An announcement under review','Listening and viewing · Spoken response','A speaker may report findings and still be unsure what caused them. Identify evidence before endorsing a suggestion.','In the last three lunch breaks, the return trolley was full by one o’clock. I do not know whether we need a bigger trolley. The library was closed in the morning on two of those days. Let us count returns on mornings when it is open as well.',[
+ choice('Which statement is an observation rather than an explanation?','Pupils never return books early.~The trolley is always too small.~The trolley was full by one on three days.',2,'This is what was observed. The cause has not been established.'),
+ written('Why does the speaker mention the two closed mornings?','They may have concentrated returns into lunchtime. The three days might not show the usual pattern.','Use “may” or an equivalent qualification; the speaker has not proved the cause.'),
+ written('Explain the proposed check to a younger pupil in two spoken sentences.','Let’s count returns on a day when the library opens in the morning. Then we can see if as many books still arrive at lunch.','Retain the comparison while using words suitable for the listener.')
+],{listen:true});
+el('p5','p5-map','The map with two routes','Reading and viewing · Evaluating evidence','Treat a map key and its notes as part of the text. A recommendation must fit the user, not merely pick the shortest route.','VISITOR MAP • Gate to hall\nBlue route: 80 m; two steps beside the hall.\nGold route: 120 m; level path and a covered rest seat.\nA visitor writes: “The gold route is longer. It should be removed from the map.”',[
+ shortAnswer('How many metres longer is the gold route? Enter a number.','40','Subtract the lengths printed in the map key: 120 − 80 = 40.'),
+ written('Recommend a route to a visitor pushing a heavy trolley. Support the recommendation.','The gold route is longer but level, so the visitor need not lift the trolley over the two steps.','Use a relevant feature and explain why it matters for this user.'),
+ written('Evaluate the visitor’s reason for removing the route.','It assumes that distance is everyone’s only priority. Keeping both routes lets a visitor choose between a shorter route and a level one.','Distinguish the true fact about length from the unsupported recommendation.')
+]);
+el('p5','p5-edit','Editing a field note','Grammar · Vocabulary','Read once for meaning, once for grammar and once for spelling. The nearest noun is not always the subject of the verb.','A bundle of labels was left by the gate. The gardeners checked the names before they attached a label to each pot.',[
+ choice('A bundle of labels ___ missing this morning.','were~was~have been',1,'The head noun “bundle” is singular. “Of labels” describes the bundle.'),
+ shortAnswer('Correct the misspelt word in “a seperate label”.','separate','The middle of separate is -par-, not -per-.'),
+ written('Rewrite in the passive, keeping the time: The gardeners checked the names before lunch.','The names were checked by the gardeners before lunch.','Keep the past tense, the original doers and the time phrase.')
+]);
+el('p5','p5-review','A review for the school magazine','Writing and representing · Vocabulary','A review gives a judgement supported by specifics. Compare a bland adjective with a detail the reader can picture.','A pop-up display lets visitors lift flaps to see old photographs of their neighbourhood. The labels are clear but low on the wall. Your readers are pupils deciding whether to visit.',[
+ written('Write a short review with a recommendation, one strength and one limitation.','Try the flap display if you enjoy spotting changes in familiar streets. I could compare the old market with today’s shops in a single glance. The labels are clear, though a tall visitor may have to bend to read them.','Identify the audience and use the given evidence. Avoid inventing admission fees or opening hours.'),
+ choice('Which verb most precisely describes looking for small differences?','glanced away~ignored~examined',2,'“Examined” suggests looking closely and carefully.'),
+ written('Replace “It was nice” with a sentence showing how one feature helped you.','Lifting a flap let me compare the same street before and after the shops moved.','Name a feature and its effect rather than simply choosing a stronger adjective.')
+]);
+el('p6','p6-voices','Whose view is it?','Listening and viewing · Oral discussion','Distinguish agreement from a qualified response. In a conversation, develop a point with an example and respond to the other speaker.','Teacher: Should the hall display list every volunteer’s name?\nFarah: I would like people to see who helped behind the scenes.\nNoah: I agree that their work matters. A few volunteers asked not to be named, though. Could we thank the whole team and list only those who agree?',[
+ choice('What do the pupils agree on?','Everyone must be named.~Behind-the-scenes work deserves thanks.~The display must be removed.',1,'Noah acknowledges the value of the work before raising a concern about names.'),
+ written('State Noah’s proposal without changing a possibility into a rule.','Thank the team together and name only volunteers who agree to be listed.','Keep both parts. He does not suggest that nobody may be named.'),
+ written('Respond to the question yourself. Then answer a partner who disagrees.','I would ask volunteers to choose, because appreciation need not mean publicity. If the list looks incomplete, a line thanking the whole team can explain it.','Give a reason and engage with the challenge rather than repeating the first sentence.')
+],{listen:true});
+el('p6','p6-thread','The seam on the sleeve','Reading and viewing · Interpretation','Trace a motif through a story. A repeated object can acquire a new meaning even though the object itself does not change.','Before the concert, Dev pulled at the bright seam on his sleeve. “Everyone will notice,” he said. His aunt had repaired the tear with the only thread she had. During the last song he saw her at the back, still carrying the box of costumes she had mended for the whole choir. After the applause, a younger singer pointed to the seam. This time Dev held his arm out so the boy could see it properly.',[
+ written('Why does Dev pull at the seam at first? Support your inference.','He is self-conscious about the visible repair. His remark about everyone noticing shows he thinks the seam will draw unwanted attention.','Link the gesture to the line of dialogue; do not assume the repair hurt him.'),
+ written('What does the box of costumes add to the reader’s understanding?','It shows that his aunt has worked for the whole choir, not just for him. The seam becomes evidence of that effort.','Explain the significance of the detail, not merely the contents of the box.'),
+ written('How does the final action answer his earlier worry without stating a moral?','He first tries to hide or flatten the seam; later he deliberately shows it. The contrast suggests he now values the work behind it.','Compare two actions and infer the change. A plausible alternative supported by both details also works.')
+]);
+el('p6','p6-recast','Preserve meaning when rewriting','Grammar · Vocabulary','In synthesis and transformation, the new sentence must keep the original participants, tense and logical relationship.','The queue was long. Neither visitor complained. Both visitors had read the notice explaining the delay.',[
+ written('Begin with “Despite”: The queue was long, but neither visitor complained.','Despite the long queue, neither visitor complained.','Use a noun phrase after “despite”; do not change “neither” to “both complained”.'),
+ choice('Neither of the visitors ___ a complaint yesterday.','has made~make~made',2,'The finished time “yesterday” calls for the simple past.'),
+ shortAnswer('Replace the misspelt word: The notice was written in a persausive tone.','persuasive','The word is formed from persuade; note the order of the letters in persuasive.')
+]);
+el('p6','p6-appeal','Two audiences, one event','Writing and representing · Revision','A message to a friend and a report to a coordinator may describe the same event differently. Keep facts fixed while adapting register and emphasis.','At the Saturday book swap, the queue blocked the library door for ten minutes. Helpers moved the sign to the side entrance. The queue cleared. The coordinator has asked for a recommendation.',[
+ written('Write a concise report to the coordinator. Explain the problem, response and next step.','The queue blocked the library door for ten minutes at Saturday’s book swap. Helpers moved the sign to the side entrance and the queue cleared. I recommend placing the sign there before the next swap opens.','Distinguish what happened from what you recommend. Use the observed outcome as support.'),
+ written('Tell a friend about the same change in one informal message.','We moved the book swap sign because the queue blocked the library door. I’ve asked if we can start at the side entrance next time.','Change the tone without changing the location or turning the recommendation into an official decision.'),
+ written('Revise “We fixed everything forever” to match the evidence.','Moving the sign cleared the queue that morning; we should check whether it works as well next time.','Avoid a guarantee that goes beyond one observation.')
+]);
+el('f5','f5-invite','Read, listen and confirm','Foundation · Listening, reading and speaking','Find who, where and when. Check the final detail before you give a short spoken reply.','Art club meets in Room 5 on Thursday at 3 pm. Please bring a pencil. The green room on the old notice is no longer available.',[
+ choice('Where will the club meet?','The green room~Room 5~The office',1,'Room 5 is the new place; the old notice is no longer correct.'),
+ shortAnswer('What should a pupil bring? Write one word.','pencil','The spoken request is to bring a pencil.'),
+ written('Invite a friend to meet you there, using the day and time.','Would you like to meet me at Room 5 on Thursday at 3 pm for art club?','Speak clearly and include a question so your friend can reply.')
+],{listen:true});
+el('f5','f5-note','Make the message clear','Foundation · Reading, writing, grammar and vocabulary','Use a short sentence for each important idea. Re-read the subject and verb together.','The notice says: “Return the brushes to the blue box after art club. Leave wet paper on the rack.”',[
+ choice('The wet paper ___ on the rack.','belong~belongs~belonging',1,'“Paper” here is singular in meaning, so use “belongs”.'),
+ shortAnswer('Correct the spelling: a bleu box.','blue','The colour word ends in -ue.'),
+ written('A friend puts a wet painting into the box. Write a polite reminder.','Please leave your wet painting on the rack. The blue box is for brushes.','Include both the correct place and what the box is for.')
+]);
+el('f6','f6-visit','A visit with a purpose','Foundation · Listening, reading and oral response','Listen for a reason and a changed detail. Use a complete sentence when explaining a choice.','Our visitor will bring pictures of old buses, not a real bus. Please prepare a question about how people travelled to school. The talk starts after recess in the hall.',[
+ choice('Which question best fits the talk?','What was your school journey like?~Where is the canteen queue?~How much is a paintbrush?',0,'It asks about travelling to school in the past.'),
+ written('Correct a friend who expects to climb onto a bus.','There will be pictures of old buses, but no real bus to climb onto.','Give the contrast without claiming that the talk has been cancelled.'),
+ written('Tell a partner about your own journey and ask about theirs.','I walk to school with my sister. How do you travel to school?','Give one clear detail and allow the listener a turn.')
+],{listen:true});
+el('f6','f6-message','Put details into the right fields','Foundation · Form filling, writing and editing','Use information exactly where it is requested. A contact name, event name and date are not interchangeable.','Ravi Tan wants to join the Story Circle on 8 May. He is in Class 6D. The organiser asks for his full name, class and activity.',[
+ shortAnswer('Activity name: ___','Story Circle','Give the activity, not the date or class.'),
+ shortAnswer('Write the applicant’s full name.','Ravi Tan','Both parts of the name appear in the note.'),
+ written('Write Ravi’s request in two complete sentences.','My name is Ravi Tan and I am in Class 6D. I would like to join the Story Circle on 8 May.','Check the capital letters, full stop and all requested details.')
+]);
+el('f5','f5-stamp','A stamp on the wrong shelf','Foundation · Reading and vocabulary','Track what happens first, next and last. Use the action around an unfamiliar word to work out its meaning.','Lina looked on the top shelf for the date stamp. The shelf was bare. She crouched beside the desk and saw a small red handle underneath it. She picked up the stamp, tested it on scrap paper and placed it back on the shelf.',[
+ choice('What does “bare” tell us about the shelf?','It had nothing on it.~It was made of paper.~It was high.',0,'Lina found the stamp elsewhere; bare here means empty.'),
+ written('What did Lina do between finding the stamp and putting it away?','She tested it on scrap paper.','Find the action after picking up the stamp but before returning it.'),
+ written('Explain why she crouched rather than reaching upwards.','She wanted to see underneath the desk, so she lowered herself.','Connect the movement to the position of the object.')
+]);
+el('f5','f5-postcard','Draw and label a reminder','Foundation · Writing and representing','Combine words and a simple drawing so that a reader can act. Check that the drawing does not accidentally contradict the words.','The book corner has a low shelf for returns and a high shelf for prizes. A new pupil puts a returned book on the high shelf by mistake.',[
+ written('On paper, design a sign for the low shelf. Type the words and describe your drawing.','Return books here. I would draw a book and an arrow pointing down towards the low shelf.','Check legibility, placement and arrow direction. A decorative drawing alone may not explain the action.'),
+ choice('Which label belongs on the other shelf?','Return all books~Prizes only~Walk this way',1,'It should identify the prizes and distinguish that shelf from the returns.'),
+ written('Read your sign aloud as a polite reminder to a visitor.','Please put books you are returning on the low shelf. Thank you.','Use an audible voice and a clear request; give the listener time to respond.')
+]);
+el('f6','f6-two-texts','A lost item and a reply','Foundation · Comprehension across texts','Use the note to find what is missing, then the reply to find the next action. Do not take an old location for a current one.','Note: I left a black lunch bag by the hall door after recess. It has a green handle. — Jin\nReply: A cleaner found your bag and brought it to the office. Come before three and show your name card. — Mrs Chan',[
+ shortAnswer('Where is the bag now?','the office~office~in the office','The reply gives the new location. The hall door is where Jin left it.'),
+ written('Which two details could help distinguish Jin’s bag from a different lunch bag?','It is black and has a green handle.','Use two identifying features from the first note.'),
+ written('Tell Jin how to collect the bag.','Go to the office before three and show your name card.','Use the place, time limit and requirement in the reply.')
+]);
+el('f6','f6-join','Link actions and reasons','Foundation · Grammar, vocabulary and synthesis','First decide whether two ideas happen in order, happen together or explain each other. Then choose a joining word that preserves the meaning.','Rain had wet the bench. Sara wiped it with a cloth. Her friend held the bag while she worked.',[
+ written('Join with “because”: Sara wiped the bench. It was wet.','Sara wiped the bench because it was wet.','The wet bench is the reason for wiping it.'),
+ written('Use “while” to combine the friends’ actions.','Sara wiped the bench while her friend held the bag.','Keep the doers distinct and show the overlap in time.'),
+ choice('Which word best replaces “wet” if the seat is only slightly wet?','soaked~dry~damp',2,'Damp means a little wet; soaked suggests much more water.')
+]);

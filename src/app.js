@@ -183,12 +183,14 @@ function notFound(){return head('FIELD GUIDE','没有找到这一页','请从学
 function router(){
  const [route,key,step]=location.hash.replace(/^#\/?/,'').split('/');
  const main=document.querySelector('main');
- const zone=route==='hcl'?'hcl':!route||route==='main'?'portal':'math';
+ const zone=['hcl','english','science'].includes(route)?route:!route||route==='main'?'portal':'math';
  if(document.getElementById('hcl-stop')?.hidden===false)window.speechSynthesis?.cancel();
+ if(document.getElementById('studio-stop')?.hidden===false)window.speechSynthesis?.cancel();
  subjectShell(zone);
- let view='',nav='home',title='学习地图',chinesePage;
+ let view='',nav='home',title='学习地图',chinesePage,studioPage;
  if(zone==='portal'){view=subjectHome();title='新加坡小学学习题库';nav='shelf';}
  else if(zone==='hcl'){chinesePage=hclRoute(key,step);view=chinesePage.view;title=chinesePage.title;nav=key==='exam'||chinesePage.unit?.year===0?'hcl-exam':key==='record'?'hcl-record':key==='sources'?'':'hcl';}
+ else if(zone==='english'||zone==='science'){studioPage=studioRoute(zone,key,step);({view,title,nav}=studioPage);}
  else if(route==='math')view=home();
  else if(route==='grade'&&Object.hasOwn(grades,key)){view=gradePage(key);title=gradeName(key);}
  else if(route==='coverage'&&Object.hasOwn(grades,key)){view=coverage(key);title='大纲逐项对照';}
@@ -200,11 +202,12 @@ function router(){
  else if(route==='progress'){view=progress();title='练习记录';nav='progress';}
  else view=notFound();
  main.innerHTML=view;pageTitle=title;languageChrome();
- if(language==='en')switchText(document.body,zone==='hcl'?'zh-Hans':'en');
+ switchText(document.body,activeStudioLanguage());
  document.querySelectorAll('[data-nav]').forEach(anchor=>{if(anchor.dataset.nav===nav)anchor.setAttribute('aria-current','page');else anchor.removeAttribute('aria-current');});
  if(route==='practice')bindPractice(key,Number(step||1)-1);
  if(route==='challenge'&&challengesBySlug.has(key))bindChallenge(challengesBySlug.get(key));
  if(chinesePage){bindHclAudio(chinesePage.unit);if(chinesePage.task)bindHclTask(chinesePage.task);}
+ if(studioPage)bindStudio(studioPage);
  document.querySelector('#review')?.addEventListener('click',()=>{reviewIds=allQuestions.filter(q=>['wrong','seen'].includes(record(q.id).status)).map(q=>q.id);try{sessionStorage.setItem('atlas-review',JSON.stringify(reviewIds));}catch{}location.hash=quizPath('review');});
  window.scrollTo(0,0);main.focus({preventScroll:true});
 }

@@ -19,6 +19,14 @@ phrases(`
 进入数学|Study mathematics
 即将扩充|Planned subjects
 规划中，尚未开放练习。|Planned, with no exercises available yet.
+小三至小六|Primary 3–6
+中英双语|Chinese and English
+观察、比较与解释|Observe, compare and explain
+按课程主题读数据、做预测，再用证据回答标准或基础科学题。|Read data, make predictions and explain your reasoning in Standard or Foundation Science.
+进入科学|Study science
+科学年级|Science years
+科学备考|Science papers
+科学记录|Science record
 小一至小六|Primary 1–6
 学习与自测|Learn and practise
 独立编写 · 本机保存|Independent learning material · Records stay on this device
@@ -27,18 +35,21 @@ function subjectHome(){
  return `<section class="shelf-heading"><div class="eyebrow">学科总览</div><h1>新加坡小学学习题库</h1><p>选一门学科，开始今天的练习。</p></section>
  <section aria-label="学科书架" class="subject-shelf">
  <a class="subject-volume chinese-volume" href="#/hcl"><span class="spine-no">01</span><div class="bookplate ink-plate" aria-hidden="true"><span>文</span></div><div class="volume-copy"><div class="over">小一至小六</div><h2>华文</h2><strong>高级华文</strong><p>按年级练习听说读写，再挑战小六离校考试的作文和阅读。题目、讲解和作答全用中文。</p><b>进入高级华文 ${icon('arrow')}</b></div></a>
- <a class="subject-volume maths-volume" href="#/math"><span class="spine-no">02</span><div class="bookplate maths-plate" aria-hidden="true">${gradeArt(6)}</div><div class="volume-copy"><div class="over">小一至小六</div><h2>数学</h2><strong>学习与自测</strong><p>从数与形到小六压轴题，按年级学习、分步解题，中英文均可练习。</p><b>进入数学 ${icon('arrow')}</b></div></a></section>
- <aside class="shelf-next"><div><span class="over">即将扩充</span><p>规划中，尚未开放练习。</p></div><span>英语</span><span>科学</span></aside>`;
+ <a class="subject-volume maths-volume" href="#/math"><span class="spine-no">02</span><div class="bookplate maths-plate" aria-hidden="true">${gradeArt(6)}</div><div class="volume-copy"><div class="over">小一至小六</div><h2>数学</h2><strong>学习与自测</strong><p>从数与形到小六压轴题，按年级学习、分步解题，中英文均可练习。</p><b>进入数学 ${icon('arrow')}</b></div></a>
+ <a class="subject-volume english-volume" lang="en" href="#/english"><span class="spine-no">03</span><div class="bookplate letter-plate" aria-hidden="true">Aa</div><div class="volume-copy"><div class="over">PRIMARY 1–6</div><h2>English</h2><strong>Language studio</strong><p>Read closely, listen for clues and practise writing for a reader. Explore Standard and Foundation English.</p><b>Study English ${icon('arrow')}</b></div></a>
+ <a class="subject-volume science-volume" href="#/science"><span class="spine-no">04</span><div class="bookplate leaf-plate" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M13 47Q9 11 51 11q0 35-36 38" fill="#a4c7bf" stroke="#285f63" stroke-width="2"/><path d="m12 53 32-35M23 40l-2-11m9 4 12-2" stroke="#285f63" stroke-width="2" fill="none"/></svg></div><div class="volume-copy"><div class="over">小三至小六</div><h2>科学</h2><strong>中英双语</strong><p>按课程主题读数据、做预测，再用证据回答标准或基础科学题。</p><b>进入科学 ${icon('arrow')}</b></div></a></section>`;
 }
 function subjectShell(zone){
  const nav=document.querySelector('.head-inner nav'),source=document.querySelector('.source-link'),picker=document.querySelector('[data-language-picker]');
  const menus=zone==='math'?[['/','shelf','学科首页'],['/math','home','学习地图'],['/exam','exam','PSLE 专区'],['/challenge','challenge','压轴挑战'],['/progress','progress','练习记录']]:
  zone==='hcl'?[['/','shelf','学科首页'],['/hcl','hcl','高华年级'],['/hcl/exam','hcl-exam','模拟试卷'],['/hcl/record','hcl-record','华文记录']]:
- [['/','shelf','学科首页'],['/hcl','hcl','高级华文'],['/math','home','数学']];
+ zone==='english'?[['/','shelf','Subjects'],['/english','years','English years'],['/english/exam','exam','Exam practice'],['/english/record','record','My record']]:
+ zone==='science'?[['/','shelf','学科首页'],['/science','years','科学年级'],['/science/exam','exam','科学备考'],['/science/record','record','科学记录']]:
+ [['/','shelf','学科首页'],['/hcl','hcl','高级华文'],['/math','home','数学'],['/english','english','English'],['/science','science','科学']];
  nav.innerHTML=menus.map(([path,id,label])=>`<a href="#${path}" data-nav="${id}">${label}</a>`).join('');
- source.hidden=zone==='portal';source.href=zone==='hcl'?'#/hcl/sources':'#/sources';
+ source.hidden=zone==='portal';source.href=['hcl','science','english'].includes(zone)?`#/${zone}/sources`:'#/sources';
  source.replaceChildren(document.createTextNode('资料依据 ↗'));
- picker.hidden=zone==='hcl';
+ picker.hidden=zone==='hcl'||zone==='english';
  const brand=document.querySelector('.brand');
  brand.setAttribute('aria-label','狮城学册首页');
  brand.querySelector('.brand-name').innerHTML=zone==='hcl'?'狮城学册<small>高级华文 · 学习册</small>':'狮城学册<small>STUDY ATLAS</small>';

@@ -56,15 +56,17 @@ function switchText(root,locale=language){
  }
 }
 function languageChrome(){
- const active=document.body.dataset.subject==='hcl'?'zh-Hans':language;
+ const active=activeStudioLanguage();
  document.documentElement.lang=active;
- document.title=active==='en'?englishMessage(pageTitle)+' · Singapore Study Atlas':pageTitle+' · 狮城学册';
+ const titleParts=pageTitle.split('¦');
+ document.title=active==='en'?englishMessage(titleParts[0])+' · Singapore Study Atlas':(titleParts[1]??pageTitle)+' · 狮城学册';
  document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
- document.querySelector('[data-language-picker]').setAttribute('aria-label',language==='en'?'Choose language':'选择语言');
- document.querySelector('meta[name=description]').content=active==='en'?'Singapore primary study library: Higher Chinese, bilingual mathematics, grade-level practice and PSLE preparation.':'新加坡小学学习题库：纯中文高级华文、双语数学、分年级练习与小六备考。';
+ document.querySelector('[data-language-picker]').setAttribute('aria-label',active==='en'?'Choose language':'选择语言');
+ document.querySelector('meta[name=description]').content=active==='en'?'Singapore primary study library: Higher Chinese, Mathematics, English Language, Science and PSLE preparation.':'新加坡小学学习题库：高级华文、数学、英语和科学，按年级学习与小六备考。';
 }
+function activeStudioLanguage(){const zone=document.body.dataset.subject;return zone==='english'?'en':zone==='hcl'?'zh-Hans':language;}
 function setLanguage(next){
- if(document.body.dataset.subject==='hcl'||(next!=='en'&&next!=='zh-Hans'))return;
+ if(['hcl','english'].includes(document.body.dataset.subject)||(next!=='en'&&next!=='zh-Hans'))return;
  language=next;
  try{localStorage.setItem(languageKey,next);}catch{}
  switchText(document.body);languageChrome();
