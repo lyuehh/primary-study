@@ -36,7 +36,7 @@ function englishMessage(source){
 }
 function switchText(root){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
-  acceptNode:node=>node.parentElement?.closest('script,style,textarea,noscript,[data-language-picker]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT
+  acceptNode:node=>node.parentElement?.closest('script,style,textarea,noscript,[data-language-picker],[data-bilingual]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT
  });
  while(walker.nextNode()){
   const node=walker.currentNode;
@@ -48,7 +48,7 @@ function switchText(root){
   }else if(originalText.has(node)){node.data=originalText.get(node);originalText.delete(node);}
  }
  for(const node of root.querySelectorAll('[aria-label]')){
-  if(node.closest('[data-language-picker]'))continue;
+  if(node.closest('[data-language-picker],[data-bilingual]'))continue;
   if(language==='en'){
    const source=originalLabels.get(node)??node.getAttribute('aria-label');
    originalLabels.set(node,source);node.setAttribute('aria-label',englishMessage(source));

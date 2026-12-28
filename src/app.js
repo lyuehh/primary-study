@@ -1,5 +1,5 @@
 const html=value=>String(value).replace(/[&<>"']/g,token=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[token]));
-const allQuestions=units.flatMap(item=>item.questions);
+const allQuestions=units.flatMap(item=>item.questions).concat(challenges);
 const byId=new Map(units.map(item=>[item.id,item]));
 const questionsById=new Map(allQuestions.map(item=>[item.id,item]));
 const tracks=key=>units.filter(item=>item.grade===key);
@@ -66,6 +66,7 @@ function home(){
   }).join('');
   return `<section class="hero"><div><div class="eyebrow">SINGAPORE MATH ATLAS　/　学习地图</div><h1>新加坡小学数学</h1><p>从小一数数，到小六解决多步问题。按年级找到要学的知识点，读一个例子，再动手做一道题。</p><div class="actions">${link('#/grade/p1','从小一开始','primary','arrow')}${link('#/exam','PSLE 备考指南','','exam')}</div></div>${heroArt()}</section>
   <section class="collection"><div class="sect-head"><div><div class="over">01　/　CURRICULUM</div><h2>按年级学习</h2></div><span class="meta">P1 — P6　·　${studyUnits.length} 个单元</span></div><div class="grade-grid">${cards}</div></section>
+  <div class="strip challenge-strip"><div><div class="over">PROBLEM LAB　/　P6 STANDARD</div><h3>小六压轴挑战</h3><p>题干、提示和每一步解法都有中英文对照。</p></div>${link('#/challenge','进入压轴挑战','primary','arrow')}</div>
   <div class="strip"><div><div class="over">FIELD NOTES　/　编写说明</div><h3>学什么，为什么这样考？</h3><p>对照 MOE 分级大纲与 SEAB 考核目标，区分课程要求、原创练习和公开真题解读。</p></div>${link('#/sources','查看资料依据','','file')}</div>`;
 }
 function unitRow(item,index){
@@ -111,7 +112,7 @@ function examPage(foundation){
  `<div class="pane"><div class="over">01　/　ASSESSMENT OBJECTIVES</div><h2>三类考核目标</h2><p><strong>AO1　回忆与计算：</strong>回忆事实、概念、规则和公式；完成直接计算${foundation?'。':'及基本代数步骤。'}</p><p><strong>AO2　理解与应用：</strong>解读资料，在${foundation?'多种简单情境':'不同情境'}中应用概念和技能。</p><p><strong>AO3　分析与推理：</strong>${foundation?'在简单情境中分析资料、推断并说明理由。':'作数学推理，分析资料、作出推断，并选择合适策略解决问题。'}</p></div>
  <section class="pane"><div class="over">02　/　PAPER FORMAT</div><h2>${foundation?'基础数学':'标准数学'}考试格式</h2><p>同日两份笔试，中间休息，共三本题册。<strong>${foundation?'42 题 · 80 分 · 共 1 小时 45 分':'45 题 · 100 分 · 共 2 小时 30 分'}</strong>。</p><div class="tablewrap"><table class="spec"><thead><tr><th>卷别</th><th>题型</th><th>题量与配分</th><th>分数</th></tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(cell=>`<td>${cell}</td>`).join('')+'</tr>').join('')}</tbody></table></div><p><strong>卷一：</strong>${foundation?'60 分钟，46 分':'70 分钟，50 分'}，不可使用计算器。<strong>卷二：</strong>${foundation?'45 分钟，34 分':'80 分钟，50 分'}，可用准许的计算器。</p><p class="notice">正式选择题四选一；两分简答若分两问，各 1 分；单问若答案错而方法正确可得 1 分。结构／长答须写清步骤，按题给单位作答。${outer(spec(foundation?'0038':'0008'),'SEAB 原文')}</p></section>
  <section class="pane"><div class="over">03　/　PAST-PAPER LENS</div><h2>读一道真题：水为什么会溢出？</h2><p>教育部在 2026 年讲话中解释了 2022 年 PSLE 的一道结构题：先求容器 X 的水量（2 分），再处理从 Y 倒回 X 时的溢水（3 分）。第一问提供第二问所需的中间量。</p><div class="example"><strong>可迁移的方法　</strong>画出水位 → 算剩余容量 → 与倒入量比较。如果倒入量不超过剩余容量，溢出量就是零。不能假设两次倾倒后总水量仍不变。</div><p class="notice">${outer(speech,'教育部讲话第 45 段及题图')}。两条路线的卷二均有同思路的新题；并非两种考试均出过原题。</p></section>
- <section class="band"><div class="sect-head"><div><div class="over">04　/　ORIGINAL PRACTICE</div><h2>分卷模拟短练</h2></div></div><div class="units">${tracks('exam').slice(foundation?2:0,foundation?4:2).map(unitRow).join('')}</div><p class="helper">短练体现题型，不模拟完整题量、时长或难度分布；网页反馈不是正式分数。</p></section>`;
+ <section class="band"><div class="sect-head"><div><div class="over">04　/　ORIGINAL PRACTICE</div><h2>分卷模拟短练</h2></div></div><div class="units">${tracks('exam').slice(foundation?2:0,foundation?4:2).map(unitRow).join('')}</div><p class="helper">短练体现题型，不模拟完整题量、时长或难度分布；网页反馈不是正式分数。</p>${foundation?'':link('#/challenge','进入压轴挑战','','arrow')}</section>`;
 }
 function sources(){
  return crumb(['资料与使用说明'])+head('EDITORIAL NOTES　/　资料依据','这本数册是怎样编写的？','以年级课程确定学习边界，以考试说明确定题型，以公开题例观察真实的推理过程。')+
@@ -125,7 +126,10 @@ function sources(){
 }
 function progress(){
  const attempted=allQuestions.filter(q=>record(q.id).status),retry=attempted.filter(q=>['wrong','seen'].includes(record(q.id).status));
- const groups=[...Object.keys(grades),'exam'].map(key=>{const group=tracks(key).flatMap(item=>item.questions);return `<tr><td><a href="${key==='exam'?'#/exam':'#/grade/'+key}">${gradeName(key)}</a></td><td>${countDone(group)} / ${group.length}</td><td>${group.filter(q=>['wrong','seen'].includes(record(q.id).status)).length}</td></tr>`;}).join('');
+ const groups=[...Object.keys(grades),'exam','challenge'].map(key=>{
+  const lab=key==='challenge',group=lab?challenges:tracks(key).flatMap(item=>item.questions);
+  return `<tr><td><a href="${lab||key==='exam'?'#/'+key:'#/grade/'+key}">${lab?'压轴挑战':gradeName(key)}</a></td><td>${countDone(group)} / ${group.length}</td><td>${group.filter(q=>['wrong','seen'].includes(record(q.id).status)).length}</td></tr>`;
+ }).join('');
  return crumb(['练习记录'])+head('MY FIELD NOTES　/　本机记录','我的练习记录','每题显示最近一次状态；「已通过」含答对和动手自核通过。只看了解析而未独立完成，会进入待复习。')+
  `<div class="stats"><div><strong>${attempted.length}</strong>已做或已看</div><div><strong>${countDone(attempted)}</strong>已通过</div><div><strong>${retry.length}</strong>待复习</div></div>
  <section class="pane"><h2>待复习题单</h2>${retry.length?`<p>从最近有困难的题目重新开始，先独立作答再对照方法。</p><button id="review" class="btn primary">重练这 ${retry.length} 题 ${icon('arrow')}</button>`:`<p>目前没有待复习题。${attempted.length?'可以继续下一个单元。':'提交过的答案和看过解析的题会记录在这里。'}</p>${link('#/','选择年级','','arrow')}`}</section>
@@ -139,7 +143,9 @@ function practice(id,index){
  const back=review?'#/progress':unitPath(item),title=review?'待复习题单':item.title;
  if(index===qs.length)return crumb([title,back],['本组小结'])+head('PRACTICE SUMMARY','本组练习小结',`本组共 ${qs.length} 道任务，按最近状态统计。跳过的题目不会算作通过。`)+
  `<div class="pane"><h2>${countDone(qs)} / ${qs.length} 道已通过</h2><p>答错或看过解析：${qs.filter(q=>['wrong','seen'].includes(record(q.id).status)).length} 题；尚未作答：${qs.filter(q=>!record(q.id).status).length} 题。</p><div class="actions">${link('#/progress','查看记录','primary')}${link(back,'返回目录')}</div></div>`;
- const q=qs[index],owner=byId.get(q.id.split('.')[0]),exam=owner.grade==='exam',drawing=paperTask(q),options=opts(q),old=record(q.id);
+ const q=qs[index];
+ if(q.slug)return challengeExercise(q,index);
+ const owner=byId.get(q.id.split('.')[0]),exam=owner.grade==='exam',drawing=paperTask(q),options=opts(q),old=record(q.id);
  const hasSteps=exam&&/结构|长答/.test(q.code);
  const answer=options?`<fieldset style="border:0;padding:0;margin:0"><legend class="fieldlabel">选择一个答案</legend>${options.map((option,pos)=>`<label class="option"><input type="radio" name="answer" value="${html(option)}" required ${old.draft===option?'checked':''}><b>${'ABCD'[pos]}</b> ${html(option)}</label>`).join('')}</fieldset>`:
  `<label class="fieldlabel" for="entry">你的答案</label><input id="entry" class="entry" name="answer" autocomplete="off" spellcheck="false" required value="${html(old.draft||'')}" aria-describedby="format"><div class="helper" id="format">${q.key.includes(';')?'请按题意用分号分隔各项，例如 3；5。':'按题目要求填数值或名称，不重复写题目给定的单位。'} 分数如 3/4，带分数如 1 2/3。</div>`;
@@ -152,6 +158,7 @@ function practice(id,index){
 }
 function bindPractice(id,index){
  const qs=id==='review'?reviewIds.map(key=>questionsById.get(key)):byId.get(id)?.questions,q=qs?.[index],form=document.querySelector('#form');
+ if(q?.slug)return bindChallenge(q);
  if(!q||!form)return;
  const result=document.querySelector('#result'),old=record(q.id);
  const feedback=(status,showAnswer=true)=>{
@@ -183,6 +190,7 @@ function router(){
  else if(route==='lesson'&&byId.has(key)){const item=byId.get(key);view=lesson(item);title=item.title;if(item.grade==='exam')nav='exam';}
  else if(route==='practice'&&(key==='review'||byId.has(key))){view=practice(key,Number(step||1)-1);title='练习';nav=key==='review'?'progress':byId.get(key)?.grade==='exam'?'exam':'home';}
  else if(route==='exam'){view=examPage(key==='foundation');title='PSLE 备考指南';nav='exam';}
+ else if(route==='challenge'&&(!key||challengesBySlug.has(key))){const problem=challengesBySlug.get(key);view=problem?challengeExercise(problem):challengeList();title=problem?problem.title[0]:'小六压轴挑战';nav='challenge';}
  else if(route==='sources'){view=sources();title='资料依据';nav='';}
  else if(route==='progress'){view=progress();title='练习记录';nav='progress';}
  else view=notFound();
@@ -190,6 +198,7 @@ function router(){
  if(language==='en')switchText(main);
  document.querySelectorAll('[data-nav]').forEach(anchor=>{if(anchor.dataset.nav===nav)anchor.setAttribute('aria-current','page');else anchor.removeAttribute('aria-current');});
  if(route==='practice')bindPractice(key,Number(step||1)-1);
+ if(route==='challenge'&&challengesBySlug.has(key))bindChallenge(challengesBySlug.get(key));
  document.querySelector('#review')?.addEventListener('click',()=>{reviewIds=allQuestions.filter(q=>['wrong','seen'].includes(record(q.id).status)).map(q=>q.id);try{sessionStorage.setItem('atlas-review',JSON.stringify(reviewIds));}catch{}location.hash=quizPath('review');});
  window.scrollTo(0,0);main.focus({preventScroll:true});
 }
