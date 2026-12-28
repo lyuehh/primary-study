@@ -48,6 +48,36 @@ body[data-subject=hcl] .page-hero{background:#f5eee2;border-color:#dfcdb7}body[d
 @media(max-width:380px){.subject-volume{grid-template-columns:46px 1fr;gap:12px}.bookplate span{font-size:31px}.shelf-next{gap:6px}.shelf-next>span{padding:2px 7px}}
 @media(max-width:680px){body[data-subject=portal] .head-inner nav{flex-wrap:wrap;justify-content:flex-start;min-width:0}body[data-subject=portal] .head-inner nav a{flex:0 1 auto;padding:5px 8px;font-size:12px}body[data-subject=english] .head-inner nav a,body[data-subject=science] .head-inner nav a{padding:6px 4px;min-width:0}}
 @media(min-width:681px) and (max-width:960px){body:is([data-subject=portal],[data-subject=science],[data-subject=english]) .head-inner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;padding-block:8px}body:is([data-subject=portal],[data-subject=science],[data-subject=english]) .head-inner nav{grid-column:1/-1;grid-row:2;margin:0}body:is([data-subject=portal],[data-subject=science],[data-subject=english]) .head-inner :is(.source-link,.language-picker){grid-row:1}}
+
+.char-versions,.char-grade-nav,.char-controls,.char-paper-tools,.char-lesson-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.char-versions{margin:18px 0;align-items:stretch}
+.char-versions a,.char-grade-nav a{display:block;border:1px solid #cfc4b6;border-radius:8px;padding:9px 16px;color:#654d3f;text-decoration:none}
+.char-versions a{flex:1 1 200px;background:#fffdfa}
+.char-versions span{display:block;font-size:.85em}
+.char-versions [aria-current],.char-grade-nav [aria-current]{background:#685044;color:white;border-color:#685044}
+.char-versions a:hover,.char-grade-nav a:hover{text-decoration:underline}
+.char-grade-nav{gap:6px}.char-grade-nav a{padding:5px 12px}
+.char-controls{justify-content:flex-start}.char-controls label,.char-paper-tools label{font-weight:600}
+.char-controls select{padding:6px 8px;color:inherit;border:1px solid #ae9d89;border-radius:6px;background:white;font:inherit}
+.char-summary caption{text-align:left;padding:0 0 7px;color:var(--muted);font-size:.9em}
+.char-summary th:not(:first-child),.char-summary td{text-align:right;font-variant-numeric:tabular-nums}
+.char-summary tbody th{background:transparent}.char-summary tfoot>*{background:#f4eee4;font-weight:700}
+.char-search .entry{max-width:16em}.char-search ul{padding-left:1.3em;line-height:1.9}
+.char-volume .sect-head a,.char-lesson-head a{font-size:.87em}
+.char-lesson-head{justify-content:space-between}.char-lesson-head h3{margin:0}
+.char-pair{display:flex;gap:14px;flex-wrap:wrap}
+.char-column{padding:12px 14px;flex:1 1 250px;min-width:0;border-left:3px solid #a18362;background:#f8f4ed}
+.char-column[data-char-column=write]{border-color:#779083;background:#f2f5ef}
+.char-lesson .char-pair{margin-top:10px}
+.char-column h4{font-size:.91rem;margin:0}.char-column h4 small{font-weight:400;margin-left:10px;color:var(--muted)}
+.char-column p{font:clamp(1.25rem,2.4vw,1.65rem)/1.85 "Kaiti SC","KaiTi","Songti SC",serif;color:#352c25;letter-spacing:.21em;overflow-wrap:anywhere;margin:3px 0 0}
+.char-paper-tools{margin-bottom:16px}.pen-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px 20px}
+.pen-row{display:flex;break-inside:avoid}.pen-cell{position:relative;display:grid;place-items:center;width:25%;max-width:3.6rem;aspect-ratio:1;border:1px solid #a4998b}
+.pen-cell+.pen-cell{border-left:0}.pen-cell::before,.pen-cell::after{content:"";position:absolute}
+.pen-cell::before{left:0;right:0;top:50%;border-top:1px dashed #cfc6bb}.pen-cell::after{top:0;bottom:0;left:50%;border-left:1px dashed #cfc6bb}
+.pen-cell b{position:relative;z-index:1;color:#332b25;font:clamp(1.5rem,3vw,2.25rem)/1 "Kaiti SC","KaiTi","Songti SC",serif}
+@media(max-width:680px){body[data-subject=hcl] .head-inner nav{flex-wrap:wrap;gap:2px}body[data-subject=hcl] .head-inner nav a{min-width:0;flex:0 1 auto;padding:5px;font-size:12px}.char-versions{gap:6px}.char-versions a{flex-basis:130px;padding:8px}.char-controls{gap:8px}.char-column{flex-basis:100%}}
+@media print{.char-sheet-intro,.char-paper-tools,.char-back,.char-versions,.char-grade-nav,.char-controls,.char-search,.char-lesson-head a,.char-volume .sect-head a{display:none!important}.char-paper.pane{border:0;padding:0;margin:0;break-inside:auto}.pen-rows{grid-template-columns:repeat(3,1fr)}.pen-cell{max-width:12mm}}
 </style>
 </head>
 <body>
@@ -1847,7 +1877,7 @@ function subjectHome(){
 function subjectShell(zone){
  const nav=document.querySelector('.head-inner nav'),source=document.querySelector('.source-link'),picker=document.querySelector('[data-language-picker]');
  const menus=zone==='math'?[['/','shelf','学科首页'],['/math','home','学习地图'],['/exam','exam','PSLE 专区'],['/challenge','challenge','压轴挑战'],['/progress','progress','练习记录']]:
- zone==='hcl'?[['/','shelf','学科首页'],['/hcl','hcl','高华年级'],['/hcl/exam','hcl-exam','模拟试卷'],['/hcl/record','hcl-record','华文记录']]:
+ zone==='hcl'?[['/','shelf','学科首页'],['/hcl','hcl','高华年级'],['/hcl/characters','hcl-characters','生字表'],['/hcl/exam','hcl-exam','模拟试卷'],['/hcl/record','hcl-record','华文记录']]:
  zone==='english'?[['/','shelf','Subjects'],['/english','years','English years'],['/english/exam','exam','Exam practice'],['/english/record','record','My record']]:
  zone==='science'?[['/','shelf','学科首页'],['/science','years','科学年级'],['/science/exam','exam','科学备考'],['/science/record','record','科学记录']]:
  [['/','shelf','学科首页'],['/hcl','hcl','高级华文'],['/math','home','数学'],['/english','english','English'],['/science','science','科学']];
@@ -3236,6 +3266,7 @@ function bindMockBook(){
  book.querySelector('#book-print').onclick=()=>{render();window.print();};
 }
 
+const hclBooks={"2015":[[["第一课","衣一五雨我牙鱼","一五"],["第二课","木八大马土的弟女她爸他不妈你","木八大马土女不"],["第三课","河哭洗喝起立几七哥个和可以去吗","立几七哥个和可去"],["第四课","车巴士字四只子十日尺是读书吃出了","车巴士四只子十日尺了"],["第五课","太阳老师包孩王来好早安午在三半玩","太书包王来早午三半"],["第六课","口目手足舌公头自己走东西要看有狗它","口目手足舌我头自己走"],["第七课","工厂门二人们这里问什么地方妹儿没本","工厂门二人里问方儿本"],["第八课","山石牛羊鸟心耳今天上六点九两下见小","山牛心天上六九下见小"],["第九课","华文那说回家水多少喜欢认也写画话具","文回水少也写画具在"],["第十课","开关扫花还白云学生同习朋友月风电火","开关有白云学生习月火"]],[["第十一课","高很发长左边右中间前面后坐眼睛打球","高发长左右中间面后同坐"],["第十二课","冲凉刷脸用毛巾抹身体到跑房又泡变香","要冲牙东西用毛巾又的你"],["第十三课","双件服条床笔色都放动作快收拾穿事做","双件衣条床是色起放好快"],["第十四课","桌椅兄父母奶会爷姐进就干净谁笑听声","兄父母她会他字们扫地干打"],["第十五课","鸡饭块鸭元肉虫想饿饱歌唱米青菜汤豆","两元吃肉鸟虫妈今吗米青鱼"],["第十六课","最瓜果汁红过飞机让买田怎抱圆拿刀切","果妹姐飞机爸买田抱以它刀"],["第十七课","昨明晚庆祝节爱乐课气台讲故每真因为","昨明节乐老师这气台讲每"],["第十八课","象兔尾猫爪尖物力狮园星期带猩站叫再","爪尖什么动物力园站叫再"],["第十九课","组屋校广场商店常步图游拍皮捉兴戏梯","广公店常弟看到皮兴玩梯"]],[["第一课","裤样合适阿请钱试些现对年级被照顾专","很合适点多朋友校现年还专"],["第二课","新时龙表演候张卡着您给岁业接谢蛋啊","花时龙华张卡拿对说祝您给岁业"],["第三课","主客杯汽片糕把纸忙原草吧定第得非","主客杯汽片把狗羊耳家没草非"],["第四课","棵树排林先直然拉送朵支蓝空绿黄黑路呢","出棵排林先送阳朵支笔红空"],["第五课","音室哪楼旁向办转男运远迷从坡久答已经","请音楼边向办运远从直已经"],["第六课","班应该行桥等停才亮互相美丽极热闹骑","过路行才安亮互相旁美丽跑"],["第七课","茶炒油炸冰温队找座位特别闻味分完懂","奶茶饭豆队位进分完收拾笑"],["第八课","医病护卖教丁种员谈灾灭保坏全抓建住","卖丁种员场谈灾灭坏全抓让住"],["第九课","晴阴冷怕雷闪忘伞刮记急铃响淋湿成共","雷闪电雨伞刮风响服怎淋身体"],["第十课","正网猴采蚂蚁爬池枝跳叶像帮害结甜掉","正网捉采池树枝叶甜饱别喜欢"]],[["第十一课","踢拼跟棋搭宝剪布许折船更追嘻哈感情","踢球图吧石布最跳折纸真更"],["第十二课","叔礼影院提灯入处票厅信封奇怪选活摸","礼做那灯入处厅桌着想选活庆"],["第十三课","平乖聪羽吐参加比赛岛脚丢夜梦围识觉总","平乖猫啊羽吐医爱丢都带觉得护"],["第十四课","亲助争吵抢伤难容易娃能弯晶森漂彩","应该亲班争吵伤桥比能星极加"],["第十五课","苦苗煮较玉道鼠伯拔摘告诉躲泥挖篮","瓜菜汤玉味道伯教香哭告诉帮"],["第十六课","童借次句遍首英语架盒案周末馆满始知指","话借次句首歌就听故事候知架"],["第十七课","市交功操除串笼饼静但光阵群烤肠翅食","前课功游戏操串但晚热闹光声椅"],["第十八课","海餐术国观泳沙捡贝壳区植街整齐离城","术国泥沙捡贝市区房新坡城"],["第十九课","浇桶旧报窗杂志外婆流连考猜摇渴重低","洗旧抹变成冰喝流然渴凉脸低"]],[["第一课","科将当司希望军卫练努愿实篇复取举翻页","当希望为保卫练努愿记总实第举样读"],["第二课","姓陈名胖瘦李矮姨趣意思卷强壮福猪题退","姓陈名胖李懂聪叔意思卷强壮些信定"],["第三课","辆形按盖吸管钟伙伴背颜角睡准改迟惯陪","蓝盒形按钟伙伴背表颜角睡改掉迟陪"],["第四课","化芽细根健康越粗幼摆腿乌龟喊披短蛙","绿化细根越粗找黑尾哪连忙短眼睛孩"],["第五课","展傍逛尝或者脑艺号刚附近付束鲜贴备","参观傍脚或者爷号跟附近付情呢准备"],["第六课","扔错推撞谅弄破系紧突及倒理跌受刻扶","错撞原谅弄破突及倒爬谁跌受扶谢"],["第七课","赶留便赔邻居盆镜溜休息视轻脱鞋搬碰板","赶阿姨留便赔病休息视轻脱搬碰板"],["第八课","盘需硬贺线部涂挂求晒反伸歪乱累汗","彩需块穿圆部接始整齐求重乱汗容易"],["第九课","熊鼻救法竹往升称古官墙沉装量夸神","象鼻河救法停往满升像考答拉船量夸童"]],[["第十课","垃圾引蚊环境脏厕所臭清仔招呼决惊","扔垃圾因引蚊脏臭清周末决摘转离追"],["第十一课","浪费使袋废利瓶箱超品如购尽份","认浪费环袋报瓶箱期桶装超品钱如购"],["第十二课","设计虎各喷岸野踏旗颗印度竖拇谜奋","晶狮虎各海岸骑踏旗弯颗唱贴谜猜奋"],["第十三课","养虾湖狼洞沿滩丛顶必须讨论任务虽仍","养虾湖森熊洞竹沿丛组拍照讨论急忘虽"],["第十四课","滑软灰嘴胡圈喂萝卜散却咬断斤够肚躺慢","兔滑软灰嘴饿喂散步咬断趣挖肚躺慢"],["第十五课","偷堂吓逃痛冒抖蜜蜂假简单忍钻敢","偷窗堂吓腿逃冒冷抖假简单座交作哈"],["第十六课","欺负宠俩舞吹轮数吴代替传念抬","欺负顾俩吹泡结数却识传念敢抬"],["第十七课","裙咖啡藏底失铁金签百消万千减算检查","油咖啡失铁金泳赛试百等题万千检查"]],[["第一课","解内预况众播续剧集精换言投掌疲倦议蹈秘密","闻内外岛众共精忍刚建舞蹈秘密"],["第二课","苹词丸鼓帽套递姑烟棒倾暖示忽灵挤靠撑担","苹词语丸鼓递姑乌紧暖示忽灵挤靠担怕"],["第三课","尊敬辈警察悔脾模型碗吞舍醒睁补谎泪落批评","尊敬辈警察悔脾碗吞迷夜舍睁补街煮泪"],["第四课","值责擦扇归插阅耍劝注证皱眉默由于纷赞","值责食提醒归盘插注证眉静由于净任影难"],["第五课","防针育继烧药澡戴项差闷胆微松勇骗闭哇并","针束室继续药议戴差闷胆痛伸骗闭"],["第六课","夫武族团训迎握励器丰富啦辛弃坚持段登幸享","夫所团训迎励许久丰富军辛苦幸享健康"],["第七课","孕妇厢乘随塑料约歉舅移命终乎滚秩序耐待悄","厢乘劝批评歉馆拼命群摇摆秩序耐抢"],["第八课","危险遵守通规则祸另挥巨困达顺血访标义获扬","通规则祸另解辆司被困顺利血院义勇扬"],["第九课","盲熟民供沟洁饮摊糖厌般其辣橙牌楚依笨而","屋熟居民饮料糖厌炸鸡其指牌楚遍而"]],[["第十课","烦螃蟹粉貌无占柜壶洒拖睬肯敲羞显","洁烦粉管助貌无占耍洒推喊理睬肯显"],["第十一课","曲令枪席秒冠领奖飘此既速奔摔焦亚优秀绩","曲令挥终计达奖级既奔焦切呼取优秀"],["第十二课","鹅南北览烈旅介绍景兵列泉宾朝欣赏纪充","商植南北展览旅景兵阵围微握纪度充"],["第十三课","裂娘拜仙弹钢琴俱承拒绝之挑拆怒剩扛丈柱缩","猴扇领婆男承盆之挑拆怒宝特丈摸言刻"],["第十四课","皂典筷匙拳乒乓厨蕉漫铜巧穷压骂瞪凶怜竟慌欠","典厨蕉蛋糕阅落餐巧穷压骂凶怜竟慌"],["第十五课","春盛秋爽舒夏炎冬寒雪堆寄邮京潮袖季世界导","爽舒炎冬雪堆寄邮票拖鞋湿裤底帽套"],["第十六课","蛇膀颈鹿壁蝴蝶趴绕丑哦释与牢钩蹲侧臂","鸭翅膀速漂趴绕惊奇丑挂与晒蹲侧臂"]],[["第一课","露营探攀岩袜筒止独禁贵竞绑协配咽顿骨际椰昏","露营集袜防止独贵绑冠摔配轮擦狼咽顿感"],["第二课","测确码填格暗距户且隔惨盯疼咳嗽诊降糊瞎抛","案代昏暗脑持户且松盯圈抛害惯"],["第三课","材紫调盐状搅拌锅异盼聚鸦雀犯误似恼慰惜劳","黄紫调剪状炒沉默异聚福似份贺恼慰劳累"],["第四课","捐效类存冻蔬饺酒村私陌井愁撒妻捧缺聊愉邀宁","捐类必须存鲜汁饼私敲烧怪纷溜烟愉宁"],["第五课","程据积逗矛盾遇怨骄傲旺闯珍碎愤严肃促怀疑避","程据测招逗矛盾遇碎愤严肃禁吸辣秒"],["第六课","寻贩银资叠钞币联晨晃稳恐呆傻何阻拦麻诚善良忆","银联系码晨晃退恐飘呆阻拦约麻诚善良忆"],["第七课","洋孔浮肤层厚深浅死泼概喘透抽载涨波激渐悬徘徊","顶浮柱层厚斤深浅死概盖载波激渐巨随依消"],["第八课","陆汉制造迹络未悲弱永曾龄箭寸匆眨输赢省划","汉制造器登未永曾寸输仍赢此省划井乎"],["第九课","增添兰价免订矿扮仗爹杀敌孝乡攻叮狂战败胜雄","增添俱将兰免扮替仗敌孝乡烈叮英雄"]],[["第十课","址痘嘲隐瘾控唠叨碟翼遮夹恶腰酸农惭愧恩拥","线较嘲镜控唠叨段遮盛刷腰农惭愧珍惜拥"],["第十一课","初至零基截限详胸扑扭彼衬衫扣撕肩恨狠","初零基限尽详使胸躲扑扭彼扣恨狠瞪啦"],["第十二课","佳著册滨湾刺巷唯豪宽阔伍斗呈献幕临浸燃缤氛","棒佳著刺唯骄傲盼列演献幕降临缤氛"],["第十三课","录构历史甲产括统亿乙仅叹墨窄派恍悟佩违抗询","骨括世界艺仅官叹窄怀疑派恍悟佩"],["第十四课","勤罗顽偶诗培丙宣倍祈祷混偏烫额委屈涌柔凡恢","勤甲顽乙诗培育犯积倍绩并钻委屈温柔恢复"],["第十五课","栽淡扁乳浓炮否腐烂编闲姿态挺慷慨茂窝幽枯","宽阔淡浓否腐烂闲聊挺慷慨阴悄枯"],["第十六课","滴源粒粮污染谐博繁阶悉迫妙翩夕陶醉惋漠","滴资源翻粒污染谐博匆悲悉迫待春妙盲"],["第十七课","固筑震亡欧洲淹兽击劣祖猎捕棍挡即驾驶","夏搭减亡淹避攻击神寒冻境祖矮挡驾"]],[["第一课","克锻炼验懒惰佛缝逢艳耀托雅扎埋暴挠凭榜","克锻炼梦格懒惰艳弱产坚恶志榜"],["第二课","孙牵德庭拨智础斜蹦迅挽踩蒙眯呀惑讶苍唇","孙牵促庭拨倾斜踩歪眯透换撑"],["第三课","蒸脆煎赠咸粥敏捷堵塞仿例毒财夺劲伟慧","蒸脆烤苗煎酸瘦科模仿除例劲硬伟"],["第四课","珠链货宜质销售损修均匀趟猛扰普俭趁慈祥","珠项链价货宜质修逛趟扰态普趁反"],["第五课","择述式创肥橱虹性锐抵哑贪砸镇锤聋糟捂捞毫","择式创肥谎披性固铃贪财砸捂笨毫即"],["第六课","忠杰江俊帅妒忌谋甘罚延吩咐逼罪催雾绳伏射","抗杰智慧俊帅妒忌够罚罪催埋伏遵"],["第七课","峰暑瀑跨泻欲川脉返坦覆含甚致益治疗疾股厉","季胜跨泻迹返含甚至治疗托股厉"]],[["第八课","幅抄赚局厦贡若置政府忧虑廊吊租津捏掏栏杆妖冤枉娱","幅抄赚印贡置忧虑篮吩咐摊津邻扁厕古"],["第九课","筝吉皇帝饰舟腾宫荒辜遭残副执爆权允毁汪缓筋挣吼晕","筝族壁裂遭残副爆允暴筋疲挣扎"],["第十课","籍版社章朗译徒魔鬼申贫余饥踮贯惧滋暂诱捣端浑","介绍录页篇章败鬼申获贫余柜算贯糟暂"],["第十一课","罩技搜索航幻砖咦逐瞧窃舔胀揉垂丧丝恰触荡储","隐眨堵塞幻魔瞧尝胀确垂丧丝荡"],["第十二课","毕届恳仪奏诵馨嘱键羡慕彻研究碌痕稍召唤途恒孤寂寞","毕恳邀钢琴务绝彻验稍怨弃途废守"]]],"2024":[[["第一课","衣鱼雨一二五耳牙口人","一二五口人"],["第二课","木土马八巴你我也他弟不爸她妈的父母女儿","木土马八也不女儿"],["第三课","力河禾立米合气和哥几七了个句可以吗去","力禾立几七个可去"],["第四课","日石子字车四十士只把尺是书出自己它吃","日石子车四十巴士只尺"],["第五课","山羊毛草太阳王三伞包老师早安半午奶玩具","山羊毛王三书包早午"],["第六课","鸟竹田苗象家刀网在里上下大小来哭笑男爷姐","竹田刀网在上下大小来"],["第七课","果开瓜火花叶面关朵两片画笔长广多少床","开火花面关两长广多少"],["第八课","目舌手足本工厂走跑飞妹门看见问又头们身体","目手本工走飞门见又头"],["第九课","牛井虫弓贝心豆六支条九粒今什么华文点说语","牛井虫贝六支九什么文"],["第十课","月天地风雷电水寸方正反白好坏对古旧有没云","月天水寸方正反白古云"]],[["第十一课","甲丁前后左右中间边同学朋友坐高发直起回周末","后左右中间的同学朋友坐画回"],["第十二课","鸡饭鸭元饿饱饼干狗喜欢肉猫采歌唱青菜汤蛋香","半元吃干肉鱼妈今米青豆香"],["第十三课","用刷巾抹洗要脸放冲凉东西到先请很泡变谢","用牙巾以要冲凉东西雨说先点"],["第十四课","这双袜那皮鞋件服被还色红都动作快收拾穿事做","是皮衣和里还色红自己起好"],["第十五课","甜苦臭生重喝甘汁买斤串弯选最抱怎拿办法圆切","生果汁买斤它抱拿办法圆看"],["第十六课","扫户桌椅兄房阿叔会写啊完业躲进净谁打听声","扫地兄父母她他会你们爸打"],["第十七课","昨晚星明庆祝节爱给国乐课台讲故每童因为","昨明节给快乐没有这老师每"],["第十八课","兔尾短眼睛爪尖物虎狮园期带黑站叫认话再孩","爪尖动物气园玩我弟妹站叫再"],["第十九课","组屋公校场商店梯扶常球步图习伙伴游拍兴戏","公校姐常球跑步哥习到高兴心"]],[["第一课","外美丑新卖加亲过现些适试年读级班折帮专助","外丑加亲现合很出对年专听"],["第二课","吉利岁平余全除贴福时表演舞龙婆拜着您接卷真","新吉岁平全家时龙祝您身体业真"],["第三课","碗盘叉筷杯壶客送主递汽忙骨伸尝原各定第捉非","杯送主汽把请耳舌各爱草第非"],["第四课","棵树剪排林形角然拉森从众颜共页空彩蓝绿黄想","棵树排片林角共页空太阳朵笔"],["第五课","音室哪顶楼术旁向就往转操运路远迷坡久答已经","音边向足往运奶远从直笑已经"],["第六课","骑脚踏应该行桥等停才灯亮邻居互相光照丽极","行才灯亮互相安旁光美丽想"],["第七课","茶糖炒油炸冰温咖啡队找座位特别餐闻味食分懂","茶饭队找位星期进分完收拾"],["第八课","医病护顾贩教种姨员消防灾灭保抓怕建住","爷卖教种员发灭坏都抓怕房住"],["第九课","阴晴湿冷热暗乌闪刮记得窗忘急铃响摸淋呢","冷乌电闪风刮带伞放急问孩忘记"],["第十课","蚂蚁爬蜜蜂丛池枝跳清蛙害情让像窝结掉泥成","爬枝跳眼睛鸟叶帮捉甜喜欢"]],[["第十一课","纸机块跟棋搭积布娃吧器许绳捏拼船更鹰追","过机吗块跟娃吧最图象更鸡"],["第十二课","永轻命百健康幸愿吹糕首张卡影票礼厅奇怪活宝","永百健康吹张卡礼桌写些宝"],["第十三课","澡睡觉羽乖总聪金漂吐宠岛欺负丢梦围迎识醒","猫狗总医丢晚梦那兔觉得前"],["第十四课","难易粗细抢推讨厌争吵弄破撞倒伤容能晶道虹","难易争吵应该伤容能呢作脸"],["第十五课","茄紫番芽扁玉比伯萝卜煮鼠或者猪拔摘挖考根实","黄菜扁瓜比汤就拔哭黑考"],["第十六课","持静绘趣借次英遍架箱盒案附近满始样候知指","声话借次首英讲故事样具知道"],["第十七课","逛夜市烤肠翅射碰饮料踢筝但闹摊阵引群套圈","夜市烤炸踢楼静热闹颜椅"],["第十八课","馆院植海岸参观野泳沙捡壳区处街整齐离城","海参观国游泳区处净坡"],["第十九课","浇桶厕所告诉珍惜滴约浪费流连线断猜摇渴低","洗告诉活约喝婆连忙猜渴重"]],[["第一课","斗赶功科将当司希望军卫练努篇复交举翻","功当希望成为练努愿实课做交举件读遍"],["第二课","陈胡李吴言姓名胖瘦矮意思姑谈题退信","双姓名胖懂聪意思卷因语奇怪信定"],["第三课","陪装辆单超按盖吸管弹钟背粉状准改迟惯","蓝床按盖钟伙伴背表响睡改掉迟字陪"],["第四课","内入由浅深窄宽化越幼死摆腿嘴喊披露肚","变短绿化细根越着尾条阿姨哪喊服肚"],["第五课","脑展旅艺傍报杂志号刚付钱束鲜提备","脑食彩傍脚或者特别号附近付钱情准备"],["第六课","软硬松紧失错误扔谅系突及理赛跌受刻","错推撞原谅弄破像及倒谁跌受扶谢"],["第七课","碎赔留便盆歉堂溜踩镜休息视脱搬板灵","赔留便堂镜病休息视轻脱路搬碰灵"],["第八课","需贺部涂洞吊笼挂裙裤求较晒歪乱累汗塞","纸部接穿然台客厅始整齐让乱累汗"],["第九课","熊坑鼻救猴竿篮喷升称官墙沉量夸神","鼻伸河救篮停满升题答拉船量夸童"]],[["第十课","垃圾蚊鸦随痰环境厨脏橱仔招决惊缩","扔垃圾保持卫护脏周末仔啊决惊转怎追"],["第十一课","袋代替塑刹使废瓶并洋品责任如尽份","环袋装报组屋场辆浪费所品认如尽份"],["第十二课","设计旗颗世界族印度夹其竖拇谜团奋","晶狮虎旗世界华庆指弯颗座唱歌贴奋"],["第十三课","养虾湖狐狸狼猩沿滩封必须论领务虽仍","养虾森洞桥沿沙滩拍照讨论漂虽但仍"],["第十四课","假强弱吞慢懒咸淡滑灰散耍笨滚咬够躺","假硬软慢苦灰嘴饿饱熊笨滚咬趣懒躺"],["第十五课","偷吓逃痛冒抖敢钻怀朱简漫忍哈哎呀","偷室吓逃痛冒抖敢班简单漫忍哈挖钻"],["第十六课","无终蛇途勤俩轮钓数却念传感抬于","蛇俩舞泡结数圈却识代替低抬终于"],["第十七课","农夫劳渔仙捞精铁银牌签万千减算检查","捞摘失金银试消等案万千减刻检查感"]]]};
 const languageKey='sg-math-atlas-language';
 let language='zh-Hans';
 try{if(localStorage.getItem(languageKey)==='en')language='en';}catch{}
@@ -3333,6 +3364,7 @@ function hclRows(units){
 function hclHome(){
  return hclTrail()+head('语文研习册　／　按年级学习','高级华文','先读或听一份材料，再用自己的话回应。从小一的完整句，到小六有证据的阅读答案和有转折的记叙文。',['纯中文','小一至小六','原创练习'])+
  `<section class="collection"><div class="sect-head"><div><div class="over">第一辑　／　分级研习</div><h2>选择年级</h2></div></div><div class="grade-grid">${hclYears.map(([label,title,desc],index)=>`<a class="grade-card hcl-card" href="${hclPath('year',String(index+1))}"><span class="over">${label} · ${index<4?'奠基阶段':'定向阶段'}</span><h3>${title}</h3><p>${desc}</p><div class="card-end"><span class="meta">${hclGroup(index+1).length} 组专题 · ${hclGroup(index+1).flatMap(unit=>unit.tasks).length} 项任务</span>${icon('arrow')}</div></a>`).join('')}</div></section>
+ <section class="strip hcl-strip"><div><div class="over">分级字库　／　《欢乐伙伴》</div><h3>这个字，哪一课认？哪一课写？</h3><p>按年级、上下册和课次查两栏生字，也可以单独找一个字、打印本课练写纸。</p></div>${link('#/hcl/characters','打开分级生字表','primary','arrow')}</section>
  <section class="strip hcl-strip"><div><div class="over">第二辑　／　小六离校考试</div><h3>从综合填空，到写完一个故事</h3><p>依高级华文科目 0015 的两卷蓝图练习。日常听说活动不列为这两卷的考试项目。</p></div>${link('#/hcl/exam','进入模拟卷','primary','arrow')}</section>
  <section class="pane"><h2>先看读本，再看练习</h2><p>每个专题都附材料、作答要求和解析。客观题可即时核对；阅读问答、作文和口语任务重在表达，用参考答案与要点自评，不以字句相同作为答对的条件。</p><div class="actions">${link('#/hcl/sources','课标与选题依据')}${link('#/hcl/record','我的华文记录')}</div></section>`;
 }
@@ -3340,8 +3372,8 @@ function hclYearPage(year){
  const [label,title,desc,aims]=hclYears[year-1],group=hclGroup(year);
  return hclTrail([label])+head(`${label}　／　${year<=4?'奠基阶段':'定向阶段'}`,title,desc)+
  `<section class="pane"><h2>本年级怎样练</h2><p>${aims}</p><p class="notice">这是本站的分年级练习安排，不是逐课必考清单。课标按阶段递进：${year<=4?'小一至小四着重聆听、说话、口语互动、识字与写字，并发展基础阅读与写话、写段。':'小五至小六综合各项语言技能，着重阅读、写作与书面互动。'}低年级留言属有支架的写话或延伸活动。</p><p class="notice">以 2026 学年为例，本年级参照${year<=3?'2024':'2015'}版；2024 版在${2023+year}年实施到${label}。${link('#/hcl/sources','核对课标与字量')}</p></section>
- <section class="collection"><div class="sect-head"><h2>本年级专题</h2><span class="meta">学、练、核对</span></div>${hclRows(group)}</section>
- <aside class="strip"><div><strong>识读字和识写字分别查</strong><p>先在字表找到本学期的课次，再看属于识读栏还是识写栏。下列链接按2026学年选用相应版本。</p></div><div>${outer(hclSources[year<=3?'chars24':'chars15']+'#page='+(year*2-1),label+'上册字表')}<br>${outer(hclSources[year<=3?'chars24':'chars15']+'#page='+(year*2),label+'下册字表')}</div></aside>`;
+ <aside class="strip"><div><strong>${label}识读字与识写字</strong><p>两册生字逐课列出，可查字或打印练写纸。入口按 2026 学年选版；也可按课本自行切换。</p></div>${link(hclCharUrl(year<=3?'2024':'2015',year),'打开'+label+'生字表','primary','arrow')}</aside>
+ <section class="collection"><div class="sect-head"><h2>本年级专题</h2><span class="meta">学、练、核对</span></div>${hclRows(group)}</section>`;
 }
 function hclExam(form='a'){
  return hclTrail(['模拟试卷'])+head('小六离校考试　／　高级华文 0015','原创模拟试卷','对应考试局列入 2026 年考试目录的高级华文说明（文件注明自 2017 年起考试）。练习材料全部原创，不是历年全国试卷。',['两份笔试','总分100分','合计130分钟'])+
@@ -3358,7 +3390,7 @@ function hclSourcesPage(){
  `<section class="pane"><h2>先按入学届别选课标</h2><p>2024 版从 2024 年小一开始，每年推高一个年级：小一 2024、小二 2025、小三 2026、小四 2027、小五 2028、小六 2029。因此，以 2026 年为例，小一至小三对照新版，小四至小六仍对照 2015 版。不能把 2024 版当作 2026 年小六已经全面实行的版本。</p>
  <ul class="linklist"><li>${outer(hclSources.old,'教育部《小学华文课程标准》2015')}：印刷页11–14看课程架构，15–26看分项目标；第20和22页分别列识字、写字要求。</li><li>${outer(hclSources.current,'教育部《小学华文课程标准》2024')}：印刷页14–19看架构，20–32看分项目标，34看实施时间。文件阅读器页码比这几页的印刷页码大2。</li><li>${outer(hclSources.exam,'考试局：高级华文 0015')}：2026 年目录文件，第1页为考试目标，第2–3页为卷别和蓝图。未来考生应核对报考年度的考试说明。</li><li>${outer(hclSources.prelim,'2024 年英华小学小六高华预考卷二')}：校内模拟／预考材料，非全国真题；第三方收录，不作为课标依据。</li></ul></section>
  <section class="pane"><h2>高级华文字量：认得与会写不是同一件事</h2><p>下表按两个版本表格中“高级华文”的着色栏读取，列的是阶段水平，不能相加，也不是本网站收录的字数。认读要联系形、音、义；能打字不等于能按笔顺手写。</p><div class="tablewrap"><table class="spec"><tr><th>阶段</th><th>2015版辨识</th><th>2024版辨识</th><th>两版书写</th></tr><tr><td>小一、小二</td><td>600–650字</td><td>700–750字</td><td>400–450字</td></tr><tr><td>小三、小四</td><td>1200–1300字</td><td>1300–1350字</td><td>950–1000字</td></tr><tr><td>小五、小六</td><td>1800–1900字</td><td>1800–1900字</td><td>1400–1500字</td></tr></table></div>
- <p class="notice">直接对照：${outer(hclSources.old+'#page=20','2015 阅读表')}、${outer(hclSources.old+'#page=22','2015 写作表')}、${outer(hclSources.current+'#page=28','2024 阅读表')}、${outer(hclSources.current+'#page=30','2024 写作表')}。</p><p>按课次查字：${outer(hclSources.chars15,'《欢乐伙伴》高级华文生字表（小一至小六）')}；${outer(hclSources.chars24,'《欢乐伙伴2.0》高级华文生字表（所链版本为小一至小三）')}。字表是查核资源，不是本站练习已经逐字覆盖的声明。</p></section>
+ <p class="notice">直接对照：${outer(hclSources.old+'#page=20','2015 阅读表')}、${outer(hclSources.old+'#page=22','2015 写作表')}、${outer(hclSources.current+'#page=28','2024 阅读表')}、${outer(hclSources.current+'#page=30','2024 写作表')}。</p><p>打开<a href="#/hcl/characters">本站分级生字表</a>，可以离线查到原表每一课的两栏。来源：${outer(hclSources.chars15,'《欢乐伙伴》高级华文生字表（小一至小六）')}；${outer(hclSources.chars24,'《欢乐伙伴2.0》高级华文生字表（小一至小三）')}。收录字表不等于每个字都是单独的计分题。</p></section>
  <section class="pane"><h2>把六项能力放回学习情境</h2><div class="tablewrap"><table class="spec"><tr><th>能力</th><th>观察什么</th><th>练习示例</th></tr>${[
  ['聆听','听取、辨别、推断信息；听清指示及改变。','2-ears','变更集合地点'],
  ['说话','发音与语气合适，有条理地叙述、说明或发表看法。','3-ears','转述访谈'],
@@ -3430,6 +3462,7 @@ function hclRecordPage(){
 function hclRoute(area,key){
  const bad=()=>({view:hclTrail(['未找到'])+head('高级华文','没有找到这一页','请返回华文年级目录。')+link('#/hcl','返回高级华文'),title:'未找到'});
  if(!area&&!key)return {view:hclHome(),title:'高级华文'};
+ if(area==='characters')return hclCharactersRoute(key)||bad();
  if(area==='year'&&/^[1-6]$/.test(key||''))return {view:hclYearPage(Number(key)),title:hclYears[Number(key)-1][0]+'高级华文'};
  if(area==='unit'&&hclByUnit.has(key)){const unit=hclByUnit.get(key);return {view:hclUnitPage(unit),title:unit.title,unit};}
  if(area==='task'&&hclByTask.has(key)){const {unit,task}=hclByTask.get(key);return {view:hclTaskPage(unit,task),title:unit.title,task,unit};}
@@ -3437,6 +3470,101 @@ function hclRoute(area,key){
  if(!key&&area==='record')return {view:hclRecordPage(),title:'华文记录'};
  if(!key&&area==='sources')return {view:hclSourcesPage(),title:'高华课标与资料'};
  return bad();
+}
+
+const hclEditions={
+ '2015':{title:'欢乐伙伴',scope:'小一至小六',source:hclSources.chars15},
+ '2024':{title:'欢乐伙伴 2.0',scope:'小一至小三',source:hclSources.chars24}
+};
+const hclCharUrl=(edition,grade,number)=>hclPath('characters',[edition,grade,number].filter(Boolean).join('-'));
+const hclCharYear=grade=>hclYears[grade-1][0];
+const hclCharVolumes=['上册','下册'];
+const hclCharIndex=Object.fromEntries(Object.entries(hclBooks).map(([edition,pages])=>[edition,
+ pages.flatMap((rows,page)=>rows.map(([label,read,write],offset)=>({
+  grade:Math.floor(page/2)+1,volume:page%2,page:page+1,number:offset+1+(page%2?pages[page-1].length:0),label,read,write
+ })))
+]));
+const hclCharCount=(lessons,field)=>new Set(lessons.map(lesson=>lesson[field]).join('')).size;
+const hclCharYearCount=edition=>hclBooks[edition].length/2;
+const hclCharGrades=(edition,grade)=>hclCharIndex[edition].filter(lesson=>lesson.grade===grade);
+
+function hclCharVersions(edition,grade){
+ return `<nav class="char-versions" aria-label="选择字表版本">${Object.entries(hclEditions).map(([key,book])=>
+  `<a href="${hclCharUrl(key,grade<=hclCharYearCount(key)?grade:0)}"${key===edition?' aria-current="true"':''}><strong>${key} 版 · ${book.title}</strong><span>${book.scope}</span></a>`).join('')}</nav>`;
+}
+function hclCharSearch(edition){
+ return `<section class="pane char-search" data-char-edition="${edition}"><h2><label for="char-query">按字查课次</label></h2>
+ <p id="char-hint">输入一个汉字，分别查它在哪一课认、哪一课写。查找范围：${edition} 版${hclEditions[edition].scope}。</p>
+ <input id="char-query" class="entry" type="search" placeholder="例如：鱼" aria-describedby="char-hint" autocomplete="off">
+ <div id="char-results" aria-live="polite" aria-atomic="true"></div></section>`;
+}
+function hclCharSearchResult(edition,query){
+ if(!query)return '';
+ if(!/^\p{Script=Han}$/u.test(query))return '<p>请一次输入一个汉字，不加拼音或标点。</p>';
+ const source=hclCharIndex[edition];
+ const items=[['识读',source.find(lesson=>lesson.read.includes(query))],['识写',source.find(lesson=>lesson.write.includes(query))]];
+ return `<p><strong>「${html(query)}」</strong> · ${edition} 版</p><ul>${items.map(([skill,lesson])=>`<li><b>${skill}</b>：${lesson?
+  `<a href="${hclCharUrl(edition,lesson.grade,lesson.number)}">${hclCharYear(lesson.grade)}${hclCharVolumes[lesson.volume]} · ${lesson.label}</a>`:'本版已收录的这一栏没有列出'}</li>`).join('')}</ul>`;
+}
+function hclCharCatalog(edition){
+ const book=hclEditions[edition],lessons=hclCharIndex[edition];
+ return hclTrail(['分级生字表'])+head('高级华文　／　识字与写字','分级生字表','先看课本封面选版本，再选年级。每一课都按教育部字表原有的两栏排列：识读字要认得，识写字还要能动笔写。')+
+ hclCharVersions(edition,0)+`<section class="pane"><div class="over">${edition} 版　／　${book.scope}</div><h2>《${book.title}》年级目录</h2>
+ <p>${edition==='2015'?'这是六个年级的完整字表。小六结束时，课标的累计目标是辨识 1800–1900 字、书写 1400–1500 字；下表列的是生字表实际字数。':'本版所据的教育部字表只列到小三。这里不以旧版补写新版小四至小六，也不把前三年的字数当作毕业要求。'}</p>
+ <div class="tablewrap"><table class="spec char-summary"><caption>按栏统计，同一字可分别计入识读与识写，两栏不相加。</caption><thead><tr><th scope="col">年级</th><th scope="col">课数</th><th scope="col">识读字</th><th scope="col">识写字</th></tr></thead><tbody>
+ ${Array.from({length:hclCharYearCount(edition)},(_,index)=>{
+  const grade=index+1,rows=hclCharGrades(edition,grade);return `<tr><th scope="row"><a aria-label="查看${hclCharYear(grade)}生字表" href="${hclCharUrl(edition,grade)}">${hclCharYear(grade)} →</a></th><td>${rows.length}</td><td>${hclCharCount(rows,'read')}</td><td>${hclCharCount(rows,'write')}</td></tr>`;
+ }).join('')}</tbody><tfoot><tr><th scope="row">合计</th><td>${lessons.length}</td><td>${hclCharCount(lessons,'read')}</td><td>${hclCharCount(lessons,'write')}</td></tr></tfoot></table></div>
+ <p class="notice">按教材版本分册，而不是按考试年份混编。${outer(book.source,'对照教育部原字表')} · <a href="#/hcl/sources">查课程标准与实施届别</a></p></section>`+hclCharSearch(edition);
+}
+function hclCharPair(lesson){
+ return `<div class="char-pair">${[['read','识读字'],['write','识写字']].map(([field,label])=>`<div class="char-column" data-char-column="${field}"><h4>${label}<small>${lesson[field].length} 字</small></h4><p>${lesson[field]}</p></div>`).join('')}</div>`;
+}
+function hclCharGradePage(edition,grade){
+ const year=hclCharYear(grade),book=hclEditions[edition],lessons=hclCharGrades(edition,grade);
+ return hclTrail(['分级生字表',hclCharUrl(edition)],[year])+head(`${edition} 版　／　《${book.title}》`,year+'生字表',`本年级上下册共 ${lessons.length} 课，识读 ${hclCharCount(lessons,'read')} 字，识写 ${hclCharCount(lessons,'write')} 字。认和写有时安排在不同课，两栏按原表保留。`)+
+ hclCharVersions(edition,grade)+`<nav class="char-grade-nav" aria-label="本版年级">${Array.from({length:hclCharYearCount(edition)},(_,index)=>`<a href="${hclCharUrl(edition,index+1)}"${index+1===grade?' aria-current="page"':''}>${hclCharYear(index+1)}</a>`).join('')}<a href="${hclCharUrl(edition)}">年级总表</a></nav>
+ <section class="pane char-controls" aria-label="筛选字表"><label>选择分册 <select id="char-volume"><option value="all">上下册</option><option value="0">上册</option><option value="1">下册</option></select></label><label>显示字栏 <select id="char-field"><option value="all">识读和识写</option><option value="read">只看识读字</option><option value="write">只看识写字</option></select></label></section>
+ ${hclCharVolumes.map((volume,index)=>`<section class="collection char-volume" data-char-volume="${index}"><div class="sect-head"><h2>${year}${volume}</h2>${outer(book.source+'#page='+((grade-1)*2+index+1),'对照本册原表')}</div>${lessons.filter(lesson=>lesson.volume===index).map(lesson=>`<article class="pane char-lesson"><div class="char-lesson-head"><h3>${lesson.label}</h3><a href="${hclCharUrl(edition,grade,lesson.number)}" aria-label="${lesson.label}单课练写纸">单课练写纸 →</a></div>${hclCharPair(lesson)}</article>`).join('')}</section>`).join('')}`+hclCharSearch(edition);
+}
+function hclCharWorksheet(edition,lesson){
+ const {grade,volume,label,write}=lesson,year=hclCharYear(grade),book=hclEditions[edition];
+ const caption=`${edition} 版《${book.title}》 · ${year}${hclCharVolumes[volume]} · ${label}`;
+ return `<div class="char-sheet-intro">${hclTrail(['分级生字表',hclCharUrl(edition)],[year+'生字表',hclCharUrl(edition,grade)],[label])}
+ ${head(caption,'单课练写纸','先认读本课的字，再读范字、组个词。动笔时先照样写一个，再遮住范字自己写，最后打开范字逐笔核对。')}
+ <section class="pane">${hclCharPair(lesson)}</section></div>
+ <section class="pane char-paper"><div class="over">${caption}</div><h2>识写练习 · ${write.length} 字</h2>
+ <div class="char-paper-tools"><label><input type="checkbox" id="char-cover"> 遮住格中的范字</label><button type="button" id="char-print" class="btn">打印练写纸</button></div>
+ <div class="pen-rows">${[...write].map(char=>`<div class="pen-row"><span class="pen-cell"><b>${char}</b></span>${'<span class="pen-cell" aria-hidden="true"></span>'.repeat(3)}</div>`).join('')}</div></section>
+ <div class="actions char-back">${link(hclCharUrl(edition,grade),'返回'+year+'生字表')}${outer(book.source+'#page='+lesson.page,'对照本课出处')}</div>`;
+}
+function hclCharactersRoute(key){
+ const match=/^(2015|2024)(?:-([1-6])(?:-([1-9]\d?))?)?$/.exec(key||'2015');
+ if(!match)return null;
+ const [,edition,gradeText,numberText]=match,grade=Number(gradeText);
+ if(!gradeText)return {view:hclCharCatalog(edition),title:edition+' 版分级生字表',characters:true};
+ if(grade>hclCharYearCount(edition))return null;
+ if(!numberText)return {view:hclCharGradePage(edition,grade),title:hclCharYear(grade)+'生字表',characters:true};
+ const lesson=hclCharGrades(edition,grade).find(row=>row.number===Number(numberText));
+ return lesson?{view:hclCharWorksheet(edition,lesson),title:hclCharYear(grade)+lesson.label+'练写纸',characters:true}:null;
+}
+function bindHclCharacters(){
+ const search=document.querySelector('.char-search');
+ if(search){
+  const query=search.querySelector('input'),result=search.querySelector('#char-results');
+  const refresh=()=>{result.innerHTML=hclCharSearchResult(search.dataset.charEdition,query.value.trim());};
+  query.addEventListener('input',event=>{if(!event.isComposing)refresh();});query.addEventListener('compositionend',refresh);
+ }
+ document.querySelector('#char-volume')?.addEventListener('change',event=>{
+  for(const section of document.querySelectorAll('[data-char-volume]'))section.hidden=event.target.value!=='all'&&section.dataset.charVolume!==event.target.value;
+ });
+ document.querySelector('#char-field')?.addEventListener('change',event=>{
+  for(const column of document.querySelectorAll('[data-char-column]'))column.hidden=event.target.value!=='all'&&column.dataset.charColumn!==event.target.value;
+ });
+ document.querySelector('#char-cover')?.addEventListener('change',event=>{
+  for(const sample of document.querySelectorAll('.pen-cell b'))sample.hidden=event.target.checked;
+ });
+ document.querySelector('#char-print')?.addEventListener('click',()=>window.print());
 }
 
 function studioDiagram(unit){
@@ -3854,7 +3982,7 @@ function router(){
  subjectShell(zone);
  let view='',nav='home',title='学习地图',chinesePage,studioPage;
  if(zone==='portal'){view=subjectHome();title='新加坡小学学习题库';nav='shelf';}
- else if(zone==='hcl'){chinesePage=hclRoute(key,step);view=chinesePage.view;title=chinesePage.title;nav=key==='exam'||chinesePage.unit?.year===0?'hcl-exam':key==='record'?'hcl-record':key==='sources'?'':'hcl';}
+ else if(zone==='hcl'){chinesePage=hclRoute(key,step);view=chinesePage.view;title=chinesePage.title;nav=chinesePage.characters?'hcl-characters':key==='exam'||chinesePage.unit?.year===0?'hcl-exam':key==='record'?'hcl-record':key==='sources'?'':'hcl';}
  else if(zone==='english'||zone==='science'){studioPage=studioRoute(zone,key,step);({view,title,nav}=studioPage);}
  else if(route==='math')view=home();
  else if(route==='grade'&&Object.hasOwn(grades,key)){view=gradePage(key);title=gradeName(key);}
@@ -3871,7 +3999,7 @@ function router(){
  document.querySelectorAll('[data-nav]').forEach(anchor=>{if(anchor.dataset.nav===nav)anchor.setAttribute('aria-current','page');else anchor.removeAttribute('aria-current');});
  if(route==='practice')bindPractice(key,Number(step||1)-1);
  if(route==='challenge'&&challengesBySlug.has(key))bindChallenge(challengesBySlug.get(key));
- if(chinesePage){bindHclAudio(chinesePage.unit);if(chinesePage.task)bindHclTask(chinesePage.task);}
+ if(chinesePage){bindHclAudio(chinesePage.unit);if(chinesePage.task)bindHclTask(chinesePage.task);if(chinesePage.characters)bindHclCharacters();}
  if(studioPage)bindStudio(studioPage);
  bindMockBook();
  document.querySelector('#review')?.addEventListener('click',()=>{reviewIds=allQuestions.filter(q=>['wrong','seen'].includes(record(q.id).status)).map(q=>q.id);try{sessionStorage.setItem('atlas-review',JSON.stringify(reviewIds));}catch{}location.hash=quizPath('review');});

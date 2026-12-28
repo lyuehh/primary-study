@@ -42,7 +42,7 @@ function subjectHome(){
 function subjectShell(zone){
  const nav=document.querySelector('.head-inner nav'),source=document.querySelector('.source-link'),picker=document.querySelector('[data-language-picker]');
  const menus=zone==='math'?[['/','shelf','学科首页'],['/math','home','学习地图'],['/exam','exam','PSLE 专区'],['/challenge','challenge','压轴挑战'],['/progress','progress','练习记录']]:
- zone==='hcl'?[['/','shelf','学科首页'],['/hcl','hcl','高华年级'],['/hcl/exam','hcl-exam','模拟试卷'],['/hcl/record','hcl-record','华文记录']]:
+ zone==='hcl'?[['/','shelf','学科首页'],['/hcl','hcl','高华年级'],['/hcl/characters','hcl-characters','生字表'],['/hcl/exam','hcl-exam','模拟试卷'],['/hcl/record','hcl-record','华文记录']]:
  zone==='english'?[['/','shelf','Subjects'],['/english','years','English years'],['/english/exam','exam','Exam practice'],['/english/record','record','My record']]:
  zone==='science'?[['/','shelf','学科首页'],['/science','years','科学年级'],['/science/exam','exam','科学备考'],['/science/record','record','科学记录']]:
  [['/','shelf','学科首页'],['/hcl','hcl','高级华文'],['/math','home','数学'],['/english','english','English'],['/science','science','科学']];

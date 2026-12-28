@@ -1,0 +1,29 @@
+.char-versions,.char-grade-nav,.char-controls,.char-paper-tools,.char-lesson-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.char-versions{margin:18px 0;align-items:stretch}
+.char-versions a,.char-grade-nav a{display:block;border:1px solid #cfc4b6;border-radius:8px;padding:9px 16px;color:#654d3f;text-decoration:none}
+.char-versions a{flex:1 1 200px;background:#fffdfa}
+.char-versions span{display:block;font-size:.85em}
+.char-versions [aria-current],.char-grade-nav [aria-current]{background:#685044;color:white;border-color:#685044}
+.char-versions a:hover,.char-grade-nav a:hover{text-decoration:underline}
+.char-grade-nav{gap:6px}.char-grade-nav a{padding:5px 12px}
+.char-controls{justify-content:flex-start}.char-controls label,.char-paper-tools label{font-weight:600}
+.char-controls select{padding:6px 8px;color:inherit;border:1px solid #ae9d89;border-radius:6px;background:white;font:inherit}
+.char-summary caption{text-align:left;padding:0 0 7px;color:var(--muted);font-size:.9em}
+.char-summary th:not(:first-child),.char-summary td{text-align:right;font-variant-numeric:tabular-nums}
+.char-summary tbody th{background:transparent}.char-summary tfoot>*{background:#f4eee4;font-weight:700}
+.char-search .entry{max-width:16em}.char-search ul{padding-left:1.3em;line-height:1.9}
+.char-volume .sect-head a,.char-lesson-head a{font-size:.87em}
+.char-lesson-head{justify-content:space-between}.char-lesson-head h3{margin:0}
+.char-pair{display:flex;gap:14px;flex-wrap:wrap}
+.char-column{padding:12px 14px;flex:1 1 250px;min-width:0;border-left:3px solid #a18362;background:#f8f4ed}
+.char-column[data-char-column=write]{border-color:#779083;background:#f2f5ef}
+.char-lesson .char-pair{margin-top:10px}
+.char-column h4{font-size:.91rem;margin:0}.char-column h4 small{font-weight:400;margin-left:10px;color:var(--muted)}
+.char-column p{font:clamp(1.25rem,2.4vw,1.65rem)/1.85 "Kaiti SC","KaiTi","Songti SC",serif;color:#352c25;letter-spacing:.21em;overflow-wrap:anywhere;margin:3px 0 0}
+.char-paper-tools{margin-bottom:16px}.pen-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px 20px}
+.pen-row{display:flex;break-inside:avoid}.pen-cell{position:relative;display:grid;place-items:center;width:25%;max-width:3.6rem;aspect-ratio:1;border:1px solid #a4998b}
+.pen-cell+.pen-cell{border-left:0}.pen-cell::before,.pen-cell::after{content:"";position:absolute}
+.pen-cell::before{left:0;right:0;top:50%;border-top:1px dashed #cfc6bb}.pen-cell::after{top:0;bottom:0;left:50%;border-left:1px dashed #cfc6bb}
+.pen-cell b{position:relative;z-index:1;color:#332b25;font:clamp(1.5rem,3vw,2.25rem)/1 "Kaiti SC","KaiTi","Songti SC",serif}
+@media(max-width:680px){body[data-subject=hcl] .head-inner nav{flex-wrap:wrap;gap:2px}body[data-subject=hcl] .head-inner nav a{min-width:0;flex:0 1 auto;padding:5px;font-size:12px}.char-versions{gap:6px}.char-versions a{flex-basis:130px;padding:8px}.char-controls{gap:8px}.char-column{flex-basis:100%}}
+@media print{.char-sheet-intro,.char-paper-tools,.char-back,.char-versions,.char-grade-nav,.char-controls,.char-search,.char-lesson-head a,.char-volume .sect-head a{display:none!important}.char-paper.pane{border:0;padding:0;margin:0;break-inside:auto}.pen-rows{grid-template-columns:repeat(3,1fr)}.pen-cell{max-width:12mm}}

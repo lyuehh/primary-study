@@ -1,6 +1,25 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
 const read=name=>readFileSync(new URL('./src/'+name,import.meta.url),'utf8');
+const hclBooks=JSON.parse(read('hcl-characters.json'));
+for(const [edition,inventory] of Object.entries({
+ 2015:[[19,306,187],[19,324,243],[17,282,270],[16,307,260],[17,346,286],[12,250,179]],
+ 2024:[[19,364,202],[19,382,233],[17,285,269]]
+})){
+ const pages=hclBooks[edition];
+ if(pages.length!==inventory.length*2)throw Error('Incomplete character list: '+edition);
+ const reading=new Set(),writing=new Set();
+ inventory.forEach(([lessons,readCount,writeCount],index)=>{
+  const rows=pages.slice(index*2,index*2+2).flat(),expected='一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九'.split(' ');
+  if(rows.length!==lessons||rows.some(([label,read,write],position)=>label!==`第${expected[position]}课`||![read,write].every(text=>typeof text==='string'&&/^[\u3400-\u9fff]+$/u.test(text))))throw Error(`Invalid character lesson: ${edition} P${index+1}`);
+  for(const [column,required,seen] of [[1,readCount,reading],[2,writeCount,writing]]){
+   const characters=rows.map(row=>row[column]).join('');
+   if(characters.length!==required||new Set(characters).size!==required||[...characters].some(char=>seen.has(char)))throw Error(`Wrong character inventory: ${edition} P${index+1}, column ${column}`);
+   for(const char of characters)seen.add(char);
+  }
+ });
+ if([...writing].some(char=>!reading.has(char)))throw Error('Writing outside recognition inventory: '+edition);
+}
 const content=['course.js','middle.js','upper.js','foundation.js','coverage.js','exam.js','art.js','locale.js','en-lower.js','en-middle.js','en-upper.js','en-foundation.js','en-exam.js','en-ui.js','maths-expansion.js','maths-topups.js','maths-diagnostics.js','challenges.js','challenge-view.js','subjects.js','hcl-course.js','hcl-upper.js','hcl-mock.js','hcl-more.js','studio-bank.js','english-course.js','english-papers.js','english-foundation-paper.js','english-listening.js','science-course.js','science-upper.js','science-papers.js','studio-topups.js','science-topups.js','english-forms.js','english-form-c.js','science-more.js','science-form-c.js','mock-catalog.js'].map(read).join('\n');
 const stats=vm.runInNewContext(content+`
 const seenIds=new Set();
@@ -77,6 +96,6 @@ for(const item of units){
  }
 }
 Object.keys({...grades,exam:1}).map(key=>[key,units.filter(u=>u.grade===key).length,units.filter(u=>u.grade===key).flatMap(u=>u.questions).length])`);
-const output=read('shell.html').replace('/* STYLES */',()=>read('style.css')+'\n'+read('subjects.css')).replace('/* CODE */',()=>content+'\n'+read('language.js')+'\n'+read('hcl-view.js')+'\n'+read('studio-graphics.js')+'\n'+read('studio-guide.js')+'\n'+read('studio-view.js')+'\n'+read('app.js'));
+const output=read('shell.html').replace('/* STYLES */',()=>read('style.css')+'\n'+read('subjects.css')+'\n'+read('hcl-characters.css')).replace('/* CODE */',()=>content+'\nconst hclBooks='+JSON.stringify(hclBooks)+';\n'+read('language.js')+'\n'+read('hcl-view.js')+'\n'+read('hcl-characters.js')+'\n'+read('studio-graphics.js')+'\n'+read('studio-guide.js')+'\n'+read('studio-view.js')+'\n'+read('app.js'));
 writeFileSync(new URL('index.html',import.meta.url),output);
 console.table(stats.map(([track,units,tasks])=>({track,units,tasks})));

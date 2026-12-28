@@ -191,7 +191,7 @@ function router(){
  subjectShell(zone);
  let view='',nav='home',title='学习地图',chinesePage,studioPage;
  if(zone==='portal'){view=subjectHome();title='新加坡小学学习题库';nav='shelf';}
- else if(zone==='hcl'){chinesePage=hclRoute(key,step);view=chinesePage.view;title=chinesePage.title;nav=key==='exam'||chinesePage.unit?.year===0?'hcl-exam':key==='record'?'hcl-record':key==='sources'?'':'hcl';}
+ else if(zone==='hcl'){chinesePage=hclRoute(key,step);view=chinesePage.view;title=chinesePage.title;nav=chinesePage.characters?'hcl-characters':key==='exam'||chinesePage.unit?.year===0?'hcl-exam':key==='record'?'hcl-record':key==='sources'?'':'hcl';}
  else if(zone==='english'||zone==='science'){studioPage=studioRoute(zone,key,step);({view,title,nav}=studioPage);}
  else if(route==='math')view=home();
  else if(route==='grade'&&Object.hasOwn(grades,key)){view=gradePage(key);title=gradeName(key);}
@@ -208,7 +208,7 @@ function router(){
  document.querySelectorAll('[data-nav]').forEach(anchor=>{if(anchor.dataset.nav===nav)anchor.setAttribute('aria-current','page');else anchor.removeAttribute('aria-current');});
  if(route==='practice')bindPractice(key,Number(step||1)-1);
  if(route==='challenge'&&challengesBySlug.has(key))bindChallenge(challengesBySlug.get(key));
- if(chinesePage){bindHclAudio(chinesePage.unit);if(chinesePage.task)bindHclTask(chinesePage.task);}
+ if(chinesePage){bindHclAudio(chinesePage.unit);if(chinesePage.task)bindHclTask(chinesePage.task);if(chinesePage.characters)bindHclCharacters();}
  if(studioPage)bindStudio(studioPage);
  bindMockBook();
  document.querySelector('#review')?.addEventListener('click',()=>{reviewIds=allQuestions.filter(q=>['wrong','seen'].includes(record(q.id).status)).map(q=>q.id);try{sessionStorage.setItem('atlas-review',JSON.stringify(reviewIds));}catch{}location.hash=quizPath('review');});
